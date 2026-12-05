@@ -20,8 +20,11 @@ export default function EquipmentSlot({ slot }) {
     let displayText = slotState.unique_name || 
       (slotState.additional_text ? slotState.additional_text.trim().split('\n')[0] : '') || 
       "Configured";
-    // Strip HTML/markup
-    displayText = displayText.replace(/&lt;[^&]*&gt;|<[^>]*>/g, "");
+    // Strip PoE markup (<tag>{text}) and raw HTML tags
+    displayText = displayText
+      .replace(/<[^>]+>\{([^{}]*)\}/g, '$1')
+      .replace(/&lt;[^&]*&gt;|<[^>]*>/g, "")
+      .replace(/[{}]/g, "");
     valueText = displayText;
   }
 

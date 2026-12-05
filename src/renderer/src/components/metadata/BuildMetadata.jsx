@@ -1,21 +1,11 @@
 import React, { useMemo } from 'react';
-import { useBuildStore, showAlert, showConfirm, showPob2ImportPrompt, executePob2Import } from '../../store/useBuildStore';
-import { loadBuildJson } from '../../utils/buildSerializer';
-import { parsePob2 } from '../../utils/pob2Parser';
+import { useBuildStore } from '../../store/useBuildStore';
+import { handleNewBuild, handleOpenFile, handleImportPob2 } from '../../utils/buildFileActions';
 
 export default function BuildMetadata() {
   const buildState = useBuildStore((state) => state.buildState);
   const ascendancies = useBuildStore((state) => state.ascendancies);
   const updateMeta = useBuildStore((state) => state.updateMeta);
-
-  // Store actions/states for file operations
-  const isDirty = useBuildStore((state) => state.isDirty);
-  const resetToNewBuild = useBuildStore((state) => state.resetToNewBuild);
-  const setBuildState = useBuildStore((state) => state.setBuildState);
-  const setCurrentFilePath = useBuildStore((state) => state.setCurrentFilePath);
-  const setIsDirty = useBuildStore((state) => state.setIsDirty);
-  const setSelectedElement = useBuildStore((state) => state.setSelectedElement);
-  const setCurrentTreeIndex = useBuildStore((state) => state.setCurrentTreeIndex);
 
   const handleFieldChange = (field, val) => {
     updateMeta(field, val);
@@ -55,118 +45,6 @@ export default function BuildMetadata() {
 
   const handleAscendancyChange = (e) => {
     handleFieldChange('ascendancy', e.target.value);
-  };
-
-  // --- File Handler Functions ---
-  const handleNewBuild = async () => {
-    if (isDirty) {
-      const confirm = await showConfirm("Unsaved Changes", "You have unsaved changes. Create a new build anyway?");
-      if (!confirm) return;
-    }
-    resetToNewBuild();
-  };
-
-  const handleOpenFile = async () => {
-    if (isDirty) {
-      const confirm = await showConfirm("Unsaved Changes", "You have unsaved changes. Open another build anyway?");
-      if (!confirm) return;
-    }
-
-    if (window.showOpenFilePicker) {
-      try {
-        const [handle] = await window.showOpenFilePicker({
-          id: 'poe2-builds',
-          startIn: 'documents',
-          types: [{
-            description: 'PoE2 Build File',
-            accept: {'application/json': ['.build', '.json']},
-          }],
-        });
-        const file = await handle.getFile();
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        setCurrentFilePath(file.name);
-        const loaded = loadBuildJson(parsed);
-        if (loaded) {
-          setBuildState(loaded);
-          setSelectedElement(null);
-          setCurrentTreeIndex(0);
-        }
-      } catch (err) {
-        if (err.name !== 'AbortError') {
-          await showAlert("Invalid File", "Invalid JSON file selected or read failed.");
-        }
-      }
-    } else {
-      // Browser file upload fallback
-      const input = document.createElement('input');
-      input.type = 'file';
-      input.accept = '.build, .json';
-      input.onchange = (e) => {
-        const file = e.target.files[0];
-        const reader = new FileReader();
-        reader.onload = async (event) => {
-          try {
-            const parsed = JSON.parse(event.target.result);
-            setCurrentFilePath(file.name);
-            const loaded = loadBuildJson(parsed);
-            if (loaded) {
-              setBuildState(loaded);
-              setSelectedElement(null);
-              setCurrentTreeIndex(0);
-            }
-          } catch (err) {
-            await showAlert("Invalid File", "Invalid JSON file selected.");
-          }
-        };
-        reader.readAsText(file);
-      };
-      input.click();
-    }
-  };
-
-  const handleImportPob2 = async () => {
-    const inputs = await showPob2ImportPrompt();
-    if (!inputs) return;
-    
-    let { code, url } = inputs;
-
-    code = (code || "").trim();
-    url = (url || "").trim();
-    
-    if (!code && !url) return;
-
-    if (url) {
-      try {
-        let fetchUrl = url;
-        try {
-          const urlObj = new URL(url);
-          if ((urlObj.hostname === 'pobb.in' || urlObj.hostname === 'poe2db.tw') && !fetchUrl.endsWith('/raw')) {
-            fetchUrl = fetchUrl.replace(/\/$/, '') + '/raw';
-          } else if (urlObj.hostname === 'pastebin.com' && !fetchUrl.includes('/raw/')) {
-            fetchUrl = fetchUrl.replace('pastebin.com/', 'pastebin.com/raw/');
-          } else if (urlObj.hostname === 'poe.ninja' && !fetchUrl.includes('/raw/')) {
-            fetchUrl = fetchUrl.replace('/poe2/pob/', '/pob/raw/').replace('/pob/', '/pob/raw/');
-          }
-        } catch (e) {
-          // Ignore
-        }
-
-        const response = await fetch(`/api/pob2/fetch?url=${encodeURIComponent(fetchUrl)}`);
-        if (!response.ok) throw new Error(`HTTP error ${response.status}`);
-        code = await response.text();
-      } catch (e) {
-        await showAlert("Error", "Could not fetch build from URL: " + e.message);
-        return;
-      }
-    }
-
-    try {
-      let result = await parsePob2(code);
-      await executePob2Import(result);
-    } catch (err) {
-      await showAlert("Error", "Failed to parse or import: " + err.message);
-    }
   };
 
   return (

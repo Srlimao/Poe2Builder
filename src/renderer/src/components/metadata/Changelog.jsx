@@ -68,23 +68,31 @@ function mdToHtml(md) {
 
 // Inline formatting: bold, italic, inline code, links
 function inlineFormat(text) {
-  return text
-    // Escape HTML special chars first
+  const codeSpans = [];
+  let escaped = text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    // Inline code: `code`
-    .replace(/`([^`]+)`/g, '<code class="md-code">$1</code>')
-    // Bold+italic: ***text***
+    .replace(/"/g, '&quot;');
+
+  // Protect inline code spans before italic/bold regexes run
+  escaped = escaped.replace(/`([^`]+)`/g, (_, code) => {
+    const idx = codeSpans.length;
+    codeSpans.push(`<code class="md-code">${code}</code>`);
+    return `\u0000CODE${idx}\u0000`;
+  });
+
+  escaped = escaped
     .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
-    // Bold: **text**
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    // Italic: *text* or _text_
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
     .replace(/_(.+?)_/g, '<em>$1</em>')
-    // Links: [text](url)
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
-      '<a href="$2" target="_blank" rel="noreferrer" class="md-link">$1 ↗</a>');
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)&quot;]+)\)/g, (_, label, url) => {
+      const safeUrl = url.replace(/"/g, '%22');
+      return `<a href="${safeUrl}" target="_blank" rel="noreferrer" class="md-link">${label} ↗</a>`;
+    });
+
+  return escaped.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeSpans[Number(idx)]);
 }
 
 function MarkdownBody({ src }) {

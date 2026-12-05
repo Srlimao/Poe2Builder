@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useBuildStore } from '../../store/useBuildStore';
-import { getGemColor, getGemDisplayName, generateGemId } from '../../utils/database';
+import { getGemDisplayName, generateGemId } from '../../utils/database';
 
 export default function Autocomplete({ 
   value, 
@@ -111,20 +111,21 @@ export default function Autocomplete({
         'BodyArmour1': ['Body Armour'],
         'Gloves1': ['Gloves'],
         'Boots1': ['Boots'],
-        'Amulet1': ['Amulet', 'Talisman'],
+        'Amulet1': ['Amulet'],
         'Ring1': ['Ring'],
         'Ring2': ['Ring'],
         'Belt1': ['Belt'],
-        'Weapon1': ['Wand', 'Shield', 'Focii', 'Spear', 'Staff', 'Mace', 'Warstaff', 'Bow', 'Crossbow', 'Sceptre', 'Quiver', 'Axe', 'Sword', 'Claw', 'Dagger', 'Flail', 'Two Hand Mace', 'One Hand Mace'],
-        'Offhand1': ['Wand', 'Shield', 'Focii', 'Spear', 'Staff', 'Mace', 'Warstaff', 'Bow', 'Crossbow', 'Sceptre', 'Quiver', 'Axe', 'Sword', 'Claw', 'Dagger', 'Flail', 'Two Hand Mace', 'One Hand Mace']
+        'Weapon1': ['Wand', 'Shield', 'Focii', 'Spear', 'Staff', 'Mace', 'Warstaff', 'Bow', 'Crossbow', 'Sceptre', 'Quiver', 'Talisman', 'Axe', 'Sword', 'Claw', 'Dagger', 'Flail', 'Two Hand Mace', 'One Hand Mace'],
+        'Offhand1': ['Wand', 'Shield', 'Focii', 'Spear', 'Staff', 'Mace', 'Warstaff', 'Bow', 'Crossbow', 'Sceptre', 'Quiver', 'Talisman', 'Axe', 'Sword', 'Claw', 'Dagger', 'Flail', 'Two Hand Mace', 'One Hand Mace'],
+        'Weapon2': ['Wand', 'Shield', 'Focii', 'Spear', 'Staff', 'Mace', 'Warstaff', 'Bow', 'Crossbow', 'Sceptre', 'Quiver', 'Talisman', 'Axe', 'Sword', 'Claw', 'Dagger', 'Flail', 'Two Hand Mace', 'One Hand Mace']
       };
 
       const allowedClasses = slotClassMap[selectedElement.id];
 
       const filtered = uniquesDb.filter(item => {
         if (allowedClasses && !allowedClasses.includes(item.ItemClass)) {
-          if (selectedElement.id === 'Weapon1' || selectedElement.id === 'Offhand1') {
-            const nonWeapons = ['Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Talisman', 'Ring', 'Belt', 'Flask', 'Jewel', 'Charm'];
+          if (selectedElement.id === 'Weapon1' || selectedElement.id === 'Offhand1' || selectedElement.id === 'Weapon2') {
+            const nonWeapons = ['Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Ring', 'Belt', 'Flask', 'Jewel', 'Charm'];
             if (nonWeapons.includes(item.ItemClass)) return false;
           } else {
             return false;

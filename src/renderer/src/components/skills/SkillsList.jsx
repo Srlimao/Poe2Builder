@@ -17,9 +17,9 @@ export default function SkillsList({ filterLevel, showAll }) {
     <div id="skills-list" className="skills-scroll-container skills-list">
       {skills.map((skill, idx) => {
         let isVisible = true;
-        if (!showAll && skill.level_interval && Array.isArray(skill.level_interval)) {
-          const min = skill.level_interval[0];
-          const max = skill.level_interval[1];
+        if (!showAll && skill.level_interval !== null && skill.level_interval !== undefined) {
+          const min = Array.isArray(skill.level_interval) ? skill.level_interval[0] : skill.level_interval;
+          const max = Array.isArray(skill.level_interval) ? skill.level_interval[1] : 100;
           if (filterLevel < min || filterLevel > max) {
             isVisible = false;
           }

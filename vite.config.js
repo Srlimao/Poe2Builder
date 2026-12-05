@@ -11,20 +11,31 @@ function poePlannerAssetsPlugin() {
       // Middleware to serve static directories in development
       server.middlewares.use((req, res, next) => {
         // Match relative paths /data/...
-        if (req.url.startsWith('/data/')) {
-          const relativePath = req.url.replace(/^\/data\//, '');
-          const filePath = path.resolve(__dirname, 'data', relativePath);
-          if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        const cleanUrl = (req.url || '').split('?')[0];
+        if (cleanUrl.startsWith('/data/')) {
+          const dataRoot = path.resolve(__dirname, 'data');
+          const relativePath = cleanUrl.replace(/^\/data\//, '');
+          const filePath = path.resolve(dataRoot, relativePath);
+          if (filePath.startsWith(dataRoot + path.sep) && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+            const ext = path.extname(filePath).toLowerCase();
+            const mimeMap = {
+              '.json': 'application/json; charset=utf-8',
+              '.webp': 'image/webp',
+              '.png': 'image/png',
+              '.jpg': 'image/jpeg',
+              '.jpeg': 'image/jpeg'
+            };
+            res.setHeader('Content-Type', mimeMap[ext] || 'application/octet-stream');
             res.end(fs.readFileSync(filePath));
             return;
           }
         }
         // Match relative paths /icons/...
-        if (req.url.startsWith('/icons/')) {
-          const relativePath = req.url.replace(/^\/icons\//, '');
-          const filePath = path.resolve(__dirname, 'src/renderer/icons', relativePath);
-          if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+        if (cleanUrl.startsWith('/icons/')) {
+          const iconsRoot = path.resolve(__dirname, 'src/renderer/icons');
+          const relativePath = cleanUrl.replace(/^\/icons\//, '');
+          const filePath = path.resolve(iconsRoot, relativePath);
+          if (filePath.startsWith(iconsRoot + path.sep) && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
             if (filePath.endsWith('.png')) {
               res.setHeader('Content-Type', 'image/png');
             } else if (filePath.endsWith('.css')) {

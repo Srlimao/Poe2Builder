@@ -7,7 +7,6 @@ import Autocomplete from '../common/Autocomplete';
 
 export default function PropertiesEditor() {
   const selectedElement = useBuildStore((state) => state.selectedElement);
-  const setSelectedElement = useBuildStore((state) => state.setSelectedElement);
   const buildState = useBuildStore((state) => state.buildState);
   const currentTreeIndex = useBuildStore((state) => state.currentTreeIndex);
   const currentEquipmentSetIndex = useBuildStore((state) => state.currentEquipmentSetIndex);
@@ -43,7 +42,6 @@ export default function PropertiesEditor() {
   let itemTitle = "";
   let idLabel = "Item ID";
   let showUniqueGroup = false;
-  let showVariantsGroup = false;
   let isIdDisabled = false;
   
   let currentId = "";
@@ -51,8 +49,6 @@ export default function PropertiesEditor() {
   let currentMinLvl = "";
   let currentMaxLvl = "";
   let currentText = "";
-
-  let variants = [];
 
   if (selectedElement.type === 'slot') {
     const currentSet = buildState.equipment_sets[currentEquipmentSetIndex] || buildState.equipment_sets[0];
@@ -62,7 +58,6 @@ export default function PropertiesEditor() {
     itemTitle = getSlotLabel(selectedElement.id);
     idLabel = "Slot ID";
     showUniqueGroup = true;
-    showVariantsGroup = false;
     isIdDisabled = true;
 
     if (slot) {
@@ -78,8 +73,10 @@ export default function PropertiesEditor() {
     
     if (skill) {
       currentId = skill.id;
-      currentMinLvl = skill.level_interval ? (Array.isArray(skill.level_interval) ? skill.level_interval[0] : skill.level_interval) : "";
-      currentMaxLvl = skill.level_interval && Array.isArray(skill.level_interval) ? skill.level_interval[1] : "";
+      if (skill.level_interval !== null && skill.level_interval !== undefined) {
+        currentMinLvl = Array.isArray(skill.level_interval) ? skill.level_interval[0] : skill.level_interval;
+        currentMaxLvl = Array.isArray(skill.level_interval) ? skill.level_interval[1] : "";
+      }
       currentText = skill.additional_text || "";
     }
   } else if (selectedElement.type === 'support') {
@@ -91,8 +88,10 @@ export default function PropertiesEditor() {
 
     if (support) {
       currentId = support.id;
-      currentMinLvl = support.level_interval ? (Array.isArray(support.level_interval) ? support.level_interval[0] : support.level_interval) : "";
-      currentMaxLvl = support.level_interval && Array.isArray(support.level_interval) ? support.level_interval[1] : "";
+      if (support.level_interval !== null && support.level_interval !== undefined) {
+        currentMinLvl = Array.isArray(support.level_interval) ? support.level_interval[0] : support.level_interval;
+        currentMaxLvl = Array.isArray(support.level_interval) ? support.level_interval[1] : "";
+      }
       currentText = support.additional_text || "";
     }
   } else if (selectedElement.type === 'passive') {
@@ -101,6 +100,7 @@ export default function PropertiesEditor() {
     itemType = "PASSIVE SKILL";
     itemTitle = getPassiveNodeName(selectedElement.id);
     idLabel = "Passive Node ID";
+    isIdDisabled = true;
 
     if (passive) {
       currentId = passive.id;
@@ -194,7 +194,7 @@ export default function PropertiesEditor() {
 
     setTimeout(() => {
       textarea.focus();
-      const newCursorPos = start + tag.length + 2 + selectedText.length;
+      const newCursorPos = start + tag.length + 3 + selectedText.length;
       textarea.setSelectionRange(newCursorPos, newCursorPos);
     }, 50);
   };
@@ -207,40 +207,6 @@ export default function PropertiesEditor() {
       </div>
 
       <div>
-        {showVariantsGroup && (
-          <div id="editor-variant-selector" className="form-group flex-between" style={{ borderBottom: '1px solid #2d261e', paddingBottom: '12px' }}>
-            <div style={{ flexGrow: 1, marginRight: '10px' }}>
-              <label htmlFor="variant-dropdown">Level Variant</label>
-              <select 
-                id="variant-dropdown" 
-                className="form-control"
-                value={selectedElement.variantIndex || 0}
-                onChange={handleVariantChange}
-              >
-                {variants.map((v, idx) => {
-                  let label = `Variant ${idx + 1}`;
-                  if (v.level_interval) {
-                    const min = Array.isArray(v.level_interval) ? v.level_interval[0] : v.level_interval;
-                    const max = Array.isArray(v.level_interval) ? v.level_interval[1] : "";
-                    label += max !== "" ? ` (Lvl ${min}-${max})` : ` (Lvl ${min}+)`;
-                  } else {
-                    label += ` (All Levels)`;
-                  }
-                  return <option key={idx} value={idx}>{label}</option>;
-                })}
-              </select>
-            </div>
-            <button 
-              id="btn-add-variant" 
-              className="btn btn-secondary" 
-              style={{ marginTop: '20px' }}
-              onClick={handleAddVariantClick}
-            >
-              + Add
-            </button>
-          </div>
-        )}
-
         <div className="form-group" style={{ marginTop: '12px' }}>
           <label id="edit-id-label" htmlFor="edit-id">{idLabel}</label>
           {selectedElement.type === 'skill' || selectedElement.type === 'support' ? (
@@ -274,7 +240,7 @@ export default function PropertiesEditor() {
           </div>
         )}
 
-        {selectedElement.type !== 'passive' && (
+        {(selectedElement.type === 'skill' || selectedElement.type === 'support') && (
           <div className="form-row">
             <div className="form-group">
               <label htmlFor="edit-level-min">Min Level</label>

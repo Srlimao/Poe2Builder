@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "poe2builder",
+  "pages_build_output_dir": "src/renderer/dist",
+  "compatibility_date": "2026-04-01",
+  "vars": {
+    "POE_REDIRECT_URI": "https://poe2builder.com/api/auth/callback",
+    "FRONTEND_URL": "https://poe2builder.com/"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "general-db",
+      "database_id": "e5a10825-7799-438a-926d-1b296afcccdd"
+    }
+  ]
+}

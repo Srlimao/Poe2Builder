@@ -1,19 +1,32 @@
 let treeData = null;
+let treeDataPromise = null;
 
 export async function fetchSkillTreeData() {
   if (treeData) return treeData;
-  const res = await fetch("data/poe2_skilltree_data.json");
-  if (!res.ok) throw new Error("Could not fetch tree data");
-  treeData = await res.json();
-  
-  // Filter out any nodes that have a null id
-  for (const [key, node] of Object.entries(treeData.nodes)) {
-    if (node.id === null || node.id === undefined) {
-      delete treeData.nodes[key];
-    }
-  }
+  if (treeDataPromise) return treeDataPromise;
 
-  return treeData;
+  treeDataPromise = (async () => {
+    const res = await fetch("data/poe2_skilltree_data.json");
+    if (!res.ok) throw new Error("Could not fetch tree data");
+    const data = await res.json();
+
+    // Filter out any nodes that have a null id
+    for (const [key, node] of Object.entries(data.nodes)) {
+      if (node.id === null || node.id === undefined) {
+        delete data.nodes[key];
+      }
+    }
+
+    treeData = data;
+    return treeData;
+  })();
+
+  try {
+    return await treeDataPromise;
+  } catch (err) {
+    treeDataPromise = null;
+    throw err;
+  }
 }
 
 export function getPassiveNodeName(id) {
@@ -69,8 +82,8 @@ export function findShortestPath(treeData, allocatedNodeIds, targetNodeId, curre
       const key = idToKey[id];
       if (key) sourceKeys.add(key);
     }
-    if (ascendancyStartKey) {
-      sourceKeys.add(ascendancyStartKey);
+    for (const key of validStartKeys) {
+      sourceKeys.add(key);
     }
   } else {
     for (const key of validStartKeys) {
@@ -140,6 +153,7 @@ export function findShortestPath(treeData, allocatedNodeIds, targetNodeId, curre
 
 export function pruneDisconnectedNodes(treeData, allocatedNodeObjects, currentAscendancy) {
   if (!treeData || !treeData.nodes || !allocatedNodeObjects || allocatedNodeObjects.length === 0) return allocatedNodeObjects;
+  if (!currentAscendancy) return allocatedNodeObjects;
 
   const idToKey = {};
   const keyToNode = treeData.nodes;

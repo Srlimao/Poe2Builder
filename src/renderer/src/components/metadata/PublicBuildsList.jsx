@@ -1,39 +1,48 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useBuildStore, executePob2Import } from '../../store/useBuildStore';
+import { showAlert, executePob2Import } from '../../store/useBuildStore';
 import { parsePob2 } from '../../utils/pob2Parser';
+import { normalizePob2Url } from '../../utils/buildFileActions';
 
 export default function PublicBuildsList() {
   const [builds, setBuilds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [importingId, setImportingId] = useState(null);
   
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedAscendancy, setSelectedAscendancy] = useState('');
   const [sortBy, setSortBy] = useState('popularity');
-  
-  const setBuildState = useBuildStore(state => state.setBuildState);
 
   useEffect(() => {
+    const controller = new AbortController();
     async function fetchBuilds() {
       try {
-        const response = await fetch('/api/public_builds');
+        const response = await fetch('/api/public_builds', { signal: controller.signal });
         if (!response.ok) {
           throw new Error('Failed to fetch builds');
         }
         const data = await response.json();
         setBuilds(data);
       } catch (err) {
-        setError(err.message);
+        if (err.name !== 'AbortError') {
+          setError(err.message);
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
     fetchBuilds();
+    return () => controller.abort();
   }, []);
 
   const handleLoadBuild = async (build) => {
+    if (importingId !== null) return;
+    setImportingId(build.id);
     try {
-      const response = await fetch(`/api/pob2/fetch?url=${encodeURIComponent(build.pobb_url + '/raw')}`);
+      const rawUrl = normalizePob2Url(build.pobb_url);
+      const response = await fetch(`/api/pob2/fetch?url=${encodeURIComponent(rawUrl)}`);
       if (!response.ok) {
         throw new Error('Failed to fetch build data from proxy');
       }
@@ -52,7 +61,9 @@ export default function PublicBuildsList() {
 
       await executePob2Import(parsedBuild);
     } catch (err) {
-      alert("Error loading build: " + err.message);
+      await showAlert("Error", "Error loading build: " + err.message);
+    } finally {
+      setImportingId(null);
     }
   };
 
@@ -103,6 +114,7 @@ export default function PublicBuildsList() {
           if (!val) return 0;
           const s = val.toLowerCase().trim();
           const n = parseFloat(s.replace(/[^0-9.]/g, '')) || 0;
+          if (s.includes('b')) return n * 1000000000;
           if (s.includes('m')) return n * 1000000;
           if (s.includes('k')) return n * 1000;
           return n;
@@ -114,6 +126,7 @@ export default function PublicBuildsList() {
           if (!val) return 0;
           const s = val.toLowerCase().trim();
           const n = parseFloat(s.replace(/[^0-9.]/g, '')) || 0;
+          if (s.includes('b')) return n * 1000000000;
           if (s.includes('m')) return n * 1000000;
           if (s.includes('k')) return n * 1000;
           return n;
@@ -179,7 +192,12 @@ export default function PublicBuildsList() {
             : (build.class_name || 'Class');
 
           return (
-            <div key={build.id} className="build-card" onClick={() => handleLoadBuild(build)}>
+            <div
+              key={build.id}
+              className="build-card"
+              style={importingId === build.id ? { opacity: 0.65, pointerEvents: 'none' } : undefined}
+              onClick={() => handleLoadBuild(build)}
+            >
               <div className="build-card-header">
                 <span className="build-card-title" title={build.build_name}>
                   {build.build_name}

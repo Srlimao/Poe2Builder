@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { useBuildStore } from '../../store/useBuildStore';
 import { getGemDataById } from '../../utils/database';
 
@@ -7,7 +7,7 @@ export default function GemTooltip() {
   const [style, setStyle] = useState({ display: 'none' });
   const tooltipRef = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (tooltipState && tooltipRef.current) {
       const tooltipRect = tooltipRef.current.getBoundingClientRect();
       const targetRect = tooltipState.rect;
@@ -20,7 +20,7 @@ export default function GemTooltip() {
         left = window.innerWidth - tooltipRect.width - 10;
       }
       if (top + tooltipRect.height > window.innerHeight - 10) {
-        top = targetRect.top - tooltipRect.height - 10;
+        top = Math.max(10, targetRect.top - tooltipRect.height - 10);
       }
 
       setStyle({
@@ -29,7 +29,7 @@ export default function GemTooltip() {
         left: `${left}px`,
         zIndex: 10000,
         pointerEvents: 'none',
-        display: 'block'
+        visibility: 'visible'
       });
     } else {
       setStyle({ display: 'none' });
@@ -43,12 +43,17 @@ export default function GemTooltip() {
 
   const title = gem.Gem || gem.name;
   const tags = gem.Tags && gem.Tags.length > 0 ? gem.Tags.join(', ') : null;
+  const levelReq = gem.Level || gem.RequiredLevel || gem.CraftingLevel || 1;
 
   const formatText = (text) => {
     if (!text) return "";
-    let formatted = text.replace(/\[([^|\\]+)\|([^\]]+)\]/g, '<span style="color: #6495ED;">$2</span>');
+    let formatted = String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    formatted = formatted.replace(/\[([^|\]]+)\|([^\]]+)\]/g, '<span style="color: #6495ED;">$2</span>');
     formatted = formatted.replace(/\[([^\]]+)\]/g, '<span style="color: #6495ED;">$1</span>');
-    formatted = formatted.replace(/\\n/g, '<br>');
+    formatted = formatted.replace(/\\n|\n/g, '<br>');
     return formatted;
   };
 
@@ -58,6 +63,12 @@ export default function GemTooltip() {
       id="gem-tooltip" 
       className="game-tooltip-panel" 
       style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        visibility: 'hidden',
+        pointerEvents: 'none',
+        zIndex: 10000,
         ...style,
         maxWidth: '400px',
         background: 'rgba(10, 15, 20, 0.95)',
@@ -71,7 +82,10 @@ export default function GemTooltip() {
         {tags && (
           <div id="gem-tooltip-tags" className="tooltip-tags" style={{ color: '#666', fontSize: '0.75em', textTransform: 'uppercase', marginBottom: '5px', fontFamily: "'Cinzel', serif" }}>{tags}</div>
         )}
-        <div style={{ fontSize: '0.85em', color: '#aaa' }}>Level Required: <span style={{ color: 'white' }}>{gem.Level || 1}</span></div>
+        <div style={{ fontSize: '0.85em', color: '#aaa' }}>
+          Level Required: <span style={{ color: 'white' }}>{levelReq}</span>
+          {gem.Tier ? <span style={{ marginLeft: '8px', color: '#8c8270' }}>(Uncut Tier {gem.Tier})</span> : null}
+        </div>
       </div>
       <div className="tooltip-divider"></div>
       

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://poe2builder.com/sitemap.xml

@@ -17,7 +17,7 @@ async function updateSkillTree() {
         console.log('Fetching data.json...');
         const resData = await fetch(DATA_URL, { headers: { 'User-Agent': 'poe2-build-planner' } });
         if (!resData.ok) throw new Error(`Failed to fetch data.json: HTTP ${resData.status}`);
-        
+
         const rawData = await resData.text();
         const data = JSON.parse(rawData);
 
@@ -25,42 +25,64 @@ async function updateSkillTree() {
         console.log('Fetching assets list...');
         const resAssets = await fetch(ASSETS_API_URL, { headers: { 'User-Agent': 'poe2-build-planner' } });
         if (!resAssets.ok) throw new Error(`Failed to fetch assets list: HTTP ${resAssets.status}`);
-        
+
         const assetsList = await resAssets.json();
-        
+        if (!Array.isArray(assetsList)) {
+            throw new Error('Unexpected GitHub API response for assets list');
+        }
+
         if (!fs.existsSync(ASSETS_DEST)) {
             fs.mkdirSync(ASSETS_DEST, { recursive: true });
         }
 
-        console.log(`Downloading ${assetsList.length} assets...`);
+        const expectedFiles = new Set(
+            assetsList.filter(a => a.type === 'file' && a.download_url).map(a => a.name)
+        );
+
+        // Remove stale files from data/assets/ not present upstream
+        let removedCount = 0;
+        for (const existingFile of fs.readdirSync(ASSETS_DEST)) {
+            if (!expectedFiles.has(existingFile)) {
+                fs.unlinkSync(path.join(ASSETS_DEST, existingFile));
+                removedCount++;
+            }
+        }
+        if (removedCount > 0) {
+            console.log(`Removed ${removedCount} stale asset file(s) from data/assets/`);
+        }
+
+        console.log(`Downloading ${expectedFiles.size} assets...`);
         let downloadedCount = 0;
-        
-        // Download assets in chunks to avoid overwhelming network
+        const failedAssets = [];
+
+        const fileAssets = assetsList.filter(a => a.type === 'file' && a.download_url);
         const chunkSize = 10;
-        for (let i = 0; i < assetsList.length; i += chunkSize) {
-            const chunk = assetsList.slice(i, i + chunkSize);
+        for (let i = 0; i < fileAssets.length; i += chunkSize) {
+            const chunk = fileAssets.slice(i, i + chunkSize);
             await Promise.all(chunk.map(async (asset) => {
-                if (asset.type === 'file' && asset.download_url) {
-                    const targetPath = path.join(ASSETS_DEST, asset.name);
-                    try {
-                        const assetRes = await fetch(asset.download_url, { headers: { 'User-Agent': 'poe2-build-planner' } });
-                        if (assetRes.ok) {
-                            const buffer = Buffer.from(await assetRes.arrayBuffer());
-                            fs.writeFileSync(targetPath, buffer);
-                            downloadedCount++;
-                        }
-                    } catch (err) {
-                        console.error(`Failed to download ${asset.name}:`, err.message);
+                const targetPath = path.join(ASSETS_DEST, asset.name);
+                try {
+                    const assetRes = await fetch(asset.download_url, { headers: { 'User-Agent': 'poe2-build-planner' } });
+                    if (!assetRes.ok) {
+                        throw new Error(`HTTP ${assetRes.status}`);
                     }
+                    const buffer = Buffer.from(await assetRes.arrayBuffer());
+                    fs.writeFileSync(targetPath, buffer);
+                    downloadedCount++;
+                } catch (err) {
+                    failedAssets.push(`${asset.name}: ${err.message}`);
                 }
             }));
-            process.stdout.write(`\rProgress: ${Math.min(i + chunkSize, assetsList.length)} / ${assetsList.length}`);
+            process.stdout.write(`\rProgress: ${Math.min(i + chunkSize, fileAssets.length)} / ${fileAssets.length}`);
         }
-        console.log(`\nSuccessfully downloaded ${downloadedCount} assets to data/assets/`);
+        console.log(`\nSuccessfully downloaded ${downloadedCount}/${fileAssets.length} assets to data/assets/`);
+        if (failedAssets.length > 0) {
+            console.error('Failed assets:\n  ' + failedAssets.join('\n  '));
+            process.exitCode = 1;
+        }
 
         // 3. Process data.json and save files
         console.log('Processing JSON...');
-        // Save full data for future analysis
         fs.writeFileSync(RAW_DATA_FILE, JSON.stringify(data, null, 2));
         console.log(`Saved full skill tree data to ${RAW_DATA_FILE}`);
 
@@ -69,7 +91,7 @@ async function updateSkillTree() {
         let count = 0;
         for (const key in data.nodes) {
             const n = data.nodes[key];
-            if (n.skill !== undefined && n.id) {
+            if (n && n.skill !== undefined && n.id) {
                 mapping[n.skill.toString()] = n.id;
                 count++;
             }
@@ -80,18 +102,17 @@ async function updateSkillTree() {
 
         // Extract Ascendancies
         const ascendanciesList = [];
-        if (data.classes) {
+        if (Array.isArray(data.classes)) {
             data.classes.forEach(cls => {
-                // Add base class
+                if (!cls || !cls.name) return;
                 ascendanciesList.push({
                     id: cls.name,
                     name: `${cls.name} (General)`
                 });
-                
-                // Add ascendancies
-                if (cls.ascendancies) {
+
+                if (Array.isArray(cls.ascendancies)) {
                     cls.ascendancies.forEach(asc => {
-                        if (asc.id && asc.name) {
+                        if (asc && asc.id && asc.name) {
                             ascendanciesList.push({
                                 id: asc.id,
                                 name: `${cls.name} (${asc.name})`
@@ -101,13 +122,13 @@ async function updateSkillTree() {
                 }
             });
         }
-        
+
         fs.writeFileSync(ASCENDANCIES_FILE, JSON.stringify(ascendanciesList, null, 2));
         console.log(`Saved ${ascendanciesList.length} ascendancies to ${ASCENDANCIES_FILE}`);
     } catch (e) {
         console.error('Error during update:', e.message);
+        process.exitCode = 1;
     }
 }
 
 updateSkillTree();
-

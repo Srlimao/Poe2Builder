@@ -15,11 +15,15 @@ export default function EquipmentSetHeader() {
 
   const buildSetLabel = (set, index) => {
     let label = `Variant ${index + 1}`;
-    if (set.level_interval && Array.isArray(set.level_interval)) {
-      const [min, max] = set.level_interval;
-      if (min === 0 && max === 100) label += " (All Levels)";
-      else if (max === 100)         label += ` (Lvl ${min}+)`;
-      else                          label += ` (Lvl ${min}–${max})`;
+    if (set.level_interval !== null && set.level_interval !== undefined) {
+      if (Array.isArray(set.level_interval)) {
+        const [min, max] = set.level_interval;
+        if (min === 0 && max === 100) label += " (All Levels)";
+        else if (max === 100)         label += ` (Lvl ${min}+)`;
+        else                          label += ` (Lvl ${min}–${max})`;
+      } else {
+        label += ` (Lvl ${set.level_interval}+)`;
+      }
     } else {
       label += " (All Levels)";
     }
@@ -32,7 +36,7 @@ export default function EquipmentSetHeader() {
 
   const handleMinLvlChange = (e) => {
     const minVal = parseInt(e.target.value);
-    const maxVal = currentSet.level_interval ? currentSet.level_interval[1] : 100;
+    const maxVal = Array.isArray(currentSet.level_interval) ? currentSet.level_interval[1] : 100;
     const interval = (!isNaN(minVal) || !isNaN(maxVal))
       ? [isNaN(minVal) ? 0 : minVal, isNaN(maxVal) ? 100 : maxVal]
       : null;
@@ -40,7 +44,9 @@ export default function EquipmentSetHeader() {
   };
 
   const handleMaxLvlChange = (e) => {
-    const minVal = currentSet.level_interval ? currentSet.level_interval[0] : 0;
+    const minVal = Array.isArray(currentSet.level_interval)
+      ? currentSet.level_interval[0]
+      : (currentSet.level_interval !== null && currentSet.level_interval !== undefined ? currentSet.level_interval : 0);
     const maxVal = parseInt(e.target.value);
     const interval = (!isNaN(minVal) || !isNaN(maxVal))
       ? [isNaN(minVal) ? 0 : minVal, isNaN(maxVal) ? 100 : maxVal]
@@ -56,9 +62,14 @@ export default function EquipmentSetHeader() {
 
   let minLvlVal = "";
   let maxLvlVal = "";
-  if (currentSet && currentSet.level_interval && Array.isArray(currentSet.level_interval)) {
-    minLvlVal = currentSet.level_interval[0] ?? "";
-    maxLvlVal = currentSet.level_interval[1] ?? "";
+  if (currentSet && currentSet.level_interval !== null && currentSet.level_interval !== undefined) {
+    if (Array.isArray(currentSet.level_interval)) {
+      minLvlVal = currentSet.level_interval[0] ?? "";
+      maxLvlVal = currentSet.level_interval[1] ?? "";
+    } else {
+      minLvlVal = currentSet.level_interval;
+      maxLvlVal = 100;
+    }
   }
 
   return (

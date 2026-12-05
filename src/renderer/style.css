@@ -33,6 +33,7 @@
  *  §PASSIVE-TREE    Passive skill tree visualizer & variant bar
  *  §POB2-MODAL      PoB2 import modal UI
  *  §COMMUNITY-BUILDS Community builds list panel and cards styling
+ *  §QUICK-ACTIONS   Quick Action buttons in center panel
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -2486,6 +2487,30 @@ input[type=number] {
     color: #e6b996;
 }
 
+.badge-marauder {
+    background-color: rgba(209, 61, 61, 0.12);
+    border: 1px solid rgba(209, 61, 61, 0.35);
+    color: #ff8585;
+}
+
+.badge-duelist {
+    background-color: rgba(224, 144, 64, 0.12);
+    border: 1px solid rgba(224, 144, 64, 0.35);
+    color: #ffa84c;
+}
+
+.badge-shadow {
+    background-color: rgba(94, 140, 224, 0.12);
+    border: 1px solid rgba(94, 140, 224, 0.35);
+    color: #9dc2ff;
+}
+
+.badge-templar {
+    background-color: rgba(223, 193, 144, 0.12);
+    border: 1px solid rgba(223, 193, 144, 0.35);
+    color: #fbe0b2;
+}
+
 .badge-default {
     background-color: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -2544,4 +2569,91 @@ input[type=number] {
     color: var(--text-muted);
     font-size: 12px;
     gap: 6px;
+}
+
+/* ─── §QUICK-ACTIONS ─── Quick Action buttons in center panel ─── */
+.metadata-card {
+    background: rgba(25, 25, 29, 0.45);
+    border: 1px solid var(--border-gold-dark);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.quick-actions-section {
+    margin-top: 20px;
+}
+
+.quick-actions-title {
+    font-family: var(--font-header);
+    color: var(--text-gold);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(94, 77, 50, 0.3);
+    padding-bottom: 6px;
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.quick-action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 12px;
+    background: rgba(25, 25, 29, 0.6);
+    border: 1px solid var(--border-gold-dark);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    gap: 8px;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-gold);
+    background: rgba(30, 30, 36, 0.95);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), 0 0 8px rgba(207, 169, 104, 0.2);
+}
+
+.quick-action-card:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.quick-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-gold);
+    transition: transform 0.2s;
+}
+
+.quick-action-card:hover .quick-action-icon {
+    transform: scale(1.1);
+}
+
+.quick-action-label {
+    font-family: var(--font-header);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-gold-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.quick-action-desc {
+    font-size: 9px;
+    color: var(--text-muted);
+    line-height: 1.3;
 }

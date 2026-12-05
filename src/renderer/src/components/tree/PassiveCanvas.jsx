@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useBuildStore } from '../../store/useBuildStore';
+import { useBuildStore, showAlert } from '../../store/useBuildStore';
 import { fetchSkillTreeData, findShortestPath, pruneDisconnectedNodes } from '../../utils/skillTree';
+import { compilePoEMarkup } from '../../utils/markup';
 
 // Config constants
 const RADIUS_NORMAL = 40;
@@ -46,7 +47,7 @@ export default function PassiveCanvas() {
   const setSelectedElement = useBuildStore((state) => state.setSelectedElement);
 
   // Custom update helper to keep store mutations clean
-  const setBuildState = useBuildStore((state) => state.setBuildState);
+  const updateTreeVariantNodes = useBuildStore((state) => state.updateTreeVariantNodes);
   const buildState = useBuildStore((state) => state.buildState);
   const updatePassiveText = useBuildStore((state) => state.updatePassiveText);
   const debugMode = useBuildStore(state => state.debugMode);
@@ -54,8 +55,12 @@ export default function PassiveCanvas() {
   // Canvas Viewport Camera state
   const cameraRef = useRef({ x: 0, y: 0, zoom: 0.2 });
   const isDraggingRef = useRef(false);
+  const didDragRef = useRef(false);
+  const dragOriginRef = useRef({ x: 0, y: 0 });
   const dragStartRef = useRef({ x: 0, y: 0 });
   const mousePosRef = useRef({ x: 0, y: 0 });
+  const ascendancyRef = useRef(buildState.ascendancy);
+  ascendancyRef.current = buildState.ascendancy;
 
   // Data refs
   const nodesListRef = useRef([]);
@@ -232,28 +237,42 @@ export default function PassiveCanvas() {
     loadTreeAndAssets();
   }, []);
 
-  // 1.5 Auto-prune on ascendancy change
+  // 1.5 Auto-prune on ascendancy change across all tree variants
   useEffect(() => {
     if (!treeDataLoaded || !nodesMapRef.current) return;
-    let changed = false;
-    const currentNodes = [...activeTree.nodes];
-    const newNodes = currentNodes.filter(nodeObj => {
-      const nodeData = nodesMapRef.current[nodeObj.id];
-      if (nodeData && nodeData.ascendancyId && nodeData.ascendancyId !== buildState.ascendancy) {
-        changed = true;
-        return false;
-      }
-      return true;
+    const trees = useBuildStore.getState().buildState.passive_trees;
+    const asc = buildState.ascendancy;
+
+    let anyRemoved = false;
+    const strippedTrees = trees.map(tree => {
+      const filtered = tree.nodes.filter(nodeObj => {
+        const nodeData = nodesMapRef.current[nodeObj.id];
+        if (nodeData && nodeData.ascendancyId && nodeData.ascendancyId !== asc) {
+          anyRemoved = true;
+          return false;
+        }
+        return true;
+      });
+      return { tree, filtered };
     });
 
-    if (changed) {
-      fetchSkillTreeData().then(treeData => {
-        const prunedNodes = pruneDisconnectedNodes(treeData, newNodes, buildState.ascendancy);
-        const newTrees = [...buildState.passive_trees];
-        newTrees[currentTreeIndex] = { ...activeTree, nodes: prunedNodes };
-        setBuildState({ ...buildState, passive_trees: newTrees });
+    if (!anyRemoved) return;
+
+    if (!asc) {
+      strippedTrees.forEach(({ filtered }, idx) => {
+        if (filtered.length !== trees[idx].nodes.length) {
+          updateTreeVariantNodes(idx, filtered);
+        }
       });
+      return;
     }
+
+    fetchSkillTreeData().then(treeData => {
+      strippedTrees.forEach(({ filtered }, idx) => {
+        const prunedNodes = pruneDisconnectedNodes(treeData, filtered, asc);
+        updateTreeVariantNodes(idx, prunedNodes);
+      });
+    });
   }, [buildState.ascendancy, treeDataLoaded]);
 
   // 2. Render Loop
@@ -400,12 +419,15 @@ export default function PassiveCanvas() {
     ctx.restore();
   };
 
-  // Re-draw on data/tree/selection changes
+  const drawRef = useRef(draw);
+  drawRef.current = draw;
+
+  // Re-draw on data/tree/selection/ascendancy changes
   useEffect(() => {
     if (treeDataLoaded) {
-      draw();
+      drawRef.current();
     }
-  }, [treeDataLoaded, currentTreeIndex, buildState.passive_trees, selectedElement]);
+  }, [treeDataLoaded, currentTreeIndex, buildState.passive_trees, buildState.ascendancy, selectedElement]);
 
   // Resize listener
   useEffect(() => {
@@ -415,7 +437,7 @@ export default function PassiveCanvas() {
       const rect = canvas.parentElement.getBoundingClientRect();
       canvas.width = rect.width;
       canvas.height = rect.height;
-      draw();
+      drawRef.current();
     };
 
     window.addEventListener('resize', handleResize);
@@ -448,7 +470,7 @@ export default function PassiveCanvas() {
         let foundHover = false;
         for (const node of nodesListRef.current) {
           if (node.isMastery) continue;
-          if (node.ascendancyId && node.ascendancyId !== buildState.ascendancy) continue;
+          if (node.ascendancyId && node.ascendancyId !== ascendancyRef.current) continue;
           
           const dx = node.x - worldX;
           const dy = node.y - worldY;
@@ -473,6 +495,8 @@ export default function PassiveCanvas() {
   // 3. Canvas Mouse Events
   const handleMouseDown = (e) => {
     isDraggingRef.current = true;
+    didDragRef.current = false;
+    dragOriginRef.current = { x: e.clientX, y: e.clientY };
     dragStartRef.current = { x: e.clientX, y: e.clientY };
     // Close tooltip immediately when dragging/panning starts
     if (!e.altKey) {
@@ -490,12 +514,17 @@ export default function PassiveCanvas() {
     if (!canvas) return;
 
     if (isDraggingRef.current) {
+      const totalDx = e.clientX - dragOriginRef.current.x;
+      const totalDy = e.clientY - dragOriginRef.current.y;
+      if (totalDx * totalDx + totalDy * totalDy > 25) {
+        didDragRef.current = true;
+      }
       const dx = e.clientX - dragStartRef.current.x;
       const dy = e.clientY - dragStartRef.current.y;
       cameraRef.current.x += dx;
       cameraRef.current.y += dy;
       dragStartRef.current = { x: e.clientX, y: e.clientY };
-      draw();
+      drawRef.current();
     } else {
       if (e.altKey && hoveredNode) {
         return;
@@ -541,7 +570,8 @@ export default function PassiveCanvas() {
     }
   };
 
-  const handleWheel = (e) => {
+  const handleWheelRef = useRef(null);
+  handleWheelRef.current = (e) => {
     e.preventDefault();
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -563,13 +593,25 @@ export default function PassiveCanvas() {
     camera.x = mouseX - worldX * camera.zoom;
     camera.y = mouseY - worldY * camera.zoom;
 
-    draw();
+    drawRef.current();
 
     // Re-check hover at new zoom
     handleMouseMove(e);
   };
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const onWheel = (e) => handleWheelRef.current?.(e);
+    canvas.addEventListener('wheel', onWheel, { passive: false });
+    return () => canvas.removeEventListener('wheel', onWheel);
+  }, [treeDataLoaded]);
+
   const handleClick = async (e) => {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
+    }
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -600,7 +642,7 @@ export default function PassiveCanvas() {
 
         if (!isAllocated) {
           if (!buildState.ascendancy) {
-            alert("Please select a class Ascendancy from the dropdown first!");
+            await showAlert("Ascendancy Required", "Please select a class Ascendancy in the Build Info tab first!");
             return;
           }
           const treeData = await fetchSkillTreeData();
@@ -617,10 +659,8 @@ export default function PassiveCanvas() {
               currentNodes.push({ id: pathId, additional_text: "" });
             }
           }
-          
-          const newTrees = [...buildState.passive_trees];
-          newTrees[currentTreeIndex] = { ...activeTree, nodes: currentNodes };
-          setBuildState({ ...buildState, passive_trees: newTrees });
+
+          updateTreeVariantNodes(currentTreeIndex, currentNodes);
 
           if (e.ctrlKey) {
             setSelectedElement({ type: 'passive', id: node.id });
@@ -638,10 +678,7 @@ export default function PassiveCanvas() {
             // Prune any nodes that became disconnected due to this removal
             const treeData = await fetchSkillTreeData();
             const prunedNodes = pruneDisconnectedNodes(treeData, currentNodes, buildState.ascendancy);
-            
-            const newTrees = [...buildState.passive_trees];
-            newTrees[currentTreeIndex] = { ...activeTree, nodes: prunedNodes };
-            setBuildState({ ...buildState, passive_trees: newTrees });
+            updateTreeVariantNodes(currentTreeIndex, prunedNodes);
           }
         }
         break;
@@ -670,26 +707,53 @@ export default function PassiveCanvas() {
     }
   };
 
-  const handleAttributeSelect = (e, attribute, colorTag) => {
+  const allocateWithPath = async (targetNodeId, text = "") => {
+    const currentNodes = [...activeTree.nodes];
+    const existingIdx = currentNodes.findIndex(n => n.id === targetNodeId);
+    if (existingIdx > -1) {
+      if (text) updatePassiveText(targetNodeId, text);
+      setSelectedElement({ type: 'passive', id: targetNodeId });
+      return;
+    }
+
+    if (buildState.ascendancy) {
+      const treeData = await fetchSkillTreeData();
+      const allocatedIds = currentNodes.map(n => n.id);
+      const path = findShortestPath(treeData, allocatedIds, targetNodeId, buildState.ascendancy);
+      if (path && path.length > 0) {
+        for (const pathId of path) {
+          if (!currentNodes.some(n => n.id === pathId)) {
+            currentNodes.push({
+              id: pathId,
+              additional_text: pathId === targetNodeId ? text : ""
+            });
+          }
+        }
+      } else {
+        currentNodes.push({ id: targetNodeId, additional_text: text });
+      }
+    } else {
+      currentNodes.push({ id: targetNodeId, additional_text: text });
+    }
+
+    updateTreeVariantNodes(currentTreeIndex, currentNodes);
+    setSelectedElement({ type: 'passive', id: targetNodeId });
+  };
+
+  const handleAttributeSelect = async (e, attribute, colorTag) => {
     e.stopPropagation();
     if (!hoveredNode) return;
-
-    const currentNodes = [...activeTree.nodes];
-    const isAllocated = currentNodes.some(n => n.id === hoveredNode.id);
     const textToSave = `${colorTag}{${attribute}}`;
-
-    if (!isAllocated) {
-      currentNodes.push({ id: hoveredNode.id, additional_text: textToSave });
-      const newTrees = [...buildState.passive_trees];
-      newTrees[currentTreeIndex] = { ...activeTree, nodes: currentNodes };
-      setBuildState({ ...buildState, passive_trees: newTrees });
-      setSelectedElement({ type: 'passive', id: hoveredNode.id });
-    } else {
-      updatePassiveText(hoveredNode.id, textToSave);
-    }
+    await allocateWithPath(hoveredNode.id, textToSave);
   };
 
   const allocatedNodeData = hoveredNode ? activeTree.nodes.find(n => n.id === hoveredNode.id) : null;
+  const clampedTooltipLeft = typeof window !== 'undefined'
+    ? Math.min(Math.max(10, tooltipPos.x + 15), Math.max(10, window.innerWidth - 320))
+    : tooltipPos.x + 15;
+  const clampedTooltipTop = typeof window !== 'undefined'
+    ? Math.min(Math.max(10, tooltipPos.y + 15), Math.max(10, window.innerHeight - 260))
+    : tooltipPos.y + 15;
 
   return (
     <div
@@ -704,7 +768,6 @@ export default function PassiveCanvas() {
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
         onMouseMove={handleMouseMove}
-        onWheel={handleWheel}
         onClick={handleClick}
       />
       {hoveredNode && (
@@ -715,8 +778,8 @@ export default function PassiveCanvas() {
           onMouseLeave={handleTooltipMouseLeave}
           style={{
             position: 'fixed',
-            left: `${tooltipPos.x + 15}px`,
-            top: `${tooltipPos.y + 15}px`,
+            left: `${clampedTooltipLeft}px`,
+            top: `${clampedTooltipTop}px`,
             zIndex: 1000,
             pointerEvents: 'auto'
           }}
@@ -725,18 +788,9 @@ export default function PassiveCanvas() {
             <div className="tooltip-title" style={{ margin: 0 }}>{hoveredNode.name}</div>
             <button
               className="quick-edit-btn"
-              onClick={(e) => {
+              onClick={async (e) => {
                 e.stopPropagation();
-                const currentNodes = [...activeTree.nodes];
-                const idx = currentNodes.findIndex(n => n.id === hoveredNode.id);
-                const isAllocated = idx > -1;
-                if (!isAllocated) {
-                  currentNodes.push({ id: hoveredNode.id, additional_text: "" });
-                  const newTrees = [...buildState.passive_trees];
-                  newTrees[currentTreeIndex] = { ...activeTree, nodes: currentNodes };
-                  setBuildState({ ...buildState, passive_trees: newTrees });
-                }
-                setSelectedElement({ type: 'passive', id: hoveredNode.id });
+                await allocateWithPath(hoveredNode.id, "");
               }}
               style={{
                 background: 'rgba(207, 169, 104, 0.1)',
@@ -772,10 +826,7 @@ export default function PassiveCanvas() {
               <div style={{ marginBottom: '5px', paddingBottom: '5px', borderBottom: '1px solid #333' }}>
                 <span style={{ color: '#aaa' }}>Allocated: </span>
                 <span dangerouslySetInnerHTML={{
-                  __html: allocatedNodeData.additional_text
-                    .replace(/<red>{(.*?)}/g, '<span style="color: #ff4444">$1</span>')
-                    .replace(/<green>{(.*?)}/g, '<span style="color: #44ff44">$1</span>')
-                    .replace(/<blue>{(.*?)}/g, '<span style="color: #4444ff">$1</span>')
+                  __html: compilePoEMarkup(allocatedNodeData.additional_text)
                 }} />
               </div>
             )}

@@ -18,8 +18,6 @@ export default function Modal() {
   const confirmBtnRef = useRef(null);
   const promptInputRef = useRef(null);
 
-  const buildState = useBuildStore((state) => state.buildState);
-
   useEffect(() => {
     if (modal) {
       if (modal.type === 'prompt' || modal.type === 'pob2-prompt') {
@@ -31,20 +29,32 @@ export default function Modal() {
       }
 
       if (modal.type === 'pob2' && modal.pob2Result) {
+        const currentBuild = useBuildStore.getState().buildState;
         // Default select all
         setSelectedTrees((modal.pob2Result.trees || []).map((_, i) => i));
         setSelectedSkillSets((modal.pob2Result.skillSets || []).map((_, i) => i));
         setSelectedGearSets((modal.pob2Result.itemSets || []).map((_, i) => i));
 
-        const isNewBuild = buildState.skills.length === 0 && 
-                           buildState.passive_trees.length === 1 && 
-                           buildState.passive_trees[0].nodes.length === 0;
+        const isNewBuild = currentBuild.skills.length === 0 && 
+                           currentBuild.passive_trees.length === 1 && 
+                           currentBuild.passive_trees[0].nodes.length === 0;
 
         setResetAll(isNewBuild);
         setPob2Tab('passives');
       }
     }
-  }, [modal, buildState]);
+  }, [modal]);
+
+  useEffect(() => {
+    if (!modal) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        closeModal(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modal, closeModal]);
 
   if (!modal) return null;
 
@@ -76,7 +86,7 @@ export default function Modal() {
         <div className="modal-content">
           <div className="modal-border-top"></div>
           <h3 className="modal-title">{modal.title}</h3>
-          <p className="modal-message" dangerouslySetInnerHTML={{ __html: modal.message }}></p>
+          <p className="modal-message" style={{ whiteSpace: 'pre-line' }}>{modal.message}</p>
 
           {modal.type === 'prompt' && (
             <input

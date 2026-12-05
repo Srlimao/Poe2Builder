@@ -20,11 +20,13 @@ import KoFiButton from './components/common/KoFiButton';
 
 export default function App() {
   const [dbLoaded, setDbLoaded] = useState(false);
+  const [dbError, setDbError] = useState(null);
   const [activeTab, setActiveTab] = useState('build'); // 'build' | 'equipment' | 'tree'
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const setDbs = useBuildStore((state) => state.setDbs);
   const setAscendancies = useBuildStore((state) => state.setAscendancies);
+  const initDunhasAuth = useBuildStore((state) => state.initDunhasAuth);
   const theme = useBuildStore((state) => state.theme);
 
   // Apply theme class to document body
@@ -32,23 +34,25 @@ export default function App() {
     document.body.className = `theme-${theme}`;
   }, [theme]);
 
-  // 1. Initialize databases on mount
-  useEffect(() => {
-    async function initDbs() {
-      try {
-        const { activeGemsDb, supportGemsDb, uniquesDb } = await fetchGemsDatabases();
-        const ascendancies = await fetchAscendancies();
-        
-        setDbs(activeGemsDb, supportGemsDb, uniquesDb);
-        setAscendancies(ascendancies);
+  const initDbs = async () => {
+    setDbError(null);
+    try {
+      const { activeGemsDb, supportGemsDb, uniquesDb } = await fetchGemsDatabases();
+      const ascendancies = await fetchAscendancies();
 
-
-        setDbLoaded(true);
-      } catch (err) {
-        console.error("Database initialization failed:", err);
-      }
+      setDbs(activeGemsDb, supportGemsDb, uniquesDb);
+      setAscendancies(ascendancies);
+      setDbLoaded(true);
+    } catch (err) {
+      console.error("Database initialization failed:", err);
+      setDbError(err.message || "Failed to load database files.");
     }
+  };
+
+  // 1. Initialize databases and Dunhas auth on mount
+  useEffect(() => {
     initDbs();
+    initDunhasAuth();
   }, []);
 
   if (!dbLoaded) {
@@ -64,15 +68,24 @@ export default function App() {
         fontFamily: "'Cinzel', serif"
       }}>
         <h1 style={{ letterSpacing: '2px', marginBottom: '15px' }}>PATH OF EXILE II</h1>
-        <div className="spinner" style={{
-          border: '4px solid rgba(223, 193, 144, 0.1)',
-          width: '36px',
-          height: '36px',
-          borderRadius: '50%',
-          borderLeftColor: '#dfc190',
-          animation: 'spin 1s linear infinite'
-        }}></div>
-        <p style={{ marginTop: '15px', color: '#8c8270', fontSize: '0.9em' }}>Loading database entries...</p>
+        {dbError ? (
+          <>
+            <p style={{ color: '#ff5555', fontSize: '0.95em', marginBottom: '12px' }}>Failed to load database: {dbError}</p>
+            <button className="btn btn-gold" onClick={initDbs}>Retry</button>
+          </>
+        ) : (
+          <>
+            <div className="spinner" style={{
+              border: '4px solid rgba(223, 193, 144, 0.1)',
+              width: '36px',
+              height: '36px',
+              borderRadius: '50%',
+              borderLeftColor: '#dfc190',
+              animation: 'spin 1s linear infinite'
+            }}></div>
+            <p style={{ marginTop: '15px', color: '#8c8270', fontSize: '0.9em' }}>Loading database entries...</p>
+          </>
+        )}
         <style dangerouslySetInnerHTML={{__html: `
           @keyframes spin {
             0% { transform: rotate(0deg); }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useBuildStore, showConfirm } from '../../store/useBuildStore';
-import { getGemDisplayName, getGemTierString } from '../../utils/database';
+import { getGemDisplayName } from '../../utils/database';
 import GemSocket from './GemSocket';
 
 export default function SkillGroup({ skill, sIdx }) {
@@ -45,7 +45,7 @@ export default function SkillGroup({ skill, sIdx }) {
 
   const handleMinLvlChange = (e) => {
     const min = parseInt(e.target.value);
-    const max = skill.level_interval ? skill.level_interval[1] : 100;
+    const max = Array.isArray(skill.level_interval) ? skill.level_interval[1] : 100;
     const interval = isNaN(min) && isNaN(max) ? null : [isNaN(min) ? 0 : min, isNaN(max) ? 100 : max];
 
     // Update skill + all nested supports
@@ -57,7 +57,9 @@ export default function SkillGroup({ skill, sIdx }) {
   };
 
   const handleMaxLvlChange = (e) => {
-    const min = skill.level_interval ? skill.level_interval[0] : 0;
+    const min = Array.isArray(skill.level_interval)
+      ? skill.level_interval[0]
+      : (skill.level_interval !== null && skill.level_interval !== undefined ? skill.level_interval : 0);
     const max = parseInt(e.target.value);
     const interval = isNaN(min) && isNaN(max) ? null : [isNaN(min) ? 0 : min, isNaN(max) ? 100 : max];
 
@@ -69,12 +71,10 @@ export default function SkillGroup({ skill, sIdx }) {
   };
 
   const displayName = getGemDisplayName(skill.id) || "Unnamed Gem";
-  const tierStr = getGemTierString(skill.id);
-  const detailsStr = tierStr ? `Tier ${tierStr}` : "Active Skill";
 
   let minLvlVal = "";
   let maxLvlVal = "";
-  if (skill.level_interval) {
+  if (skill.level_interval !== null && skill.level_interval !== undefined) {
     if (Array.isArray(skill.level_interval)) {
       minLvlVal = skill.level_interval[0];
       maxLvlVal = skill.level_interval[1];

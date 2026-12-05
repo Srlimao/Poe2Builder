@@ -1,4 +1,42 @@
 import { create } from 'zustand';
+import { exportBuildJson, loadBuildJson } from '../utils/buildSerializer';
+
+const DUNHAS_AUTH_ORIGIN = 'https://auth.dunhas.com';
+const DUNHAS_APP_ID = 'poe2builder';
+const DUNHAS_TOKEN_KEY = 'dunhas_auth_token';
+
+function captureDunhasHashToken() {
+  if (typeof window === 'undefined') return null;
+  const hash = window.location.hash || '';
+  if (!hash.includes('auth_token=')) return null;
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  const token = params.get('auth_token');
+  if (token) {
+    localStorage.setItem(DUNHAS_TOKEN_KEY, token);
+    params.delete('auth_token');
+    const cleanHash = params.toString();
+    const nextUrl = window.location.pathname + window.location.search + (cleanHash ? `#${cleanHash}` : '');
+    window.history.replaceState(null, '', nextUrl);
+    return token;
+  }
+  return null;
+}
+
+async function dunhasFetch(path, options = {}) {
+  const token = localStorage.getItem(DUNHAS_TOKEN_KEY);
+  const headers = { ...(options.headers || {}) };
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+  if (options.body && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+  return fetch(`${DUNHAS_AUTH_ORIGIN}${path}`, {
+    ...options,
+    headers,
+    credentials: 'include'
+  });
+}
 
 const defaultStandardSlots = [
   { id: "Helm1",        label: "Helmet" },
@@ -37,6 +75,11 @@ export const useBuildStore = create((set, get) => ({
   // PoE integration state
   poeUser: null,
   poeLoading: false,
+
+  // Dunhas Google Auth & Cloud Saves (auth.dunhas.com / general-db)
+  dunhasUser: null,
+  dunhasLoading: false,
+  cloudBuilds: [],
 
   // Databases
   activeGemsDb: [],
@@ -239,9 +282,12 @@ export const useBuildStore = create((set, get) => ({
 
   duplicateTreeVariant: (index) => set((state) => {
     const originalTree = state.buildState.passive_trees[index];
+    if (!originalTree) return state;
     const copiedNodes = originalTree.nodes.map(n => ({ ...n }));
     const newTree = {
-      level_interval: originalTree.level_interval ? [...originalTree.level_interval] : null,
+      level_interval: Array.isArray(originalTree.level_interval)
+        ? [...originalTree.level_interval]
+        : (originalTree.level_interval ?? null),
       nodes: copiedNodes
     };
     const passive_trees = [...state.buildState.passive_trees, newTree];
@@ -253,6 +299,7 @@ export const useBuildStore = create((set, get) => ({
   }),
 
   deleteTreeVariant: (index) => set((state) => {
+    if (state.buildState.passive_trees.length <= 1) return state;
     const passive_trees = [...state.buildState.passive_trees];
     passive_trees.splice(index, 1);
     const newIndex = Math.max(0, Math.min(state.currentTreeIndex, passive_trees.length - 1));
@@ -340,9 +387,12 @@ export const useBuildStore = create((set, get) => ({
 
   duplicateEquipmentSet: (index) => set((state) => {
     const originalSet = state.buildState.equipment_sets[index] || state.buildState.equipment_sets[0];
+    if (!originalSet) return state;
     const copiedSlots = originalSet.slots.map(s => ({ ...s }));
     const newSet = {
-      level_interval: originalSet.level_interval ? [...originalSet.level_interval] : null,
+      level_interval: Array.isArray(originalSet.level_interval)
+        ? [...originalSet.level_interval]
+        : (originalSet.level_interval ?? null),
       slots: copiedSlots
     };
     const equipment_sets = [...state.buildState.equipment_sets, newSet];
@@ -354,6 +404,7 @@ export const useBuildStore = create((set, get) => ({
   }),
 
   deleteEquipmentSet: (index) => set((state) => {
+    if (state.buildState.equipment_sets.length <= 1) return state;
     const equipment_sets = [...state.buildState.equipment_sets];
     equipment_sets.splice(index, 1);
     const newIndex = Math.max(0, Math.min(state.currentEquipmentSetIndex, equipment_sets.length - 1));
@@ -429,12 +480,13 @@ export const useBuildStore = create((set, get) => ({
     const buildState = get().buildState;
     if (!buildState) throw new Error('No build data to upload');
 
+    const payload = exportBuildJson(buildState);
     const res = await fetch('/api/poe/upload', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify(buildState)
+      body: JSON.stringify(payload)
     });
 
     if (!res.ok) {
@@ -443,6 +495,104 @@ export const useBuildStore = create((set, get) => ({
     }
 
     return await res.json();
+  },
+
+  initDunhasAuth: async () => {
+    captureDunhasHashToken();
+    try {
+      const res = await dunhasFetch('/api/auth/me');
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.user) {
+          set({ dunhasUser: data.user });
+          await get().listCloudBuilds();
+          return;
+        }
+      }
+      set({ dunhasUser: null, cloudBuilds: [] });
+    } catch (e) {
+      console.error('Failed to check Dunhas auth status:', e);
+    }
+  },
+
+  loginWithDunhas: () => {
+    const redirectUri = encodeURIComponent(window.location.href);
+    window.location.href = `${DUNHAS_AUTH_ORIGIN}/api/auth/google/login?app_id=${DUNHAS_APP_ID}&redirect_uri=${redirectUri}`;
+  },
+
+  logoutDunhas: async () => {
+    set({ dunhasLoading: true });
+    try {
+      await dunhasFetch('/api/auth/logout', { method: 'POST' });
+    } catch (e) {
+      console.error('Failed to log out of Dunhas:', e);
+    } finally {
+      localStorage.removeItem(DUNHAS_TOKEN_KEY);
+      set({ dunhasUser: null, cloudBuilds: [], dunhasLoading: false });
+    }
+  },
+
+  listCloudBuilds: async () => {
+    if (!get().dunhasUser) return [];
+    try {
+      const res = await dunhasFetch(`/api/data/${DUNHAS_APP_ID}/builds?limit=100`);
+      if (!res.ok) return [];
+      const payload = await res.json();
+      const rows = Array.isArray(payload) ? payload : (payload.records || payload.items || []);
+      set({ cloudBuilds: rows });
+      return rows;
+    } catch (e) {
+      console.error('Failed to list cloud builds:', e);
+      return [];
+    }
+  },
+
+  saveBuildToCloud: async () => {
+    const { dunhasUser, buildState } = get();
+    if (!dunhasUser) throw new Error('Please sign in with Google first.');
+    const exported = exportBuildJson(buildState);
+    const slug = (exported.name || 'untitled').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'build';
+    const key = `${slug}`;
+    const res = await dunhasFetch(`/api/data/${DUNHAS_APP_ID}/builds/${encodeURIComponent(key)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ data: exported })
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || `HTTP ${res.status} - Cloud save failed`);
+    }
+    set({ isDirty: false });
+    await get().listCloudBuilds();
+    return key;
+  },
+
+  loadCloudBuild: async (key) => {
+    const res = await dunhasFetch(`/api/data/${DUNHAS_APP_ID}/builds/${encodeURIComponent(key)}`);
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} - Failed to load cloud build`);
+    }
+    const payload = await res.json();
+    const buildJson = payload?.data ?? payload;
+    const loaded = loadBuildJson(buildJson);
+    if (!loaded) throw new Error('Invalid build payload');
+    set({
+      buildState: loaded,
+      currentFilePath: `${loaded.name}.build`,
+      currentTreeIndex: 0,
+      currentEquipmentSetIndex: 0,
+      selectedElement: null,
+      isDirty: false
+    });
+  },
+
+  deleteCloudBuild: async (key) => {
+    const res = await dunhasFetch(`/api/data/${DUNHAS_APP_ID}/builds/${encodeURIComponent(key)}`, {
+      method: 'DELETE'
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} - Failed to delete cloud build`);
+    }
+    await get().listCloudBuilds();
   }
 }));
 
@@ -520,7 +670,12 @@ export const executePob2Import = async (result) => {
     };
 
     useBuildStore.setState((state) => {
-      const nextState = { ...state.buildState };
+      const nextState = {
+        ...state.buildState,
+        passive_trees: [...state.buildState.passive_trees],
+        skills: [...state.buildState.skills],
+        equipment_sets: [...state.buildState.equipment_sets]
+      };
       let nextTreeIndex = state.currentTreeIndex;
       let nextEquipmentSetIndex = state.currentEquipmentSetIndex;
       let nextSelectedElement = state.selectedElement;

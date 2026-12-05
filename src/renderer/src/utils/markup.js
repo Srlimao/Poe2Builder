@@ -25,7 +25,9 @@ export function compilePoEMarkup(text) {
     if (tag === 'silver') return `<span style="color: #b3c2d4;">${content}</span>`;
     if (tag === 'gold')   return `<span style="color: #dfc190;">${content}</span>`;
 
-    if (tag.startsWith('rgb(')) return `<span style="color: ${tag};">${content}</span>`;
+    if (/^rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)$/.test(tag)) {
+      return `<span style="color: ${tag};">${content}</span>`;
+    }
 
     if (tag === 'r') return `<span style="font-weight: normal; font-style: normal; text-decoration: none;">${content}</span>`;
     if (tag === 'b') return `<span style="font-weight: bold; color: #fff;">${content}</span>`;
@@ -50,7 +52,7 @@ export function compilePoEMarkup(text) {
 }
 
 export function getLevelIntervalString(lvlInterval) {
-  if (!lvlInterval) return "";
+  if (lvlInterval === null || lvlInterval === undefined) return "";
   if (Array.isArray(lvlInterval)) {
     if (lvlInterval[0] === 0 && lvlInterval[1] === 100) return "Level: 1 - 100";
     if (lvlInterval[0] > 0 && lvlInterval[1] === 100) return `Level Required: ${lvlInterval[0]}+`;

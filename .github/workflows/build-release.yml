@@ -37,24 +37,32 @@ jobs:
       - name: Create release archive
         run: |
           mkdir -p release/poe2-build-planner
-          # Copy web assets
-          cp -r src/renderer/dist release/poe2-build-planner/public
+          mkdir -p release/poe2-build-planner/src/renderer
+          # Copy web assets where server/app.js expects ../src/renderer/dist
+          cp -r src/renderer/dist release/poe2-build-planner/src/renderer/dist
           # Copy server (no node_modules — npm install on deploy)
           mkdir -p release/poe2-build-planner/server
           cp server/app.js release/poe2-build-planner/server/
+          cp server/db.js release/poe2-build-planner/server/
           cp server/package.json release/poe2-build-planner/server/
           cp server/package-lock.json release/poe2-build-planner/server/
           cp server/.env.example release/poe2-build-planner/server/.env.example
+          # Copy Cloudflare Pages Functions & migrations
+          cp -r functions release/poe2-build-planner/functions
+          cp -r migrations release/poe2-build-planner/migrations
+          cp wrangler.jsonc release/poe2-build-planner/wrangler.jsonc
           # Write a README for deployers
           cat > release/poe2-build-planner/README.md << 'EOF'
           # PoE2 Build Planner
 
-          ## Quick Start
+          ## Cloudflare Pages Deployment
+          1. Build static assets: `npm run build` (`src/renderer/dist`).
+          2. Deploy via Wrangler: `npx wrangler pages deploy src/renderer/dist --project-name=poe2builder`.
 
+          ## Self-Hosted Express BFF Fallback
           1. Copy `server/.env.example` to `server/.env` and fill in your GGG OAuth credentials.
           2. Install server dependencies: `cd server && npm install`
           3. Start the BFF server: `node server/app.js`
-          4. Serve the `public/` folder with any static file host (nginx, caddy, etc.) or point your browser to `public/index.html`.
           EOF
           # Zip it up
           cd release

@@ -33,12 +33,11 @@ const db = new sqlite3.Database(dbPath, (err) => {
       author TEXT,
       class_name TEXT,
       ascendancy_name TEXT,
-      build_data TEXT NOT NULL,
       popularity TEXT,
       ehp TEXT,
       dps TEXT,
       tags TEXT DEFAULT '[]',
-      source_url TEXT NOT NULL,
+      source_url TEXT DEFAULT '',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )`, (err) => {
