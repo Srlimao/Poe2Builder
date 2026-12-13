@@ -1,6 +1,7 @@
 import { useBuildStore, showAlert, showConfirm, showPob2ImportPrompt, executePob2Import } from '../store/useBuildStore';
 import { loadBuildJson, exportBuildJson } from './buildSerializer';
 import { parsePob2 } from './pob2Parser';
+import { parseMaxroll } from './maxrollParser';
 
 let currentFileHandle = null;
 
@@ -196,11 +197,24 @@ export function normalizePob2Url(url) {
       } else if (fetchUrl.includes('/pob/')) {
         fetchUrl = fetchUrl.replace('/pob/', '/pob/raw/');
       }
+    } else if (urlObj.hostname === 'maxroll.gg' || urlObj.hostname === 'www.maxroll.gg') {
+      const m = urlObj.pathname.match(/\/poe2\/planner\/([a-zA-Z0-9_-]+)/);
+      if (m) {
+        fetchUrl = `https://planners.maxroll.gg/profiles/load/poe2/${m[1]}`;
+      }
     }
   } catch (e) {
     // Let proxy/fetch report invalid URL error
   }
   return fetchUrl;
+}
+
+export async function parseImportedBuild(rawPayload) {
+  const trimmed = String(rawPayload || '').trim();
+  if (trimmed.startsWith('{')) {
+    return parseMaxroll(trimmed);
+  }
+  return parsePob2(trimmed);
 }
 
 export async function handleImportPob2() {
@@ -229,7 +243,7 @@ export async function handleImportPob2() {
   }
 
   try {
-    const result = await parsePob2(code);
+    const result = await parseImportedBuild(code);
     await executePob2Import(result);
   } catch (err) {
     await showAlert("Error", "Failed to parse or import: " + err.message);

@@ -153,7 +153,7 @@ export default function Modal() {
               onKeyDown={(e) => { if (e.key === 'Enter') handleConfirm(); }}
             />
             <span style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'block', marginTop: '5px' }}>
-              Supported auto-links: pobb.in, poe.ninja, poe2db.tw, pastebin
+              Supported auto-links: pobb.in, maxroll.gg, poe.ninja, poe2db.tw, pastebin
             </span>
           </div>
 

@@ -4,6 +4,7 @@
         "Name": "Ab Aeterno",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/AbAeterno.dds",
+        "VisualId": "FourUniquePinnacle4",
         "IsAlternateArt": false
     },
     {
@@ -11,6 +12,7 @@
         "Name": "Abyssus",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Abyssus.dds",
+        "VisualId": "FourUniqueHelmetStr10_",
         "IsAlternateArt": false
     },
     {
@@ -18,6 +20,7 @@
         "Name": "Adonia's Ego",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/CourtlyDiscord.dds",
+        "VisualId": "FourUniqueWand4",
         "IsAlternateArt": false
     },
     {
@@ -25,6 +28,7 @@
         "Name": "Aegis Aurora",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/AegisAurora.dds",
+        "VisualId": "FourUniqueShieldStrInt11",
         "IsAlternateArt": false
     },
     {
@@ -32,6 +36,7 @@
         "Name": "Against the Darkness",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/SanctumJewel.dds",
+        "VisualId": "FourUniqueJewel10",
         "IsAlternateArt": false
     },
     {
@@ -39,6 +44,7 @@
         "Name": "Agnar",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Agnar.dds",
+        "VisualId": "FourUniqueTwoHandSword3_",
         "IsAlternateArt": false
     },
     {
@@ -46,6 +52,7 @@
         "Name": "Ako's Answer",
         "ItemClass": "Warstaff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Uniques/AkosAnswer.dds",
+        "VisualId": "FourUniqueQuarterstaff8",
         "IsAlternateArt": false
     },
     {
@@ -53,6 +60,7 @@
         "Name": "Alkem Eira",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/AlkemEira.dds",
+        "VisualId": "FourUniqueShieldStrInt1",
         "IsAlternateArt": false
     },
     {
@@ -60,6 +68,7 @@
         "Name": "Alpha's Howl",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/AlphasHowl.dds",
+        "VisualId": "FourUniqueHelmetDex11",
         "IsAlternateArt": false
     },
     {
@@ -67,6 +76,7 @@
         "Name": "Amor Mandragora",
         "ItemClass": "Talisman",
         "Icon": "Art/2DItems/Offhand/Talismans/Uniques/AmorMandragora.dds",
+        "VisualId": "FourUniqueTalisman1",
         "IsAlternateArt": false
     },
     {
@@ -74,6 +84,7 @@
         "Name": "Ancestral Arbalest",
         "ItemClass": "Crossbow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/IronCommander.dds",
+        "VisualId": "FourUniqueCrossbow10_",
         "IsAlternateArt": false
     },
     {
@@ -81,6 +92,7 @@
         "Name": "Andvarius",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/Andvarius.dds",
+        "VisualId": "FourUniqueRing29",
         "IsAlternateArt": false
     },
     {
@@ -88,6 +100,7 @@
         "Name": "Apep's Supremacy",
         "ItemClass": "Focii",
         "Icon": "Art/2DItems/Offhand/Foci/Uniques/ApepsSupremacy.dds",
+        "VisualId": "FourUniqueFocus7_",
         "IsAlternateArt": false
     },
     {
@@ -95,6 +108,7 @@
         "Name": "Apron of Emiran",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/ApronOfEmiran.dds",
+        "VisualId": "FourUniqueBodyDexInt1",
         "IsAlternateArt": false
     },
     {
@@ -102,6 +116,7 @@
         "Name": "Arakaali's Gift",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/AntidoteUniqueCharm.dds",
+        "VisualId": "FourUniqueCharm3",
         "IsAlternateArt": false
     },
     {
@@ -109,6 +124,7 @@
         "Name": "Arvil's Wheel",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/ArvilsWheel.dds",
+        "VisualId": "FourUniqueShieldStrDex1",
         "IsAlternateArt": false
     },
     {
@@ -116,6 +132,7 @@
         "Name": "Ashcaller",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/Ashcaller.dds",
+        "VisualId": "FourUniqueWand14_",
         "IsAlternateArt": false
     },
     {
@@ -123,6 +140,7 @@
         "Name": "Ashrend",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Ashrend.dds",
+        "VisualId": "FourUniqueBodyDex3",
         "IsAlternateArt": false
     },
     {
@@ -130,6 +148,7 @@
         "Name": "Asphyxia's Wrath",
         "ItemClass": "Quiver",
         "Icon": "Art/2DItems/Quivers/Uniques/AsphyxiasWrath.dds",
+        "VisualId": "FourUniqueQuiver1",
         "IsAlternateArt": false
     },
     {
@@ -137,6 +156,7 @@
         "Name": "Assailum",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Assailum.dds",
+        "VisualId": "FourUniqueDelirium1",
         "IsAlternateArt": false
     },
     {
@@ -144,6 +164,7 @@
         "Name": "Astramentis",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/Astramentis.dds",
+        "VisualId": "FourUniqueAmulet15",
         "IsAlternateArt": false
     },
     {
@@ -151,6 +172,7 @@
         "Name": "Atsak's Sight",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/BalefulTemperance.dds",
+        "VisualId": "FourUniqueHelmetDexInt4",
         "IsAlternateArt": false
     },
     {
@@ -158,6 +180,7 @@
         "Name": "Atziri's Acuity",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/AtzirisAcuity.dds",
+        "VisualId": "FourUniqueGlovesStr5",
         "IsAlternateArt": false
     },
     {
@@ -165,6 +188,7 @@
         "Name": "Atziri's Contempt",
         "ItemClass": "Spear",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/AtziriStaffBlood.dds",
+        "VisualId": "FourUniqueSpear14_",
         "IsAlternateArt": false
     },
     {
@@ -172,6 +196,7 @@
         "Name": "Atziri's Disdain",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/AtzirisDisdain.dds",
+        "VisualId": "FourUniqueHelmetInt6",
         "IsAlternateArt": false
     },
     {
@@ -179,6 +204,7 @@
         "Name": "Atziri's Rule",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/AtziriStaff.dds",
+        "VisualId": "FourUniqueStaff17",
         "IsAlternateArt": false
     },
     {
@@ -186,6 +212,7 @@
         "Name": "Atziri's Splendour",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/AtzirisSplendour.dds",
+        "VisualId": "FourUniqueBodyStrDexInt2",
         "IsAlternateArt": false
     },
     {
@@ -193,6 +220,7 @@
         "Name": "Atziri's Step",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/AtzirisStep.dds",
+        "VisualId": "FourUniqueBootsDex9",
         "IsAlternateArt": false
     },
     {
@@ -200,6 +228,7 @@
         "Name": "Aurseize",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Aurseize.dds",
+        "VisualId": "FourUniqueGlovesStrDex2",
         "IsAlternateArt": false
     },
     {
@@ -207,6 +236,7 @@
         "Name": "Beacon of Azis",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/BeaconOfAzis.dds",
+        "VisualId": "FourUniqueAmulet17",
         "IsAlternateArt": false
     },
     {
@@ -214,6 +244,7 @@
         "Name": "Beetlebite",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/ChainsOfDeshret.dds",
+        "VisualId": "FourUniqueRitual2",
         "IsAlternateArt": false
     },
     {
@@ -221,6 +252,7 @@
         "Name": "Beira's Anguish",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/DousingUniqueCharm.dds",
+        "VisualId": "FourUniqueCharm4",
         "IsAlternateArt": false
     },
     {
@@ -228,6 +260,7 @@
         "Name": "Belly of the Beast",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/BellyOfTheBeast.dds",
+        "VisualId": "FourUniqueBodyStrDex5",
         "IsAlternateArt": false
     },
     {
@@ -235,6 +268,7 @@
         "Name": "Belmund's Bandolier",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/BelmundsBandolier.dds",
+        "VisualId": "FourUniqueBelt26",
         "IsAlternateArt": false
     },
     {
@@ -242,6 +276,7 @@
         "Name": "Belmund's Bane",
         "ItemClass": "Dagger",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Uniques/BelmundsBane.dds",
+        "VisualId": "FourUniqueDagger15_",
         "IsAlternateArt": false
     },
     {
@@ -249,6 +284,7 @@
         "Name": "Benevolence",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/ChayulasSword.dds",
+        "VisualId": "FourUniqueOneHandSword14",
         "IsAlternateArt": false
     },
     {
@@ -256,6 +292,7 @@
         "Name": "Berek's Grip",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/BereksGrip.dds",
+        "VisualId": "FourUniqueRing26a__",
         "IsAlternateArt": false
     },
     {
@@ -263,6 +300,7 @@
         "Name": "Berek's Pass",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/BereksPass.dds",
+        "VisualId": "FourUniqueRing26b",
         "IsAlternateArt": false
     },
     {
@@ -270,6 +308,7 @@
         "Name": "Berek's Respite",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/BereksRespite.dds",
+        "VisualId": "FourUniqueRing26c",
         "IsAlternateArt": false
     },
     {
@@ -277,6 +316,7 @@
         "Name": "Beyond Reach",
         "ItemClass": "Quiver",
         "Icon": "Art/2DItems/Quivers/Uniques/BreachQuiver.dds",
+        "VisualId": "FourUniqueBreach3",
         "IsAlternateArt": false
     },
     {
@@ -284,6 +324,7 @@
         "Name": "Bijouborne",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/Twinclasp.dds",
+        "VisualId": "FourUniqueBelt15",
         "IsAlternateArt": false
     },
     {
@@ -291,6 +332,7 @@
         "Name": "Birth of Fury",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/BirthOfFury.dds",
+        "VisualId": "FourUniqueBootsStr5",
         "IsAlternateArt": false
     },
     {
@@ -298,6 +340,7 @@
         "Name": "Birthright Buckle",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/BirthrightBuckle.dds",
+        "VisualId": "FourUniqueBelt5",
         "IsAlternateArt": false
     },
     {
@@ -305,6 +348,7 @@
         "Name": "Bitterbloom",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/DarkwoodPerianth.dds",
+        "VisualId": "FourUniqueBodyInt2",
         "IsAlternateArt": false
     },
     {
@@ -312,6 +356,7 @@
         "Name": "Black Sun Crest",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/BlackSunCrest.dds",
+        "VisualId": "FourUniqueHelmetStr3",
         "IsAlternateArt": false
     },
     {
@@ -319,6 +364,7 @@
         "Name": "Blackbraid",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Blackbraid.dds",
+        "VisualId": "FourUniqueBodyStr2",
         "IsAlternateArt": false
     },
     {
@@ -326,6 +372,7 @@
         "Name": "Blackflame",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/Blackflame.dds",
+        "VisualId": "FourUniqueRing17",
         "IsAlternateArt": false
     },
     {
@@ -333,6 +380,7 @@
         "Name": "Blackgleam",
         "ItemClass": "Quiver",
         "Icon": "Art/2DItems/Quivers/Uniques/Blackgleam.dds",
+        "VisualId": "FourUniqueQuiver2_",
         "IsAlternateArt": false
     },
     {
@@ -340,6 +388,7 @@
         "Name": "Blackheart",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/Blackheart.dds",
+        "VisualId": "FourUniqueRing1_",
         "IsAlternateArt": false
     },
     {
@@ -347,6 +396,7 @@
         "Name": "Blessed Bonds",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/BlessedBonds.dds",
+        "VisualId": "FourUniqueSanctum3",
         "IsAlternateArt": false
     },
     {
@@ -354,6 +404,7 @@
         "Name": "Blistering Bond",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/BlisteringBond.dds",
+        "VisualId": "FourUniqueRing8",
         "IsAlternateArt": false
     },
     {
@@ -361,6 +412,7 @@
         "Name": "Blood of the Warrior",
         "ItemClass": "Flask",
         "Icon": "Art/2DItems/Flasks/Uniques/BloodOfTheKarui.dds",
+        "VisualId": "FourUniqueLifeFlask1_",
         "IsAlternateArt": false
     },
     {
@@ -368,6 +420,7 @@
         "Name": "Blood Price",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/BloodPrice.dds",
+        "VisualId": "FourUniqueHelmetStr8",
         "IsAlternateArt": false
     },
     {
@@ -375,6 +428,7 @@
         "Name": "Bloodbarrier",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/BloodBarrier.dds",
+        "VisualId": "FourUniqueShieldDex4",
         "IsAlternateArt": false
     },
     {
@@ -382,6 +436,7 @@
         "Name": "Blueflame Bracers",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/SunConstrictor.dds",
+        "VisualId": "FourUniqueGlovesStrInt3",
         "IsAlternateArt": false
     },
     {
@@ -389,6 +444,7 @@
         "Name": "Bluetongue",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Bluetongue.dds",
+        "VisualId": "FourUniqueOneHandSword1b",
         "IsAlternateArt": false
     },
     {
@@ -396,6 +452,7 @@
         "Name": "Bonemeld",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/Bonemeld.dds",
+        "VisualId": "FourUniqueAmulet24",
         "IsAlternateArt": false
     },
     {
@@ -403,6 +460,7 @@
         "Name": "Bones of Ullr",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/BonesOfUllr.dds",
+        "VisualId": "FourUniqueBootsInt3_",
         "IsAlternateArt": false
     },
     {
@@ -410,6 +468,7 @@
         "Name": "Brain Rattler",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/Brainrattler.dds",
+        "VisualId": "FourUniqueTwoHandMace4",
         "IsAlternateArt": false
     },
     {
@@ -417,6 +476,7 @@
         "Name": "Bramblejack",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Bramblejack.dds",
+        "VisualId": "FourUniqueBodyStr1",
         "IsAlternateArt": false
     },
     {
@@ -424,6 +484,7 @@
         "Name": "Breath of the Mountains",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/SapphireUniqueCharm.dds",
+        "VisualId": "FourUniqueCharm9",
         "IsAlternateArt": false
     },
     {
@@ -431,6 +492,7 @@
         "Name": "Briarpatch",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Briarpatch.dds",
+        "VisualId": "FourUniqueBootsDex2",
         "IsAlternateArt": false
     },
     {
@@ -438,6 +500,7 @@
         "Name": "Briskwrap",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Briskwrap.dds",
+        "VisualId": "FourUniqueBodyDex5",
         "IsAlternateArt": false
     },
     {
@@ -445,6 +508,7 @@
         "Name": "Bristleboar",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Bristleboar.dds",
+        "VisualId": "FourUniqueBodyDex1___",
         "IsAlternateArt": false
     },
     {
@@ -452,6 +516,7 @@
         "Name": "Bronzebeard",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Bronzebeard.dds",
+        "VisualId": "FourUniqueHelmetStrInt2",
         "IsAlternateArt": false
     },
     {
@@ -459,6 +524,7 @@
         "Name": "Brutus' Lead Sprinkler",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/BrutusLeadSprinkler.dds",
+        "VisualId": "FourUniqueOneHandMace9",
         "IsAlternateArt": false
     },
     {
@@ -466,6 +532,7 @@
         "Name": "Brynhand's Mark",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/BrynhandsMark.dds",
+        "VisualId": "FourUniqueOneHandMace1",
         "IsAlternateArt": false
     },
     {
@@ -473,6 +540,7 @@
         "Name": "Bursting Decay",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/BurstingDecay.dds",
+        "VisualId": "FourUniqueCorruption2_",
         "IsAlternateArt": false
     },
     {
@@ -480,6 +548,7 @@
         "Name": "Bushwhack",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Bushwack.dds",
+        "VisualId": "FourUniqueBootsDex5",
         "IsAlternateArt": false
     },
     {
@@ -487,6 +556,7 @@
         "Name": "Byrnabas",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/Byrnabas.dds",
+        "VisualId": "FourUniqueBelt6",
         "IsAlternateArt": false
     },
     {
@@ -494,6 +564,7 @@
         "Name": "Cadiro's Gambit",
         "ItemClass": "Quiver",
         "Icon": "Art/2DItems/Quivers/Uniques/PerandusTurnstile.dds",
+        "VisualId": "FourUniqueQuiver8_",
         "IsAlternateArt": false
     },
     {
@@ -501,6 +572,7 @@
         "Name": "Calgyra's Arc",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/CalgyrasArc.dds",
+        "VisualId": "FourUniqueShieldDex11_",
         "IsAlternateArt": false
     },
     {
@@ -508,6 +580,7 @@
         "Name": "Call of the Brotherhood",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/CallOfTheBrotherhood.dds",
+        "VisualId": "FourUniqueRing15",
         "IsAlternateArt": false
     },
     {
@@ -515,6 +588,7 @@
         "Name": "Candlemaker",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Candlemaker.dds",
+        "VisualId": "FourUniqueGlovesInt2",
         "IsAlternateArt": false
     },
     {
@@ -522,6 +596,7 @@
         "Name": "Carnage Heart",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/CarnageHeart.dds",
+        "VisualId": "FourUniqueAmulet6",
         "IsAlternateArt": false
     },
     {
@@ -529,6 +604,7 @@
         "Name": "Carrion Call",
         "ItemClass": "Focii",
         "Icon": "Art/2DItems/Offhand/Foci/Uniques/CarrionCall.dds",
+        "VisualId": "FourUniqueFocus4_",
         "IsAlternateArt": false
     },
     {
@@ -536,6 +612,7 @@
         "Name": "Cat O' Nine Tails",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/CatONineTails.dds",
+        "VisualId": "FourUniqueBelt19_",
         "IsAlternateArt": false
     },
     {
@@ -543,6 +620,7 @@
         "Name": "Chainsting",
         "ItemClass": "Spear",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/Chainsting.dds",
+        "VisualId": "FourUniqueSpear3",
         "IsAlternateArt": false
     },
     {
@@ -550,6 +628,7 @@
         "Name": "Chernobog's Pillar",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/ChernobogsPillar.dds",
+        "VisualId": "FourUniqueShieldStr13",
         "IsAlternateArt": false
     },
     {
@@ -557,6 +636,7 @@
         "Name": "Chober Chaber",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/ChoberChaber.dds",
+        "VisualId": "FourUniqueTwoHandMace7",
         "IsAlternateArt": false
     },
     {
@@ -564,6 +644,7 @@
         "Name": "Choir of the Storm",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/ChoirOfTheStorm.dds",
+        "VisualId": "FourUniqueBreach4b",
         "IsAlternateArt": false
     },
     {
@@ -571,6 +652,7 @@
         "Name": "Cloak of Defiance",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/CloakOfDefiance.dds",
+        "VisualId": "FourUniqueBodyInt13",
         "IsAlternateArt": false
     },
     {
@@ -578,6 +660,7 @@
         "Name": "Cloak of Flame",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/CloakOfFlame.dds",
+        "VisualId": "FourUniqueBodyInt5",
         "IsAlternateArt": false
     },
     {
@@ -585,6 +668,7 @@
         "Name": "Coat of Red",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/CoatOfRed.dds",
+        "VisualId": "FourUniqueBodyStrDex1",
         "IsAlternateArt": false
     },
     {
@@ -592,6 +676,7 @@
         "Name": "Collapsing Horizon",
         "ItemClass": "Warstaff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Uniques/CollapsingHorizon.dds",
+        "VisualId": "FourUniqueDelirium4__",
         "IsAlternateArt": false
     },
     {
@@ -599,6 +684,7 @@
         "Name": "Constricting Command",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/ConstrictingCommand.dds",
+        "VisualId": "FourUniqueHelmetDex6",
         "IsAlternateArt": false
     },
     {
@@ -606,6 +692,7 @@
         "Name": "Controlled Metamorphosis",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/BreachJewel.dds",
+        "VisualId": "FourUniqueJewel7",
         "IsAlternateArt": false
     },
     {
@@ -613,6 +700,7 @@
         "Name": "Cornathaum",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Cornathaum.dds",
+        "VisualId": "FourUniqueHelmetStrInt5_",
         "IsAlternateArt": false
     },
     {
@@ -620,6 +708,7 @@
         "Name": "Corona of the Red Sun",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/CoronaOfTheRedSun.dds",
+        "VisualId": "FourUniqueHelmetStr6",
         "IsAlternateArt": false
     },
     {
@@ -627,6 +716,7 @@
         "Name": "Corpsewade",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Corpsewade.dds",
+        "VisualId": "FourUniqueBootsStr2",
         "IsAlternateArt": false
     },
     {
@@ -634,6 +724,7 @@
         "Name": "Cospri's Will",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/CosprisWill.dds",
+        "VisualId": "FourUniqueBodyDexInt13",
         "IsAlternateArt": false
     },
     {
@@ -641,6 +732,7 @@
         "Name": "Couture of Crimson",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/CoutureOfCrimson.dds",
+        "VisualId": "FourUniqueBodyStrInt9",
         "IsAlternateArt": false
     },
     {
@@ -648,6 +740,7 @@
         "Name": "Coward's Legacy",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/CowardsLegacy.dds",
+        "VisualId": "FourUniqueBelt13",
         "IsAlternateArt": false
     },
     {
@@ -655,6 +748,7 @@
         "Name": "Cracklecreep",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/Cracklecreep.dds",
+        "VisualId": "FourUniqueRing7",
         "IsAlternateArt": false
     },
     {
@@ -662,6 +756,7 @@
         "Name": "Cradle of Blood",
         "ItemClass": "Flask",
         "Icon": "Art/2DItems/Flasks/Uniques/CradleOfBlood.dds",
+        "VisualId": "FourUniqueManaFlask3",
         "IsAlternateArt": false
     },
     {
@@ -669,6 +764,7 @@
         "Name": "Crest of Ardura",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/CrestOfArdura.dds",
+        "VisualId": "FourUniqueShieldStrInt4",
         "IsAlternateArt": false
     },
     {
@@ -676,6 +772,7 @@
         "Name": "Crown of Eyes",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/CrownOfEyes.dds",
+        "VisualId": "FourUniqueHelmetInt7",
         "IsAlternateArt": false
     },
     {
@@ -683,6 +780,7 @@
         "Name": "Crown of the Pale King",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/CrownOfThePaleKing.dds",
+        "VisualId": "FourUniqueHelmetStrInt3",
         "IsAlternateArt": false
     },
     {
@@ -690,6 +788,7 @@
         "Name": "Crown of the Victor",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/CrownOfTheVictor.dds",
+        "VisualId": "FourUniqueHelmetStrInt1",
         "IsAlternateArt": false
     },
     {
@@ -697,6 +796,7 @@
         "Name": "Crown of Thorns",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/CrownOfThorns.dds",
+        "VisualId": "FourUniqueHelmetInt1",
         "IsAlternateArt": false
     },
     {
@@ -704,6 +804,7 @@
         "Name": "Cursecarver",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/Clawmark.dds",
+        "VisualId": "FourUniqueWand7",
         "IsAlternateArt": false
     },
     {
@@ -711,6 +812,7 @@
         "Name": "Daevata's Wind",
         "ItemClass": "Spear",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/DaevatasWind.dds",
+        "VisualId": "FourUniqueSpear5",
         "IsAlternateArt": false
     },
     {
@@ -718,6 +820,7 @@
         "Name": "Daresso's Defiance",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/DaressosDefiance.dds",
+        "VisualId": "FourUniqueBodyStrDex10",
         "IsAlternateArt": false
     },
     {
@@ -725,6 +828,7 @@
         "Name": "Darkness Enthroned",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/DarknessEnthroned.dds",
+        "VisualId": "FourUniqueBelt23",
         "IsAlternateArt": false
     },
     {
@@ -732,6 +836,7 @@
         "Name": "Darkray Vectors",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/DarkrayVectors.dds",
+        "VisualId": "FourUniqueBootsStrDex2",
         "IsAlternateArt": false
     },
     {
@@ -739,6 +844,7 @@
         "Name": "Death Articulated",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/DeathArticulated.dds",
+        "VisualId": "FourUniqueCorruption3_",
         "IsAlternateArt": false
     },
     {
@@ -746,6 +852,7 @@
         "Name": "Death Rush",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/DeathRush.dds",
+        "VisualId": "FourUniqueRing20",
         "IsAlternateArt": false
     },
     {
@@ -753,6 +860,7 @@
         "Name": "Death's Hand",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/DeathsHand.dds",
+        "VisualId": "FourUniqueSceptre8",
         "IsAlternateArt": false
     },
     {
@@ -760,6 +868,7 @@
         "Name": "Death's Harp",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/DeathsHarp.dds",
+        "VisualId": "FourUniqueBow6",
         "IsAlternateArt": false
     },
     {
@@ -767,6 +876,7 @@
         "Name": "Deathblow",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Deathblow.dds",
+        "VisualId": "FourUniqueGlovesStrDex3",
         "IsAlternateArt": false
     },
     {
@@ -774,6 +884,7 @@
         "Name": "Deathrattle",
         "ItemClass": "Focii",
         "Icon": "Art/2DItems/Offhand/Foci/Uniques/DeathRattle.dds",
+        "VisualId": "FourUniqueFocus1",
         "IsAlternateArt": false
     },
     {
@@ -781,6 +892,7 @@
         "Name": "Decree of Acuity",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/SightlessConviction.dds",
+        "VisualId": "FourUniqueHelmetStrDex9_",
         "IsAlternateArt": false
     },
     {
@@ -788,6 +900,7 @@
         "Name": "Decree of Flight",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/BoundlessAuthority.dds",
+        "VisualId": "FourUniqueBootsStrInt9",
         "IsAlternateArt": false
     },
     {
@@ -795,6 +908,7 @@
         "Name": "Decree of Loyalty",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/UnfalteringFaith.dds",
+        "VisualId": "FourUniqueBodyStrInt16",
         "IsAlternateArt": false
     },
     {
@@ -802,6 +916,7 @@
         "Name": "Defiance of Destiny",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/DefianceOfDestiny.dds",
+        "VisualId": "FourUniqueAmulet8",
         "IsAlternateArt": false
     },
     {
@@ -809,6 +924,7 @@
         "Name": "Deidbell",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Deidbell.dds",
+        "VisualId": "FourUniqueHelmetStr5",
         "IsAlternateArt": false
     },
     {
@@ -816,6 +932,7 @@
         "Name": "Demon Stitcher",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/DemonStitcher.dds",
+        "VisualId": "FourUniqueGlovesInt5",
         "IsAlternateArt": false
     },
     {
@@ -823,6 +940,7 @@
         "Name": "Dionadair",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Dionadair.dds",
+        "VisualId": "FourUniqueShieldStr1",
         "IsAlternateArt": false
     },
     {
@@ -830,6 +948,7 @@
         "Name": "Doedre's Damning",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/DoedresDamning.dds",
+        "VisualId": "FourUniqueRing5",
         "IsAlternateArt": false
     },
     {
@@ -837,6 +956,7 @@
         "Name": "Doedre's Tenure",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/EnraptHands.dds",
+        "VisualId": "FourUniqueGlovesInt3",
         "IsAlternateArt": false
     },
     {
@@ -844,6 +964,7 @@
         "Name": "Doomfletch",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/Doomfletch.dds",
+        "VisualId": "FourUniqueBow5",
         "IsAlternateArt": false
     },
     {
@@ -851,6 +972,7 @@
         "Name": "Doomgate",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Doomgate.dds",
+        "VisualId": "FourUniqueShieldStr3",
         "IsAlternateArt": false
     },
     {
@@ -858,6 +980,7 @@
         "Name": "Doryani's Prototype",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/DoryanisPrototype.dds",
+        "VisualId": "FourUniqueBodyStrDex6",
         "IsAlternateArt": false
     },
     {
@@ -865,6 +988,7 @@
         "Name": "Double Vision",
         "ItemClass": "Crossbow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/DoubleVision.dds",
+        "VisualId": "FourUniqueCrossbow5_",
         "IsAlternateArt": false
     },
     {
@@ -872,6 +996,7 @@
         "Name": "Dreadfist",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Dreadfist.dds",
+        "VisualId": "FourUniqueGlovesStr4",
         "IsAlternateArt": false
     },
     {
@@ -879,6 +1004,7 @@
         "Name": "Dreadroar",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/Dreadroar.dds",
+        "VisualId": "FourUniqueAmulet11b__",
         "IsAlternateArt": false
     },
     {
@@ -886,6 +1012,7 @@
         "Name": "Dream Fragments",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/DreamFragments.dds",
+        "VisualId": "FourUniqueRing11",
         "IsAlternateArt": false
     },
     {
@@ -893,6 +1020,7 @@
         "Name": "Dreamer's Benediction",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/HandOfTheLords.dds",
+        "VisualId": "FourUniqueGlovesDexInt7_",
         "IsAlternateArt": false
     },
     {
@@ -900,6 +1028,7 @@
         "Name": "Drillneck",
         "ItemClass": "Quiver",
         "Icon": "Art/2DItems/Quivers/Uniques/Drillneck.dds",
+        "VisualId": "FourUniqueQuiver12",
         "IsAlternateArt": false
     },
     {
@@ -907,6 +1036,7 @@
         "Name": "Duality",
         "ItemClass": "Warstaff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Uniques/Stjorvar.dds",
+        "VisualId": "FourUniqueQuarterstaff14",
         "IsAlternateArt": false
     },
     {
@@ -914,6 +1044,7 @@
         "Name": "Dunkelhalt",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Dunkelhalt.dds",
+        "VisualId": "FourUniqueShieldDex1",
         "IsAlternateArt": false
     },
     {
@@ -921,6 +1052,7 @@
         "Name": "Dusk Vigil",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/DuskVigil.dds",
+        "VisualId": "FourUniqueStaff1",
         "IsAlternateArt": false
     },
     {
@@ -928,6 +1060,7 @@
         "Name": "Duskblight",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Duskblight.dds",
+        "VisualId": "FourUniqueBootsStrDex6",
         "IsAlternateArt": false
     },
     {
@@ -935,6 +1068,7 @@
         "Name": "Dustbloom",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Dustbloom.dds",
+        "VisualId": "FourUniqueBodyDex6",
         "IsAlternateArt": false
     },
     {
@@ -942,6 +1076,7 @@
         "Name": "Earthbound",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/Earthbound.dds",
+        "VisualId": "FourUniqueStaff3",
         "IsAlternateArt": false
     },
     {
@@ -949,6 +1084,7 @@
         "Name": "Echo of Kalandra",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/IterExsilium.dds",
+        "VisualId": "FourUniqueTwoHandSword17",
         "IsAlternateArt": false
     },
     {
@@ -956,6 +1092,7 @@
         "Name": "Edge of Confluence",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/EdgeOfConfluence.dds",
+        "VisualId": "FourUniqueTwoHandSword15",
         "IsAlternateArt": false
     },
     {
@@ -963,6 +1100,7 @@
         "Name": "Edyrn's Tusks",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/EdyrnsTusks.dds",
+        "VisualId": "FourUniqueBodyStr3",
         "IsAlternateArt": false
     },
     {
@@ -970,6 +1108,7 @@
         "Name": "Effigy of Cruelty",
         "ItemClass": "Focii",
         "Icon": "Art/2DItems/Offhand/Foci/Uniques/EffigyOfCruelty.dds",
+        "VisualId": "FourUniqueFocus3",
         "IsAlternateArt": false
     },
     {
@@ -977,6 +1116,7 @@
         "Name": "Elevore",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Elevore.dds",
+        "VisualId": "FourUniqueHelmetDex5",
         "IsAlternateArt": false
     },
     {
@@ -984,6 +1124,7 @@
         "Name": "Elysium",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/WarpedHorizon.dds",
+        "VisualId": "FourUniqueOneHandSword6_",
         "IsAlternateArt": false
     },
     {
@@ -991,6 +1132,7 @@
         "Name": "Empire's Grasp",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/EmpiresGrasp.dds",
+        "VisualId": "FourUniqueGlovesStr7",
         "IsAlternateArt": false
     },
     {
@@ -998,6 +1140,7 @@
         "Name": "Enezun's Charge",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/EnezunsCharge.dds",
+        "VisualId": "FourUniqueWand5",
         "IsAlternateArt": false
     },
     {
@@ -1005,6 +1148,7 @@
         "Name": "Enfolding Dawn",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/EnfoldingDawn.dds",
+        "VisualId": "FourUniqueBodyStrInt1_",
         "IsAlternateArt": false
     },
     {
@@ -1012,6 +1156,7 @@
         "Name": "Erian's Cobble",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/GrimrotCoif.dds",
+        "VisualId": "FourUniqueHelmetStrDex2",
         "IsAlternateArt": false
     },
     {
@@ -1019,6 +1164,7 @@
         "Name": "Ervig's Cane",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/ErvigsRuin.dds",
+        "VisualId": "FourUniqueStaff4__",
         "IsAlternateArt": false
     },
     {
@@ -1026,6 +1172,7 @@
         "Name": "Eshtera's Path",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/RimeveilSeal.dds",
+        "VisualId": "FourUniqueSanctum4b",
         "IsAlternateArt": false
     },
     {
@@ -1033,6 +1180,7 @@
         "Name": "Essentia Sanguis",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/EssentiaSanguis.dds",
+        "VisualId": "FourUniqueGlovesDexInt5",
         "IsAlternateArt": false
     },
     {
@@ -1040,6 +1188,7 @@
         "Name": "Eventide Petals",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/Nattblom.dds",
+        "VisualId": "FourUniqueAmulet22",
         "IsAlternateArt": false
     },
     {
@@ -1047,6 +1196,7 @@
         "Name": "Evergrasping Ring",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/EvergraspingRing.dds",
+        "VisualId": "FourUniqueRing22",
         "IsAlternateArt": false
     },
     {
@@ -1054,6 +1204,7 @@
         "Name": "Eye of Chayula",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/EyeOfChayula.dds",
+        "VisualId": "FourUniqueAmulet19_",
         "IsAlternateArt": false
     },
     {
@@ -1061,6 +1212,7 @@
         "Name": "Eyes of the Runefather",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Vindromyr.dds",
+        "VisualId": "FourUniqueShieldStrDex12",
         "IsAlternateArt": false
     },
     {
@@ -1068,6 +1220,7 @@
         "Name": "Ezomyte Peak",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/EzomytePeak.dds",
+        "VisualId": "FourUniqueHelmetStr2",
         "IsAlternateArt": false
     },
     {
@@ -1075,6 +1228,7 @@
         "Name": "Facebreaker",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Facebreaker.dds",
+        "VisualId": "FourUniqueGlovesStr1",
         "IsAlternateArt": false
     },
     {
@@ -1082,6 +1236,7 @@
         "Name": "Fairgraves' Curse",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/DealersHand.dds",
+        "VisualId": "FourUniqueBow9",
         "IsAlternateArt": false
     },
     {
@@ -1089,6 +1244,7 @@
         "Name": "Feathered Fortress",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/FeatheredFortress.dds",
+        "VisualId": "FourUniqueShieldStrDex4",
         "IsAlternateArt": false
     },
     {
@@ -1096,6 +1252,7 @@
         "Name": "Fellflight",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/Fellflight.dds",
+        "VisualId": "FourUniqueAmulet11c",
         "IsAlternateArt": false
     },
     {
@@ -1103,6 +1260,7 @@
         "Name": "Fidelio",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Fidelio.dds",
+        "VisualId": "FourUniqueHelmetDexInt7",
         "IsAlternateArt": false
     },
     {
@@ -1110,6 +1268,7 @@
         "Name": "Fireflower",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/Fireflower.dds",
+        "VisualId": "FourUniqueAmulet18",
         "IsAlternateArt": false
     },
     {
@@ -1117,6 +1276,7 @@
         "Name": "Fixation of Yix",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/FixationOfYix.dds",
+        "VisualId": "FourUniqueAmulet16",
         "IsAlternateArt": false
     },
     {
@@ -1124,6 +1284,7 @@
         "Name": "Flesh Crucible",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/Uniques/Vivisection.dds",
+        "VisualId": "FourUniqueJewel13",
         "IsAlternateArt": false
     },
     {
@@ -1131,6 +1292,7 @@
         "Name": "Font of Power",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/FontOfPower.dds",
+        "VisualId": "FourUniqueSceptre4",
         "IsAlternateArt": false
     },
     {
@@ -1138,6 +1300,7 @@
         "Name": "For Utopia",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/StoneUniqueCharm.dds",
+        "VisualId": "FourUniqueCharm6_",
         "IsAlternateArt": false
     },
     {
@@ -1145,6 +1308,7 @@
         "Name": "Forbidden Gaze",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/ForbiddenGaze.dds",
+        "VisualId": "FourUniqueHelmetInt4",
         "IsAlternateArt": false
     },
     {
@@ -1152,6 +1316,7 @@
         "Name": "Forgotten Warden",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TheAncientOrder.dds",
+        "VisualId": "FourUniqueBodyDexInt14",
         "IsAlternateArt": false
     },
     {
@@ -1159,6 +1324,7 @@
         "Name": "Forsaken Bangle",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/ChaosUniqueCharm.dds",
+        "VisualId": "FourUniqueCharm11",
         "IsAlternateArt": false
     },
     {
@@ -1166,6 +1332,7 @@
         "Name": "Foxshade",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Foxform.dds",
+        "VisualId": "FourUniqueBodyDex2",
         "IsAlternateArt": false
     },
     {
@@ -1173,6 +1340,7 @@
         "Name": "From Nothing",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/RitualJewel.dds",
+        "VisualId": "FourUniqueJewel6",
         "IsAlternateArt": false
     },
     {
@@ -1180,6 +1348,7 @@
         "Name": "Frostbreath",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Frostbreath.dds",
+        "VisualId": "FourUniqueOneHandMace3",
         "IsAlternateArt": false
     },
     {
@@ -1187,6 +1356,7 @@
         "Name": "Fury of the King",
         "ItemClass": "Talisman",
         "Icon": "Art/2DItems/Offhand/Talismans/Uniques/VesselOfWrath.dds",
+        "VisualId": "FourUniqueTalisman14",
         "IsAlternateArt": false
     },
     {
@@ -1194,6 +1364,7 @@
         "Name": "Gamblesprint",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Gamblesprint.dds",
+        "VisualId": "FourUniqueBootsDex3",
         "IsAlternateArt": false
     },
     {
@@ -1201,6 +1372,7 @@
         "Name": "Gatecrasher",
         "ItemClass": "Crossbow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/ImpactCrossbow.dds",
+        "VisualId": "FourUniqueCrossbow3",
         "IsAlternateArt": false
     },
     {
@@ -1208,6 +1380,7 @@
         "Name": "Geofri's Sanctuary",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/GeofrisSanctuary.dds",
+        "VisualId": "FourUniqueBodyStrInt11",
         "IsAlternateArt": false
     },
     {
@@ -1215,6 +1388,7 @@
         "Name": "Ghostmarch",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Ghostmarch.dds",
+        "VisualId": "FourUniqueBootsDexInt2",
         "IsAlternateArt": false
     },
     {
@@ -1222,6 +1396,7 @@
         "Name": "Ghostwrithe",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Ghostwrithe.dds",
+        "VisualId": "FourUniqueBodyInt1_",
         "IsAlternateArt": false
     },
     {
@@ -1229,6 +1404,7 @@
         "Name": "Gifts from Above",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/GiftsFromAbove.dds",
+        "VisualId": "FourUniqueRing25",
         "IsAlternateArt": false
     },
     {
@@ -1236,6 +1412,7 @@
         "Name": "Glimpse of Chaos",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/GlimpseOfChaos.dds",
+        "VisualId": "FourUniqueUltimatum1",
         "IsAlternateArt": false
     },
     {
@@ -1243,6 +1420,7 @@
         "Name": "Gloamgown",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Gloamgown.dds",
+        "VisualId": "FourUniqueBodyInt9_",
         "IsAlternateArt": false
     },
     {
@@ -1250,6 +1428,7 @@
         "Name": "Gloomform",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/GatheringGloom.dds",
+        "VisualId": "FourUniqueBodyDexInt2",
         "IsAlternateArt": false
     },
     {
@@ -1257,6 +1436,7 @@
         "Name": "Glowswarm",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/Glowswarm.dds",
+        "VisualId": "FourUniqueRing4_",
         "IsAlternateArt": false
     },
     {
@@ -1264,6 +1444,7 @@
         "Name": "Goldrim",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Goldrim.dds",
+        "VisualId": "FourUniqueHelmetDex2",
         "IsAlternateArt": false
     },
     {
@@ -1271,6 +1452,7 @@
         "Name": "Goregirdle",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/Goregirdle.dds",
+        "VisualId": "FourUniqueBelt10",
         "IsAlternateArt": false
     },
     {
@@ -1278,6 +1460,7 @@
         "Name": "Grand Spectrum",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/Uniques/GrandSpectrum_Ruby.dds",
+        "VisualId": "FourUniqueJewel1",
         "IsAlternateArt": false
     },
     {
@@ -1285,6 +1468,7 @@
         "Name": "Grand Spectrum",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/Uniques/GrandSpectrum_Emerald.dds",
+        "VisualId": "FourUniqueJewel2",
         "IsAlternateArt": false
     },
     {
@@ -1292,6 +1476,7 @@
         "Name": "Grand Spectrum",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/Uniques/GrandSpectrum_Sapphire.dds",
+        "VisualId": "FourUniqueJewel3_",
         "IsAlternateArt": false
     },
     {
@@ -1299,6 +1484,7 @@
         "Name": "Grasp of Undeath",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/RodOfEnervation.dds",
+        "VisualId": "FourUniqueWand6",
         "IsAlternateArt": false
     },
     {
@@ -1306,6 +1492,7 @@
         "Name": "Gravebind",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Gravebind.dds",
+        "VisualId": "FourUniqueGlovesStrInt1_",
         "IsAlternateArt": false
     },
     {
@@ -1313,6 +1500,7 @@
         "Name": "Graveturn Bell",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/DeadRinger.dds",
+        "VisualId": "FourUniqueWand10",
         "IsAlternateArt": false
     },
     {
@@ -1320,6 +1508,7 @@
         "Name": "Greed's Embrace",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/GreedsEmbrace.dds",
+        "VisualId": "FourUniqueBodyStr8",
         "IsAlternateArt": false
     },
     {
@@ -1327,6 +1516,7 @@
         "Name": "Greentusk",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Greentusk.dds",
+        "VisualId": "FourUniqueOneHandSword1c",
         "IsAlternateArt": false
     },
     {
@@ -1334,6 +1524,7 @@
         "Name": "Greymake",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Greymake.dds",
+        "VisualId": "FourUniqueHelmetStrDex1_",
         "IsAlternateArt": false
     },
     {
@@ -1341,6 +1532,7 @@
         "Name": "Grip of Kulemak",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/TokenOfPassage01.dds",
+        "VisualId": "FourUniqueRing33_a",
         "IsAlternateArt": false
     },
     {
@@ -1348,6 +1540,7 @@
         "Name": "Grip of Kulemak",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/TokenOfPassage02.dds",
+        "VisualId": "FourUniqueRing33_b",
         "IsAlternateArt": false
     },
     {
@@ -1355,6 +1548,7 @@
         "Name": "Grip of Kulemak",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/TokenOfPassage03.dds",
+        "VisualId": "FourUniqueRing33_c",
         "IsAlternateArt": false
     },
     {
@@ -1362,6 +1556,7 @@
         "Name": "Grip of Kulemak",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/TokenOfPassage04.dds",
+        "VisualId": "FourUniqueRing33_d",
         "IsAlternateArt": false
     },
     {
@@ -1369,6 +1564,7 @@
         "Name": "Grip of Kulemak",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/TokenOfPassage05.dds",
+        "VisualId": "FourUniqueRing33__e",
         "IsAlternateArt": false
     },
     {
@@ -1376,6 +1572,7 @@
         "Name": "Grip of Winter",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/GripOfWinter.dds",
+        "VisualId": "FourUniqueGlovesDex2",
         "IsAlternateArt": false
     },
     {
@@ -1383,6 +1580,7 @@
         "Name": "Guiding Palm",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/GuidingPalmFire.dds",
+        "VisualId": "FourUniqueSceptre6a__",
         "IsAlternateArt": false
     },
     {
@@ -1390,6 +1588,7 @@
         "Name": "Guiding Palm",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/GuidingPalmCold.dds",
+        "VisualId": "FourUniqueSceptre6b",
         "IsAlternateArt": false
     },
     {
@@ -1397,6 +1596,7 @@
         "Name": "Guiding Palm",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/GuidingPalmLightning.dds",
+        "VisualId": "FourUniqueSceptre6c",
         "IsAlternateArt": false
     },
     {
@@ -1404,6 +1604,7 @@
         "Name": "Guiding Palm of the Eye",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/GuidingPalmCold.dds",
+        "VisualId": "FourUniqueSceptre6b",
         "IsAlternateArt": false
     },
     {
@@ -1411,6 +1612,7 @@
         "Name": "Guiding Palm of the Heart",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/GuidingPalmFire.dds",
+        "VisualId": "FourUniqueSceptre6a__",
         "IsAlternateArt": false
     },
     {
@@ -1418,6 +1620,7 @@
         "Name": "Guiding Palm of the Mind",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/GuidingPalmLightning.dds",
+        "VisualId": "FourUniqueSceptre6c",
         "IsAlternateArt": false
     },
     {
@@ -1425,6 +1628,7 @@
         "Name": "Hand of Weeping Black",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/ArmOfSaresh.dds",
+        "VisualId": "FourUniqueSceptre16",
         "IsAlternateArt": false
     },
     {
@@ -1432,6 +1636,7 @@
         "Name": "Hand of Wisdom and Action",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/HandOfWisdomAndAction.dds",
+        "VisualId": "FourUniqueBreach2",
         "IsAlternateArt": false
     },
     {
@@ -1439,6 +1644,7 @@
         "Name": "Hateforge",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Hateforge.dds",
+        "VisualId": "FourUniqueUltimatum4",
         "IsAlternateArt": false
     },
     {
@@ -1446,6 +1652,7 @@
         "Name": "Headhunter",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/Headhunter.dds",
+        "VisualId": "FourUniqueBelt18__",
         "IsAlternateArt": false
     },
     {
@@ -1453,6 +1660,7 @@
         "Name": "Heart of the Well",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/Uniques/ApostatesHeart.dds",
+        "VisualId": "FourUniqueJewel12_",
         "IsAlternateArt": false
     },
     {
@@ -1460,6 +1668,7 @@
         "Name": "Heartbound Loop",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/HeartboundLoop.dds",
+        "VisualId": "FourUniqueRing23",
         "IsAlternateArt": false
     },
     {
@@ -1467,6 +1676,7 @@
         "Name": "Heatshiver",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Heatshiver.dds",
+        "VisualId": "FourUniqueHelmetDex9",
         "IsAlternateArt": false
     },
     {
@@ -1474,6 +1684,7 @@
         "Name": "Heroic Tragedy",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/ExpeditionJewel.dds",
+        "VisualId": "FourUniqueJewel5",
         "IsAlternateArt": false
     },
     {
@@ -1481,6 +1692,7 @@
         "Name": "Hiltless",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Hiltless.dds",
+        "VisualId": "FourUniqueTwoHandSword6",
         "IsAlternateArt": false
     },
     {
@@ -1488,6 +1700,7 @@
         "Name": "Hinekora's Sight",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/HinekorasSight.dds",
+        "VisualId": "FourUniqueAmulet21",
         "IsAlternateArt": false
     },
     {
@@ -1495,6 +1708,7 @@
         "Name": "Hinekora's Will",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/HinekorasFarsight.dds",
+        "VisualId": "FourUniqueAmulet21b",
         "IsAlternateArt": false
     },
     {
@@ -1502,6 +1716,7 @@
         "Name": "Hoghunt",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/Hoghunt.dds",
+        "VisualId": "FourUniqueTwoHandMace1",
         "IsAlternateArt": false
     },
     {
@@ -1509,6 +1724,7 @@
         "Name": "Horns of Brynden",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/HornsOfBrynden.dds",
+        "VisualId": "FourUniqueHelmetStr1a",
         "IsAlternateArt": false
     },
     {
@@ -1516,6 +1732,7 @@
         "Name": "Horror's Flight",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/ChokingMists.dds",
+        "VisualId": "FourUniqueGlovesDex9",
         "IsAlternateArt": false
     },
     {
@@ -1523,6 +1740,7 @@
         "Name": "Hrimnor's Hymn",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/HrimnorsHymn.dds",
+        "VisualId": "FourUniqueTwoHandMace2",
         "IsAlternateArt": false
     },
     {
@@ -1530,6 +1748,7 @@
         "Name": "Hyrri's Ire",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/HyrrisIre.dds",
+        "VisualId": "FourUniqueBodyDex15",
         "IsAlternateArt": false
     },
     {
@@ -1537,6 +1756,7 @@
         "Name": "Hysseg's Claw",
         "ItemClass": "Talisman",
         "Icon": "Art/2DItems/Offhand/Talismans/Uniques/HandOfTheClan.dds",
+        "VisualId": "FourUniqueTalisman4",
         "IsAlternateArt": false
     },
     {
@@ -1544,6 +1764,7 @@
         "Name": "Icefang Orbit",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/IcefangOrbit.dds",
+        "VisualId": "FourUniqueRing2a",
         "IsAlternateArt": false
     },
     {
@@ -1551,6 +1772,7 @@
         "Name": "Icetomb",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Icetomb.dds",
+        "VisualId": "FourUniqueBodyStrInt3",
         "IsAlternateArt": false
     },
     {
@@ -1558,6 +1780,7 @@
         "Name": "Idle Hands",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/IdleHands.dds",
+        "VisualId": "FourUniqueGlovesDex4",
         "IsAlternateArt": false
     },
     {
@@ -1565,6 +1788,7 @@
         "Name": "Idol of Uldurn",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/IdolOfUldurn.dds",
+        "VisualId": "FourUniqueAmulet2",
         "IsAlternateArt": false
     },
     {
@@ -1572,6 +1796,7 @@
         "Name": "Igniferis",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/Igniferis.dds",
+        "VisualId": "FourUniqueAmulet1",
         "IsAlternateArt": false
     },
     {
@@ -1579,6 +1804,7 @@
         "Name": "Immaculate Adherence",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/ChainsOfAdherence.dds",
+        "VisualId": "FourUniqueAmulet23",
         "IsAlternateArt": false
     },
     {
@@ -1586,6 +1812,7 @@
         "Name": "Indigon",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Indigon.dds",
+        "VisualId": "FourUniqueHelmetInt11",
         "IsAlternateArt": false
     },
     {
@@ -1593,6 +1820,7 @@
         "Name": "Ingenuity",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/Widowmaker.dds",
+        "VisualId": "FourUniqueRitual3",
         "IsAlternateArt": false
     },
     {
@@ -1600,6 +1828,7 @@
         "Name": "Innsmouth",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Innsmouth.dds",
+        "VisualId": "FourUniqueHelmetDex1",
         "IsAlternateArt": false
     },
     {
@@ -1607,6 +1836,7 @@
         "Name": "Ironbound",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/Ironbound.dds",
+        "VisualId": "FourUniqueBow3",
         "IsAlternateArt": false
     },
     {
@@ -1614,6 +1844,7 @@
         "Name": "Irongrasp",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Irongrasp.dds",
+        "VisualId": "FourUniqueBodyStrDex3_",
         "IsAlternateArt": false
     },
     {
@@ -1621,6 +1852,7 @@
         "Name": "Ironride",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Ironride.dds",
+        "VisualId": "FourUniqueHelmetStrDex3",
         "IsAlternateArt": false
     },
     {
@@ -1628,6 +1860,7 @@
         "Name": "Jarngreipr",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Jarngreipr.dds",
+        "VisualId": "FourUniqueGlovesStrDex1",
         "IsAlternateArt": false
     },
     {
@@ -1635,6 +1868,7 @@
         "Name": "Kalandra's Touch",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/MirrorRing.dds",
+        "VisualId": "FourUniqueRing32_",
         "IsAlternateArt": false
     },
     {
@@ -1642,6 +1876,7 @@
         "Name": "Kaltenhalt",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Kaltenhalt.dds",
+        "VisualId": "FourUniqueShieldDex5",
         "IsAlternateArt": false
     },
     {
@@ -1649,6 +1884,7 @@
         "Name": "Kaom's Heart",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/KaomsHeart.dds",
+        "VisualId": "FourUniqueBodyStr14",
         "IsAlternateArt": false
     },
     {
@@ -1656,6 +1892,7 @@
         "Name": "Kaom's Roots",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/KaomsRoots.dds",
+        "VisualId": "FourUniqueBootsStr7",
         "IsAlternateArt": false
     },
     {
@@ -1663,6 +1900,7 @@
         "Name": "Keelhaul",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/Keelhaul.dds",
+        "VisualId": "FourUniqueBelt3",
         "IsAlternateArt": false
     },
     {
@@ -1670,6 +1908,7 @@
         "Name": "Keeper of the Arc",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/KeeperOfTheArc.dds",
+        "VisualId": "FourUniqueExpedition2",
         "IsAlternateArt": false
     },
     {
@@ -1677,6 +1916,7 @@
         "Name": "Killjoy",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Killjoy.dds",
+        "VisualId": "FourUniqueGlovesDexInt2",
         "IsAlternateArt": false
     },
     {
@@ -1684,6 +1924,7 @@
         "Name": "Kitoko's Current",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/GaruksCurrent.dds",
+        "VisualId": "FourUniqueGlovesInt4_",
         "IsAlternateArt": false
     },
     {
@@ -1691,6 +1932,7 @@
         "Name": "Lavianga's Spirits",
         "ItemClass": "Flask",
         "Icon": "Art/2DItems/Flasks/Uniques/LaviangasSpirit.dds",
+        "VisualId": "FourUniqueManaFlask1",
         "IsAlternateArt": false
     },
     {
@@ -1698,6 +1940,7 @@
         "Name": "Leer Cast",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Leercast.dds",
+        "VisualId": "FourUniqueHelmetDexInt3",
         "IsAlternateArt": false
     },
     {
@@ -1705,6 +1948,7 @@
         "Name": "Legionstride",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Legionstride.dds",
+        "VisualId": "FourUniqueBootsStr1",
         "IsAlternateArt": false
     },
     {
@@ -1712,6 +1956,7 @@
         "Name": "Leopold's Applause",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/LeopoldsApplause.dds",
+        "VisualId": "FourUniqueGlovesInt7",
         "IsAlternateArt": false
     },
     {
@@ -1719,6 +1964,7 @@
         "Name": "Levinstone",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/StoneOfOndar.dds",
+        "VisualId": "FourUniqueRing13",
         "IsAlternateArt": false
     },
     {
@@ -1726,6 +1972,7 @@
         "Name": "Lifesprig",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/Lifesprig.dds",
+        "VisualId": "FourUniqueWand3",
         "IsAlternateArt": false
     },
     {
@@ -1733,6 +1980,7 @@
         "Name": "Lightning Coil",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/LightningCoil.dds",
+        "VisualId": "FourUniqueBodyStrDex8",
         "IsAlternateArt": false
     },
     {
@@ -1740,6 +1988,7 @@
         "Name": "Ligurium Talisman",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/LiguriumTalisman.dds",
+        "VisualId": "FourUniqueAmulet10_",
         "IsAlternateArt": false
     },
     {
@@ -1747,6 +1996,7 @@
         "Name": "Liminal Coil",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/CoilOfUndoing.dds",
+        "VisualId": "FourUniqueWand15_",
         "IsAlternateArt": false
     },
     {
@@ -1754,6 +2004,7 @@
         "Name": "Lioneye's Glare",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/LioneyesGlare.dds",
+        "VisualId": "FourUniqueBow13_",
         "IsAlternateArt": false
     },
     {
@@ -1761,6 +2012,7 @@
         "Name": "Lochtonial Caress",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/LochtonialCaress.dds",
+        "VisualId": "FourUniqueGlovesStr3",
         "IsAlternateArt": false
     },
     {
@@ -1768,6 +2020,7 @@
         "Name": "Loreweave",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Loreweave.dds",
+        "VisualId": "FourUniqueBodyStrInt14",
         "IsAlternateArt": false
     },
     {
@@ -1775,6 +2028,7 @@
         "Name": "Luminous Pace",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/BatedPace.dds",
+        "VisualId": "FourUniqueBootsInt1",
         "IsAlternateArt": false
     },
     {
@@ -1782,6 +2036,7 @@
         "Name": "Lycosidae",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Lycosa.dds",
+        "VisualId": "FourUniqueShieldStr6_",
         "IsAlternateArt": false
     },
     {
@@ -1789,6 +2044,7 @@
         "Name": "Mageblood",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/Mageblood.dds",
+        "VisualId": "FourUniqueBelt24",
         "IsAlternateArt": false
     },
     {
@@ -1796,6 +2052,7 @@
         "Name": "Mahuxotl's Machination",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/MahuxotlsMachination.dds",
+        "VisualId": "FourUniqueUltimatum3",
         "IsAlternateArt": false
     },
     {
@@ -1803,6 +2060,7 @@
         "Name": "Makoto",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Makoto.dds",
+        "VisualId": "FourUniqueTwoHandSword14_",
         "IsAlternateArt": false
     },
     {
@@ -1810,6 +2068,7 @@
         "Name": "Maligaro's Virtuosity",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/MaligarosVirtuosity.dds",
+        "VisualId": "FourUniqueGlovesDex6",
         "IsAlternateArt": false
     },
     {
@@ -1817,6 +2076,7 @@
         "Name": "Marohi Erqi",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/MarohiErqi.dds",
+        "VisualId": "FourUniqueTwoHandMace10",
         "IsAlternateArt": false
     },
     {
@@ -1824,6 +2084,7 @@
         "Name": "Mask of the Sanguimancer",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/PhantomBlood.dds",
+        "VisualId": "FourUniqueHelmetDexInt2_",
         "IsAlternateArt": false
     },
     {
@@ -1831,6 +2092,7 @@
         "Name": "Mask of the Stitched Demon",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/MaskOfTheStitchedDemon.dds",
+        "VisualId": "FourUniqueHelmetInt5",
         "IsAlternateArt": false
     },
     {
@@ -1838,6 +2100,7 @@
         "Name": "Matsya",
         "ItemClass": "Warstaff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Uniques/Matsya.dds",
+        "VisualId": "FourUniqueQuarterstaff5",
         "IsAlternateArt": false
     },
     {
@@ -1845,6 +2108,7 @@
         "Name": "Megalomaniac",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/DeliriumJewel.dds",
+        "VisualId": "FourUniqueJewel4",
         "IsAlternateArt": false
     },
     {
@@ -1852,6 +2116,7 @@
         "Name": "Meginord's Girdle",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/MeginordsGirdle.dds",
+        "VisualId": "FourUniqueBelt1",
         "IsAlternateArt": false
     },
     {
@@ -1859,6 +2124,7 @@
         "Name": "Melting Maelstrom",
         "ItemClass": "Flask",
         "Icon": "Art/2DItems/Flasks/Uniques/MeltingMaelstrom.dds",
+        "VisualId": "FourUniqueDelirium3",
         "IsAlternateArt": false
     },
     {
@@ -1866,6 +2132,7 @@
         "Name": "Merit of Service",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/MeritOfService.dds",
+        "VisualId": "FourUniqueShieldStrDex2_",
         "IsAlternateArt": false
     },
     {
@@ -1873,6 +2140,7 @@
         "Name": "Midnight Braid",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/MidnightBraid.dds",
+        "VisualId": "FourUniqueBelt2",
         "IsAlternateArt": false
     },
     {
@@ -1880,6 +2148,7 @@
         "Name": "Mind of the Council",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/MindOfTheCouncil.dds",
+        "VisualId": "FourUniqueHelmetDexInt8",
         "IsAlternateArt": false
     },
     {
@@ -1887,6 +2156,7 @@
         "Name": "Ming's Heart",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/MingsHeart.dds",
+        "VisualId": "FourUniqueRing16",
         "IsAlternateArt": false
     },
     {
@@ -1894,6 +2164,7 @@
         "Name": "Mist Whisper",
         "ItemClass": "Crossbow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/MistWhisper.dds",
+        "VisualId": "FourUniqueCrossbow1",
         "IsAlternateArt": false
     },
     {
@@ -1901,6 +2172,7 @@
         "Name": "Mjölner",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Mjolner.dds",
+        "VisualId": "FourUniqueOneHandMace13",
         "IsAlternateArt": false
     },
     {
@@ -1908,6 +2180,7 @@
         "Name": "Molten Tenet",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/Infernoclasp.dds",
+        "VisualId": "FourUniqueBelt9",
         "IsAlternateArt": false
     },
     {
@@ -1915,6 +2188,7 @@
         "Name": "Morior Invictus",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/MoriorInvictus_M.dds",
+        "VisualId": "FourUniquePinnacle1",
         "IsAlternateArt": false
     },
     {
@@ -1922,6 +2196,7 @@
         "Name": "Murkshaft",
         "ItemClass": "Quiver",
         "Icon": "Art/2DItems/Quivers/Uniques/Murkshaft.dds",
+        "VisualId": "FourUniqueQuiver6_",
         "IsAlternateArt": false
     },
     {
@@ -1929,6 +2204,7 @@
         "Name": "Myris Uxor",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/MyrisUxor.dds",
+        "VisualId": "FourUniqueHelmetDex10_",
         "IsAlternateArt": false
     },
     {
@@ -1936,6 +2212,7 @@
         "Name": "Nascent Hope",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/ThawingUniqueCharm.dds",
+        "VisualId": "FourUniqueCharm1_",
         "IsAlternateArt": false
     },
     {
@@ -1943,6 +2220,7 @@
         "Name": "Nazir's Judgement",
         "ItemClass": "Warstaff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Uniques/NazirsJudgement.dds",
+        "VisualId": "FourUniqueQuarterstaff6__",
         "IsAlternateArt": false
     },
     {
@@ -1950,6 +2228,7 @@
         "Name": "Nebuloch",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Nebuloch.dds",
+        "VisualId": "FourUniqueOneHandMace7",
         "IsAlternateArt": false
     },
     {
@@ -1957,6 +2236,7 @@
         "Name": "Necromantle",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Necromantle.dds",
+        "VisualId": "FourUniqueBodyInt4",
         "IsAlternateArt": false
     },
     {
@@ -1964,6 +2244,7 @@
         "Name": "Ngamahu's Chosen",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/RubyUniqueCharm.dds",
+        "VisualId": "FourUniqueCharm8",
         "IsAlternateArt": false
     },
     {
@@ -1971,6 +2252,7 @@
         "Name": "Nightfall",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/TulShield.dds",
+        "VisualId": "FourUniqueShieldStr14",
         "IsAlternateArt": false
     },
     {
@@ -1978,6 +2260,7 @@
         "Name": "Nighthowl",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/Nighthowl.dds",
+        "VisualId": "FourUniqueAmulet11a",
         "IsAlternateArt": false
     },
     {
@@ -1985,6 +2268,7 @@
         "Name": "Nightscale",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Nightscale.dds",
+        "VisualId": "FourUniqueGlovesInt6",
         "IsAlternateArt": false
     },
     {
@@ -1992,6 +2276,7 @@
         "Name": "Nightwalker",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Shadowstep.dds",
+        "VisualId": "FourUniqueBootsDexInt1",
         "IsAlternateArt": false
     },
     {
@@ -1999,6 +2284,7 @@
         "Name": "Nocturne",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Nocturne.dds",
+        "VisualId": "FourUniqueShieldDex2",
         "IsAlternateArt": false
     },
     {
@@ -2006,6 +2292,7 @@
         "Name": "Northpaw",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Northpaw.dds",
+        "VisualId": "FourUniqueGlovesDex1____",
         "IsAlternateArt": false
     },
     {
@@ -2013,6 +2300,7 @@
         "Name": "Oaksworn",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Oaksworn.dds",
+        "VisualId": "FourUniqueShieldStrInt2",
         "IsAlternateArt": false
     },
     {
@@ -2020,6 +2308,7 @@
         "Name": "Obern's Bastion",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/ObernsBastion.dds",
+        "VisualId": "FourUniqueBootsStrDex3",
         "IsAlternateArt": false
     },
     {
@@ -2027,6 +2316,7 @@
         "Name": "Olroth's Resolve",
         "ItemClass": "Flask",
         "Icon": "Art/2DItems/Flasks/Uniques/OlrothsResolve.dds",
+        "VisualId": "FourUniqueExpedition3_",
         "IsAlternateArt": false
     },
     {
@@ -2034,6 +2324,7 @@
         "Name": "Olrovasara",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Olrovasara.dds",
+        "VisualId": "FourUniqueExpedition4",
         "IsAlternateArt": false
     },
     {
@@ -2041,6 +2332,7 @@
         "Name": "Opportunity",
         "ItemClass": "Flask",
         "Icon": "Art/2DItems/Flasks/Uniques/TranscendantThirst.dds",
+        "VisualId": "FourUniqueLifeFlask2",
         "IsAlternateArt": false
     },
     {
@@ -2048,6 +2340,7 @@
         "Name": "Original Sin",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/OriginalSin.dds",
+        "VisualId": "FourUniqueRing18",
         "IsAlternateArt": false
     },
     {
@@ -2055,6 +2348,7 @@
         "Name": "Oro's Sacrifice",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/OrosSacrifice.dds",
+        "VisualId": "FourUniqueTwoHandSword12",
         "IsAlternateArt": false
     },
     {
@@ -2062,6 +2356,7 @@
         "Name": "Painter's Servant",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/PaintersServant.dds",
+        "VisualId": "FourUniqueGlovesInt1",
         "IsAlternateArt": false
     },
     {
@@ -2069,6 +2364,7 @@
         "Name": "Pale Sovereign's Demand",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/Uniques/ConquerorsDemand.dds",
+        "VisualId": "FourUniqueJewel19",
         "IsAlternateArt": false
     },
     {
@@ -2076,6 +2372,7 @@
         "Name": "Palm of the Dreamer",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/OpenPalmOfTheDreamer.dds",
+        "VisualId": "FourUniqueSceptre6d_",
         "IsAlternateArt": false
     },
     {
@@ -2083,6 +2380,7 @@
         "Name": "Pariah's Embrace",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/PariahsEmbrace.dds",
+        "VisualId": "FourUniqueBodyStrDex4_",
         "IsAlternateArt": false
     },
     {
@@ -2090,6 +2388,7 @@
         "Name": "Penance",
         "ItemClass": "Crossbow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/VampiricCrossbow.dds",
+        "VisualId": "FourUniqueCrossbow19",
         "IsAlternateArt": false
     },
     {
@@ -2097,6 +2396,7 @@
         "Name": "Perandus Seal",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/PerandusSeal.dds",
+        "VisualId": "FourUniqueRing28",
         "IsAlternateArt": false
     },
     {
@@ -2104,6 +2404,7 @@
         "Name": "Perfidy",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Perfidy.dds",
+        "VisualId": "FourUniqueDelirium2",
         "IsAlternateArt": false
     },
     {
@@ -2111,6 +2412,7 @@
         "Name": "Periphery",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/Fluttermoth.dds",
+        "VisualId": "FourUniqueBow14",
         "IsAlternateArt": false
     },
     {
@@ -2118,6 +2420,7 @@
         "Name": "Pillar of the Caged God",
         "ItemClass": "Warstaff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Uniques/PillarOfTheCagedGod.dds",
+        "VisualId": "FourUniqueQuarterstaff2",
         "IsAlternateArt": false
     },
     {
@@ -2125,6 +2428,7 @@
         "Name": "Plaguefinger",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Plaguefinger.dds",
+        "VisualId": "FourUniqueGlovesDexInt1",
         "IsAlternateArt": false
     },
     {
@@ -2132,6 +2436,7 @@
         "Name": "Pledge of Absolution",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/AerisvanesWings.dds",
+        "VisualId": "FourUniqueGlovesStrDex5",
         "IsAlternateArt": false
     },
     {
@@ -2139,6 +2444,7 @@
         "Name": "Polcirkeln",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/Polcirkeln.dds",
+        "VisualId": "FourUniqueRing10",
         "IsAlternateArt": false
     },
     {
@@ -2146,6 +2452,7 @@
         "Name": "Powertread",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Powertread.dds",
+        "VisualId": "FourUniqueBootsDexInt3_",
         "IsAlternateArt": false
     },
     {
@@ -2153,6 +2460,7 @@
         "Name": "Pragmatism",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Pragmatism.dds",
+        "VisualId": "FourUniqueRitual4",
         "IsAlternateArt": false
     },
     {
@@ -2160,6 +2468,7 @@
         "Name": "Prayers for Rain",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/PrayersForRain.dds",
+        "VisualId": "FourUniqueBodyInt6",
         "IsAlternateArt": false
     },
     {
@@ -2167,6 +2476,7 @@
         "Name": "Prism Guardian",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/PrismGuardian.dds",
+        "VisualId": "FourUniqueShieldStrInt5",
         "IsAlternateArt": false
     },
     {
@@ -2174,6 +2484,7 @@
         "Name": "Prism of Belief",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/Uniques/PrismOfBelief.dds",
+        "VisualId": "FourUniqueJewel8",
         "IsAlternateArt": false
     },
     {
@@ -2181,6 +2492,7 @@
         "Name": "Prized Pain",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/PrizedPain.dds",
+        "VisualId": "FourUniqueRing3",
         "IsAlternateArt": false
     },
     {
@@ -2188,6 +2500,7 @@
         "Name": "Quatl's Molt",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/QuatlsMolt.dds",
+        "VisualId": "FourUniqueBodyDex8",
         "IsAlternateArt": false
     },
     {
@@ -2195,6 +2508,7 @@
         "Name": "Quecholli",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/Quecholli.dds",
+        "VisualId": "FourUniqueTwoHandMace8",
         "IsAlternateArt": false
     },
     {
@@ -2202,6 +2516,7 @@
         "Name": "Queen of the Forest",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/QueenOfTheForest.dds",
+        "VisualId": "FourUniqueBodyDex10",
         "IsAlternateArt": false
     },
     {
@@ -2209,6 +2524,7 @@
         "Name": "Quill Rain",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/QuillRain.dds",
+        "VisualId": "FourUniqueBow2",
         "IsAlternateArt": false
     },
     {
@@ -2216,6 +2532,7 @@
         "Name": "Radiant Grief",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/RadiantGrief.dds",
+        "VisualId": "FourUniqueHelmetDex3",
         "IsAlternateArt": false
     },
     {
@@ -2223,6 +2540,7 @@
         "Name": "Rampart Raptor",
         "ItemClass": "Crossbow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/RampartRaptor.dds",
+        "VisualId": "FourUniqueCrossbow2",
         "IsAlternateArt": false
     },
     {
@@ -2230,6 +2548,7 @@
         "Name": "Rathpith Globe",
         "ItemClass": "Focii",
         "Icon": "Art/2DItems/Offhand/Foci/Uniques/RathpithGlobe.dds",
+        "VisualId": "FourUniqueFocus8",
         "IsAlternateArt": false
     },
     {
@@ -2237,6 +2556,7 @@
         "Name": "Rearguard",
         "ItemClass": "Quiver",
         "Icon": "Art/2DItems/Quivers/Uniques/Rearguard.dds",
+        "VisualId": "FourUniqueQuiver5__",
         "IsAlternateArt": false
     },
     {
@@ -2244,6 +2564,7 @@
         "Name": "Redbeak",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Redbeak.dds",
+        "VisualId": "FourUniqueOneHandSword1a_",
         "IsAlternateArt": false
     },
     {
@@ -2251,6 +2572,7 @@
         "Name": "Redblade Banner",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/RedbladeBanner.dds",
+        "VisualId": "FourUniqueShieldStr7",
         "IsAlternateArt": false
     },
     {
@@ -2258,6 +2580,7 @@
         "Name": "Redemption",
         "ItemClass": "Crossbow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/TheRedemption.dds",
+        "VisualId": "FourUniqueCrossbow14",
         "IsAlternateArt": false
     },
     {
@@ -2265,6 +2588,7 @@
         "Name": "Redflare Conduit",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/RedflareConduit.dds",
+        "VisualId": "FourUniqueBodyDexInt5",
         "IsAlternateArt": false
     },
     {
@@ -2272,6 +2596,7 @@
         "Name": "Reins of the Lord",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/ReinsOfTheLord.dds",
+        "VisualId": "FourUniqueAmulet26",
         "IsAlternateArt": false
     },
     {
@@ -2279,6 +2604,7 @@
         "Name": "Requiem",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/WarpedHorizon.dds",
+        "VisualId": "FourUniqueOneHandSword15",
         "IsAlternateArt": false
     },
     {
@@ -2286,6 +2612,7 @@
         "Name": "Revered Resin",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/ReveredResin.dds",
+        "VisualId": "FourUniqueAmulet5",
         "IsAlternateArt": false
     },
     {
@@ -2293,6 +2620,7 @@
         "Name": "Reverie",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/HuskOfDreams.dds",
+        "VisualId": "FourUniqueBodyStrInt4",
         "IsAlternateArt": false
     },
     {
@@ -2300,6 +2628,7 @@
         "Name": "Riptide",
         "ItemClass": "Spear",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/Depthcharge.dds",
+        "VisualId": "FourUniqueSpear10",
         "IsAlternateArt": false
     },
     {
@@ -2307,6 +2636,7 @@
         "Name": "Rise of the Phoenix",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/RisenPhoenix.dds",
+        "VisualId": "FourUniqueShieldStrInt6",
         "IsAlternateArt": false
     },
     {
@@ -2314,6 +2644,7 @@
         "Name": "Rite of Passage",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/GoldenUniqueCharm.dds",
+        "VisualId": "FourUniqueSpirit1",
         "IsAlternateArt": false
     },
     {
@@ -2321,6 +2652,7 @@
         "Name": "Rondel de Ezo",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/RondelDeEzo.dds",
+        "VisualId": "FourUniqueShieldDex3",
         "IsAlternateArt": false
     },
     {
@@ -2328,6 +2660,7 @@
         "Name": "Rondel of Fragility",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/RondelOfFragility.dds",
+        "VisualId": "FourUniqueAmulet12",
         "IsAlternateArt": false
     },
     {
@@ -2335,6 +2668,7 @@
         "Name": "Runeseeker's Call",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/RunicDiviner.dds",
+        "VisualId": "FourUniqueWand16_",
         "IsAlternateArt": false
     },
     {
@@ -2342,6 +2676,7 @@
         "Name": "Ryslatha's Coil",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/RyslathasCoil.dds",
+        "VisualId": "FourUniqueBelt12",
         "IsAlternateArt": false
     },
     {
@@ -2349,6 +2684,7 @@
         "Name": "Sable Edge",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/ReachOfNight.dds",
+        "VisualId": "FourUniqueTwoHandSword16_",
         "IsAlternateArt": false
     },
     {
@@ -2356,6 +2692,7 @@
         "Name": "Sacred Flame",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/SacredFlame.dds",
+        "VisualId": "FourUniquePinnacle5_",
         "IsAlternateArt": false
     },
     {
@@ -2363,6 +2700,7 @@
         "Name": "Sacrosanctum",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Sacrosanctum.dds",
+        "VisualId": "FourUniqueBodyStrInt12",
         "IsAlternateArt": false
     },
     {
@@ -2370,6 +2708,7 @@
         "Name": "Sadist's Mercy",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Murkmaw.dds",
+        "VisualId": "FourUniqueOneHandMace14",
         "IsAlternateArt": false
     },
     {
@@ -2377,6 +2716,7 @@
         "Name": "Saffell's Frame",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/SaffelsFrame.dds",
+        "VisualId": "FourUniqueShieldStrInt3",
         "IsAlternateArt": false
     },
     {
@@ -2384,6 +2724,7 @@
         "Name": "Safrin's Resolve",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/EmberheartSeal.dds",
+        "VisualId": "FourUniqueSanctum4a",
         "IsAlternateArt": false
     },
     {
@@ -2391,6 +2732,7 @@
         "Name": "Saitha's Spear",
         "ItemClass": "Spear",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/SaithasSpear.dds",
+        "VisualId": "FourUniqueSpear7",
         "IsAlternateArt": false
     },
     {
@@ -2398,6 +2740,7 @@
         "Name": "Sands of Silk",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/SandsOfSilk.dds",
+        "VisualId": "FourUniqueBodyDex4",
         "IsAlternateArt": false
     },
     {
@@ -2405,6 +2748,7 @@
         "Name": "Sandstorm Visage",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/SandstormVisage.dds",
+        "VisualId": "FourUniqueSanctum2",
         "IsAlternateArt": false
     },
     {
@@ -2412,6 +2756,7 @@
         "Name": "Sanguine Diviner",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/SanguineDiviner.dds",
+        "VisualId": "FourUniqueWand2",
         "IsAlternateArt": false
     },
     {
@@ -2419,6 +2764,7 @@
         "Name": "Sanguis Heroum",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/StaunchingUniqueCharm.dds",
+        "VisualId": "FourUniqueCharm2",
         "IsAlternateArt": false
     },
     {
@@ -2426,6 +2772,7 @@
         "Name": "Scold's Bridle",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/ScoldsBridle.dds",
+        "VisualId": "FourUniqueHelmetInt8",
         "IsAlternateArt": false
     },
     {
@@ -2433,6 +2780,7 @@
         "Name": "Screamcatcher",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/Screamcatcher.dds",
+        "VisualId": "FourUniqueStaff21__",
         "IsAlternateArt": false
     },
     {
@@ -2440,6 +2788,7 @@
         "Name": "Sculpted Suffering",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/SculptedSuffering.dds",
+        "VisualId": "FourUniqueOneHandMace5__",
         "IsAlternateArt": false
     },
     {
@@ -2447,6 +2796,7 @@
         "Name": "Seed of Cataclysm",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/SeedOfCataclysm.dds",
+        "VisualId": "FourUniqueRing6",
         "IsAlternateArt": false
     },
     {
@@ -2454,6 +2804,7 @@
         "Name": "Seeing Stars",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/SeeingStars.dds",
+        "VisualId": "FourUniqueOneHandMace6_",
         "IsAlternateArt": false
     },
     {
@@ -2461,6 +2812,7 @@
         "Name": "Serle's Grit",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/SerlesMasterwork.dds",
+        "VisualId": "FourUniqueOneHandMace15",
         "IsAlternateArt": false
     },
     {
@@ -2468,6 +2820,7 @@
         "Name": "Serpent's Egg",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/TheSerpentsEgg.dds",
+        "VisualId": "FourUniqueAmulet20",
         "IsAlternateArt": false
     },
     {
@@ -2475,6 +2828,7 @@
         "Name": "Serpent's Lesson",
         "ItemClass": "Focii",
         "Icon": "Art/2DItems/Offhand/Foci/Uniques/TonesOfFate.dds",
+        "VisualId": "FourUniqueFocus5",
         "IsAlternateArt": false
     },
     {
@@ -2482,6 +2836,7 @@
         "Name": "Seske's Spoon",
         "ItemClass": "Dagger",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Uniques/Headscrambler.dds",
+        "VisualId": "FourUniqueDagger2",
         "IsAlternateArt": false
     },
     {
@@ -2489,6 +2844,7 @@
         "Name": "Seven-League Step",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/SevenLeagueStep.dds",
+        "VisualId": "FourUniqueBootsDex10",
         "IsAlternateArt": false
     },
     {
@@ -2496,6 +2852,7 @@
         "Name": "Shackles of the Wretched",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/ShacklesOfTheWretched.dds",
+        "VisualId": "FourUniqueGlovesStrInt2",
         "IsAlternateArt": false
     },
     {
@@ -2503,6 +2860,7 @@
         "Name": "Shankgonne",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Shankgonne.dds",
+        "VisualId": "FourUniqueBootsStrDex4",
         "IsAlternateArt": false
     },
     {
@@ -2510,6 +2868,7 @@
         "Name": "Shattered Moon",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/ShatteredMoon.dds",
+        "VisualId": "FourUniqueWand9",
         "IsAlternateArt": false
     },
     {
@@ -2517,6 +2876,7 @@
         "Name": "Shavronne's Satchel",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/ShavronnesSatchel.dds",
+        "VisualId": "FourUniqueBelt21_",
         "IsAlternateArt": false
     },
     {
@@ -2524,6 +2884,7 @@
         "Name": "Shiversting",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Shiversting.dds",
+        "VisualId": "FourUniqueTwoHandSword2",
         "IsAlternateArt": false
     },
     {
@@ -2531,6 +2892,7 @@
         "Name": "Shyaba",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/Shyaba.dds",
+        "VisualId": "FourUniqueTwoHandMace6",
         "IsAlternateArt": false
     },
     {
@@ -2538,6 +2900,7 @@
         "Name": "Siegebreaker",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/Siegebreaker.dds",
+        "VisualId": "FourUniqueBelt11_",
         "IsAlternateArt": false
     },
     {
@@ -2545,6 +2908,7 @@
         "Name": "Sierran Inheritance",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/MutewindSail.dds",
+        "VisualId": "FourUniqueBodyDexInt3",
         "IsAlternateArt": false
     },
     {
@@ -2552,6 +2916,7 @@
         "Name": "Silks of Veneration",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/SilksOfVeneration.dds",
+        "VisualId": "FourUniqueBodyInt14",
         "IsAlternateArt": false
     },
     {
@@ -2559,6 +2924,7 @@
         "Name": "Silver Wolves Heirloom",
         "ItemClass": "Sword",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/DomhansDespair.dds",
+        "VisualId": "FourUniqueOneHandSword16",
         "IsAlternateArt": false
     },
     {
@@ -2566,6 +2932,7 @@
         "Name": "Silverthorne",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Silverthorne.dds",
+        "VisualId": "FourUniqueShieldDex6_",
         "IsAlternateArt": false
     },
     {
@@ -2573,6 +2940,7 @@
         "Name": "Sine Aequo",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/SineAequo.dds",
+        "VisualId": "FourUniquePinnacle3_",
         "IsAlternateArt": false
     },
     {
@@ -2580,6 +2948,7 @@
         "Name": "Sire of Shards",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/SireOfShards.dds",
+        "VisualId": "FourUniqueStaff6",
         "IsAlternateArt": false
     },
     {
@@ -2587,6 +2956,7 @@
         "Name": "Skin of the Loyal",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/SkinOfTheLoyal.dds",
+        "VisualId": "FourUniqueBreach1_",
         "IsAlternateArt": false
     },
     {
@@ -2594,6 +2964,7 @@
         "Name": "Skysliver",
         "ItemClass": "Spear",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/Skysliver.dds",
+        "VisualId": "FourUniqueSpear4_",
         "IsAlternateArt": false
     },
     {
@@ -2601,6 +2972,7 @@
         "Name": "Slivertongue",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/Slivertongue.dds",
+        "VisualId": "FourUniqueBow8_",
         "IsAlternateArt": false
     },
     {
@@ -2608,6 +2980,7 @@
         "Name": "Snakebite",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Snakebite.dds",
+        "VisualId": "FourUniqueGlovesDex5_",
         "IsAlternateArt": false
     },
     {
@@ -2615,6 +2988,7 @@
         "Name": "Snakepit",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/Snakepit.dds",
+        "VisualId": "FourUniqueRing24",
         "IsAlternateArt": false
     },
     {
@@ -2622,6 +2996,7 @@
         "Name": "Solerai's Radiance",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/SoleraisRadiance.dds",
+        "VisualId": "FourUniqueBelt25__",
         "IsAlternateArt": false
     },
     {
@@ -2629,6 +3004,7 @@
         "Name": "Solus Ipse",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/SolusIpse.dds",
+        "VisualId": "FourUniquePinnacle2",
         "IsAlternateArt": false
     },
     {
@@ -2636,6 +3012,7 @@
         "Name": "Sorrowshroud",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Sorrowshroud.dds",
+        "VisualId": "FourUniqueBodyDexInt8_",
         "IsAlternateArt": false
     },
     {
@@ -2643,6 +3020,7 @@
         "Name": "Soul Mantle",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/SoulMantle.dds",
+        "VisualId": "FourUniqueBodyStrInt6",
         "IsAlternateArt": false
     },
     {
@@ -2650,6 +3028,7 @@
         "Name": "Soul Tether",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/SoulTether.dds",
+        "VisualId": "FourUniqueBelt8_",
         "IsAlternateArt": false
     },
     {
@@ -2657,6 +3036,7 @@
         "Name": "Spinehail",
         "ItemClass": "Quiver",
         "Icon": "Art/2DItems/Quivers/Uniques/Spinehail.dds",
+        "VisualId": "FourUniqueQuiver14",
         "IsAlternateArt": false
     },
     {
@@ -2664,6 +3044,7 @@
         "Name": "Spire of Ire",
         "ItemClass": "Spear",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/SpireOfIre.dds",
+        "VisualId": "FourUniqueSpear13",
         "IsAlternateArt": false
     },
     {
@@ -2671,6 +3052,7 @@
         "Name": "Spiteful Floret",
         "ItemClass": "Talisman",
         "Icon": "Art/2DItems/Offhand/Talismans/Uniques/CrimsonChrysalis.dds",
+        "VisualId": "FourUniqueTalisman2_",
         "IsAlternateArt": false
     },
     {
@@ -2678,6 +3060,7 @@
         "Name": "Splinter of Lorrata",
         "ItemClass": "Spear",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/SplinterOfLorrata.dds",
+        "VisualId": "FourUniqueSpear1",
         "IsAlternateArt": false
     },
     {
@@ -2685,6 +3068,7 @@
         "Name": "Splinterheart",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/Splinterheart.dds",
+        "VisualId": "FourUniqueBow4",
         "IsAlternateArt": false
     },
     {
@@ -2692,6 +3076,7 @@
         "Name": "Split Personality",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/Uniques/SplitPersonality.dds",
+        "VisualId": "FourUniqueJewel14_",
         "IsAlternateArt": false
     },
     {
@@ -2699,6 +3084,7 @@
         "Name": "Stalwart Ode",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Mageguard.dds",
+        "VisualId": "FourUniqueShieldDex9",
         "IsAlternateArt": false
     },
     {
@@ -2706,6 +3092,7 @@
         "Name": "Starkonja's Head",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/StarkonjasHead.dds",
+        "VisualId": "FourUniqueHelmetDex8",
         "IsAlternateArt": false
     },
     {
@@ -2713,6 +3100,7 @@
         "Name": "Stone of Lazhwar",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/StoneOfLazhwar.dds",
+        "VisualId": "FourUniqueAmulet9",
         "IsAlternateArt": false
     },
     {
@@ -2720,6 +3108,7 @@
         "Name": "Strugglescream",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/DeliriumAmulet.dds",
+        "VisualId": "FourUniqueDelirium5",
         "IsAlternateArt": false
     },
     {
@@ -2727,6 +3116,7 @@
         "Name": "Sunsplinter",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Sunsplinter.dds",
+        "VisualId": "FourUniqueShieldDex12",
         "IsAlternateArt": false
     },
     {
@@ -2734,6 +3124,7 @@
         "Name": "Surefooted Sigil",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/SurefootedSigil.dds",
+        "VisualId": "FourUniqueAmulet7",
         "IsAlternateArt": false
     },
     {
@@ -2741,6 +3132,7 @@
         "Name": "Surge of the Tide",
         "ItemClass": "Talisman",
         "Icon": "Art/2DItems/Offhand/Talismans/Uniques/TawhoasDominion.dds",
+        "VisualId": "FourUniqueTalisman10",
         "IsAlternateArt": false
     },
     {
@@ -2748,6 +3140,7 @@
         "Name": "Svalinn",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Svalinn.dds",
+        "VisualId": "FourUniqueExpedition1",
         "IsAlternateArt": false
     },
     {
@@ -2755,6 +3148,7 @@
         "Name": "Sylvan's Effigy",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/Packleader.dds",
+        "VisualId": "FourUniqueSceptre14",
         "IsAlternateArt": false
     },
     {
@@ -2762,6 +3156,7 @@
         "Name": "Tabula Rasa",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TabulaRasa.dds",
+        "VisualId": "FourUniqueBodyStrDexInt1",
         "IsAlternateArt": false
     },
     {
@@ -2769,6 +3164,7 @@
         "Name": "Tangletongue",
         "ItemClass": "Spear",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/Tangletongue.dds",
+        "VisualId": "FourUniqueSpear6",
         "IsAlternateArt": false
     },
     {
@@ -2776,6 +3172,7 @@
         "Name": "Taryn's Shiver",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/TarynsShiver.dds",
+        "VisualId": "FourUniqueStaff2",
         "IsAlternateArt": false
     },
     {
@@ -2783,6 +3180,7 @@
         "Name": "Temporalis",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/PilgrimsImage.dds",
+        "VisualId": "FourUniqueSanctum1",
         "IsAlternateArt": false
     },
     {
@@ -2790,6 +3188,7 @@
         "Name": "Tetzlapokal's Desire",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TetzlapokalsDesire.dds",
+        "VisualId": "FourUniqueBodyInt7",
         "IsAlternateArt": false
     },
     {
@@ -2797,6 +3196,7 @@
         "Name": "The Adorned",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/TrialmasterJewel.dds",
+        "VisualId": "FourUniqueJewel9",
         "IsAlternateArt": false
     },
     {
@@ -2804,6 +3204,7 @@
         "Name": "The Anvil",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/TheAnvil.dds",
+        "VisualId": "FourUniqueAmulet13",
         "IsAlternateArt": false
     },
     {
@@ -2811,6 +3212,7 @@
         "Name": "The Auspex",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/The Auspex.dds",
+        "VisualId": "FourUniqueBodyDex16_",
         "IsAlternateArt": false
     },
     {
@@ -2818,6 +3220,7 @@
         "Name": "The Barrow Dweller",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TheBarrowDweller.dds",
+        "VisualId": "FourUniqueBodyStrDex2",
         "IsAlternateArt": false
     },
     {
@@ -2825,6 +3228,7 @@
         "Name": "The Biting Gale",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Kingsguard.dds",
+        "VisualId": "FourUniqueBodyStr7",
         "IsAlternateArt": false
     },
     {
@@ -2832,6 +3236,7 @@
         "Name": "The Black Cat",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/GroundingUniqueCharm.dds",
+        "VisualId": "FourUniqueCharm5",
         "IsAlternateArt": false
     },
     {
@@ -2839,6 +3244,7 @@
         "Name": "The Black Doubt",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TheBlackDoubt.dds",
+        "VisualId": "FourUniqueBodyInt3",
         "IsAlternateArt": false
     },
     {
@@ -2846,6 +3252,7 @@
         "Name": "The Black Insignia",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/TheBlackCrest.dds",
+        "VisualId": "FourUniqueHelmetDex7_",
         "IsAlternateArt": false
     },
     {
@@ -2853,6 +3260,7 @@
         "Name": "The Blood Thorn",
         "ItemClass": "Warstaff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Uniques/TheBloodThorn.dds",
+        "VisualId": "FourUniqueQuarterstaff1",
         "IsAlternateArt": false
     },
     {
@@ -2860,6 +3268,7 @@
         "Name": "The Brass Dome",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/BrassDome.dds",
+        "VisualId": "FourUniqueBodyStr12",
         "IsAlternateArt": false
     },
     {
@@ -2867,6 +3276,7 @@
         "Name": "The Bringer of Rain",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/BringerOfRain.dds",
+        "VisualId": "FourUniqueHelmetStrDex7",
         "IsAlternateArt": false
     },
     {
@@ -2874,6 +3284,7 @@
         "Name": "The Burden of Shadows",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/BurdenOfShadows.dds",
+        "VisualId": "FourUniqueRitual1",
         "IsAlternateArt": false
     },
     {
@@ -2881,6 +3292,7 @@
         "Name": "The Burrower",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/TheBurrower.dds",
+        "VisualId": "FourUniqueRing14_",
         "IsAlternateArt": false
     },
     {
@@ -2888,6 +3300,7 @@
         "Name": "The Celestial Brace",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/TheCelestialBrace.dds",
+        "VisualId": "FourUniqueGlovesStr8",
         "IsAlternateArt": false
     },
     {
@@ -2895,6 +3308,7 @@
         "Name": "The Coming Calamity",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TheComingCalamity.dds",
+        "VisualId": "FourUniqueBodyStrDex11",
         "IsAlternateArt": false
     },
     {
@@ -2902,6 +3316,7 @@
         "Name": "The Covenant",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TheCovenant.dds",
+        "VisualId": "FourUniqueBodyInt8",
         "IsAlternateArt": false
     },
     {
@@ -2909,6 +3324,7 @@
         "Name": "The Dark Defiler",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/DarkDefiler.dds",
+        "VisualId": "FourUniqueSceptre1",
         "IsAlternateArt": false
     },
     {
@@ -2916,6 +3332,7 @@
         "Name": "The Deepest Tower",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/TheDeepestTower.dds",
+        "VisualId": "FourUniqueHelmetStrInt6",
         "IsAlternateArt": false
     },
     {
@@ -2923,6 +3340,7 @@
         "Name": "The Devouring Diadem",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/DevouringDiadem.dds",
+        "VisualId": "FourUniqueHelmetInt2_",
         "IsAlternateArt": false
     },
     {
@@ -2930,6 +3348,7 @@
         "Name": "The Empty Roar",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/TheEmptyRoar.dds",
+        "VisualId": "FourUniqueTwoHandMace5_",
         "IsAlternateArt": false
     },
     {
@@ -2937,6 +3356,7 @@
         "Name": "The Eternal Spark",
         "ItemClass": "Focii",
         "Icon": "Art/2DItems/Offhand/Foci/Uniques/EternalSpark.dds",
+        "VisualId": "FourUniqueFocus6",
         "IsAlternateArt": false
     },
     {
@@ -2944,6 +3364,7 @@
         "Name": "The Everlasting Gaze",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/TheEverlastingGaze.dds",
+        "VisualId": "FourUniqueAmulet3",
         "IsAlternateArt": false
     },
     {
@@ -2951,6 +3372,7 @@
         "Name": "The Fall of the Axe",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/SilverUniqueCharm.dds",
+        "VisualId": "FourUniqueCharm7_",
         "IsAlternateArt": false
     },
     {
@@ -2958,6 +3380,7 @@
         "Name": "The Fallen Formation",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/FallenFormation.dds",
+        "VisualId": "FourUniqueBodyStrDex9",
         "IsAlternateArt": false
     },
     {
@@ -2965,6 +3388,7 @@
         "Name": "The Flame of Hope",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/TheFlameOfHope.dds",
+        "VisualId": "FourUniqueBow15",
         "IsAlternateArt": false
     },
     {
@@ -2972,6 +3396,7 @@
         "Name": "The Flesh Poppet",
         "ItemClass": "Talisman",
         "Icon": "Art/2DItems/Offhand/Talismans/Uniques/TheSkinThief.dds",
+        "VisualId": "FourUniqueTalisman8_",
         "IsAlternateArt": false
     },
     {
@@ -2979,6 +3404,7 @@
         "Name": "The Gnashing Sash",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/GnashingSash.dds",
+        "VisualId": "FourUniqueCorruption1",
         "IsAlternateArt": false
     },
     {
@@ -2986,6 +3412,7 @@
         "Name": "The Hallowed Monarch",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/TheHallowedMonarch.dds",
+        "VisualId": "FourUniqueHelmetStrInt10",
         "IsAlternateArt": false
     },
     {
@@ -2993,6 +3420,7 @@
         "Name": "The Hammer of Faith",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/HammerOfTheChurch.dds",
+        "VisualId": "FourUniqueTwoHandMace13",
         "IsAlternateArt": false
     },
     {
@@ -3000,6 +3428,7 @@
         "Name": "The Hollow Mask",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/MaskOfTheHollow.dds",
+        "VisualId": "FourUniqueHelmetDexInt1",
         "IsAlternateArt": false
     },
     {
@@ -3007,6 +3436,7 @@
         "Name": "The Honoured Dead",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/DevotionHelm.dds",
+        "VisualId": "FourUniqueHelmetStrDex6",
         "IsAlternateArt": false
     },
     {
@@ -3014,6 +3444,7 @@
         "Name": "The Infinite Pursuit",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/TheInfinitePursuit.dds",
+        "VisualId": "FourUniqueBootsStr3",
         "IsAlternateArt": false
     },
     {
@@ -3021,6 +3452,7 @@
         "Name": "The Knight-errant",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/KnightErrant.dds",
+        "VisualId": "FourUniqueBootsStrDex1",
         "IsAlternateArt": false
     },
     {
@@ -3028,6 +3460,7 @@
         "Name": "The Last Lament",
         "ItemClass": "Crossbow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/TheGrandDesign.dds",
+        "VisualId": "FourUniqueCrossbow13",
         "IsAlternateArt": false
     },
     {
@@ -3035,6 +3468,7 @@
         "Name": "The Lethal Draw",
         "ItemClass": "Quiver",
         "Icon": "Art/2DItems/Quivers/Uniques/TheLethalDraw.dds",
+        "VisualId": "FourUniqueQuiver3",
         "IsAlternateArt": false
     },
     {
@@ -3042,6 +3476,7 @@
         "Name": "The Leviathan",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TheLeviathan.dds",
+        "VisualId": "FourUniqueBodyStr10",
         "IsAlternateArt": false
     },
     {
@@ -3049,6 +3484,7 @@
         "Name": "The Mutable Star",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/MutableStar.dds",
+        "VisualId": "FourUniqueBodyStrInt7",
         "IsAlternateArt": false
     },
     {
@@ -3056,6 +3492,7 @@
         "Name": "The Ordained",
         "ItemClass": "Spear",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/TheOrdained.dds",
+        "VisualId": "FourUniqueSpear15",
         "IsAlternateArt": false
     },
     {
@@ -3063,6 +3500,7 @@
         "Name": "The Pandemonius",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/ThePandemonius.dds",
+        "VisualId": "FourUniqueBreach4c",
         "IsAlternateArt": false
     },
     {
@@ -3070,6 +3508,7 @@
         "Name": "The Prisoner's Manacles",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/PrisonersManacles.dds",
+        "VisualId": "FourUniqueGlovesStrInt4",
         "IsAlternateArt": false
     },
     {
@@ -3077,6 +3516,7 @@
         "Name": "The Rat Cage",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TheRatCage.dds",
+        "VisualId": "FourUniqueBodyDex7",
         "IsAlternateArt": false
     },
     {
@@ -3084,6 +3524,7 @@
         "Name": "The Raven's Flock",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/RoostOfTheRavenKing.dds",
+        "VisualId": "FourUniqueStaff18",
         "IsAlternateArt": false
     },
     {
@@ -3091,6 +3532,7 @@
         "Name": "The Road Warrior",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TheRoadWarrior.dds",
+        "VisualId": "FourUniqueBodyStr4",
         "IsAlternateArt": false
     },
     {
@@ -3098,6 +3540,7 @@
         "Name": "The Sands of Time",
         "ItemClass": "Sceptre",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/TheSandsOfTime.dds",
+        "VisualId": "FourUniqueSceptre15",
         "IsAlternateArt": false
     },
     {
@@ -3105,6 +3548,7 @@
         "Name": "The Searing Touch",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/SearingTouch.dds",
+        "VisualId": "FourUniqueStaff5",
         "IsAlternateArt": false
     },
     {
@@ -3112,6 +3556,7 @@
         "Name": "The Sentry",
         "ItemClass": "Warstaff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Uniques/TheSentry.dds",
+        "VisualId": "FourUniqueQuarterstaff3",
         "IsAlternateArt": false
     },
     {
@@ -3119,6 +3564,7 @@
         "Name": "The Smiling Knight",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/TheSmilingKnight.dds",
+        "VisualId": "FourUniqueHelmetStrDex4",
         "IsAlternateArt": false
     },
     {
@@ -3126,6 +3572,7 @@
         "Name": "The Sunken Vessel",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TheSunkenVessel.dds",
+        "VisualId": "FourUniqueBodyStrDex14",
         "IsAlternateArt": false
     },
     {
@@ -3133,6 +3580,7 @@
         "Name": "The Surrender",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/TheSurrender.dds",
+        "VisualId": "FourUniqueShieldStr8",
         "IsAlternateArt": false
     },
     {
@@ -3140,6 +3588,7 @@
         "Name": "The Taming",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/TheTaming.dds",
+        "VisualId": "FourUniqueRing27",
         "IsAlternateArt": false
     },
     {
@@ -3147,6 +3596,7 @@
         "Name": "The Thaumic Draw",
         "ItemClass": "Quiver",
         "Icon": "Art/2DItems/Quivers/Uniques/TheThaumicDraw.dds",
+        "VisualId": "FourUniqueQuiver15",
         "IsAlternateArt": false
     },
     {
@@ -3154,6 +3604,7 @@
         "Name": "The Three Dragons",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/TheThreeDragons.dds",
+        "VisualId": "FourUniqueHelmetDexInt6",
         "IsAlternateArt": false
     },
     {
@@ -3161,6 +3612,7 @@
         "Name": "The Unborn Lich",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/KulemaksBirth.dds",
+        "VisualId": "FourUniqueStaff13",
         "IsAlternateArt": false
     },
     {
@@ -3168,6 +3620,7 @@
         "Name": "The Unleashed",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Endurfaedyr.dds",
+        "VisualId": "FourUniqueBodyStrInt15",
         "IsAlternateArt": false
     },
     {
@@ -3175,6 +3628,7 @@
         "Name": "The Vertex",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/TheVertex.dds",
+        "VisualId": "FourUniqueHelmetDexInt5__",
         "IsAlternateArt": false
     },
     {
@@ -3182,6 +3636,7 @@
         "Name": "The Vile Knight",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/TheVileKnight.dds",
+        "VisualId": "FourUniqueHelmetStrDex5",
         "IsAlternateArt": false
     },
     {
@@ -3189,6 +3644,7 @@
         "Name": "The Wailing Wall",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/TheWailingWall.dds",
+        "VisualId": "FourUniqueShieldStr5_",
         "IsAlternateArt": false
     },
     {
@@ -3196,6 +3652,7 @@
         "Name": "The Wanderer",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TheWanderer.dds",
+        "VisualId": "FourUniqueBodyDex17",
         "IsAlternateArt": false
     },
     {
@@ -3203,6 +3660,7 @@
         "Name": "The Watcher in the Dark",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/ScullStaff.dds",
+        "VisualId": "FourUniqueStaff15",
         "IsAlternateArt": false
     },
     {
@@ -3210,6 +3668,7 @@
         "Name": "The Whispering Ice",
         "ItemClass": "Staff",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/WhisperingIce.dds",
+        "VisualId": "FourUniqueStaff14__",
         "IsAlternateArt": false
     },
     {
@@ -3217,6 +3676,7 @@
         "Name": "The Wicked Quill",
         "ItemClass": "Wand",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/TheWickedQuill.dds",
+        "VisualId": "FourUniqueWand1",
         "IsAlternateArt": false
     },
     {
@@ -3224,6 +3684,7 @@
         "Name": "Thief's Torment",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/ThiefsTorment.dds",
+        "VisualId": "FourUniqueRing21",
         "IsAlternateArt": false
     },
     {
@@ -3231,6 +3692,7 @@
         "Name": "Threaded Light",
         "ItemClass": "Focii",
         "Icon": "Art/2DItems/Offhand/Foci/Uniques/ThreadedLight.dds",
+        "VisualId": "FourUniqueFocus2",
         "IsAlternateArt": false
     },
     {
@@ -3238,6 +3700,7 @@
         "Name": "Thrillsteel",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/Thrillsteel.dds",
+        "VisualId": "FourUniqueHelmetStr4",
         "IsAlternateArt": false
     },
     {
@@ -3245,6 +3708,7 @@
         "Name": "Thunderfist",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Thunderfist.dds",
+        "VisualId": "FourUniqueGlovesDexInt6",
         "IsAlternateArt": false
     },
     {
@@ -3252,6 +3716,7 @@
         "Name": "Thunderstep",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/ThunderousSilence.dds",
+        "VisualId": "FourUniqueBootsDex4",
         "IsAlternateArt": false
     },
     {
@@ -3259,6 +3724,7 @@
         "Name": "Tidebreaker",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/Tidebreaker.dds",
+        "VisualId": "FourUniqueTwoHandMace9",
         "IsAlternateArt": false
     },
     {
@@ -3266,6 +3732,7 @@
         "Name": "Titanrot Cataphract",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TitanrotCataphract.dds",
+        "VisualId": "FourUniqueBodyStr5",
         "IsAlternateArt": false
     },
     {
@@ -3273,6 +3740,7 @@
         "Name": "Torchoak Step",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/TorchoakStep.dds",
+        "VisualId": "FourUniqueBootsStr6",
         "IsAlternateArt": false
     },
     {
@@ -3280,6 +3748,7 @@
         "Name": "Trampletoe",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Trampletoe.dds",
+        "VisualId": "FourUniqueBootsStr4_",
         "IsAlternateArt": false
     },
     {
@@ -3287,6 +3756,7 @@
         "Name": "Treefingers",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/Treefingers.dds",
+        "VisualId": "FourUniqueGlovesStr2",
         "IsAlternateArt": false
     },
     {
@@ -3294,6 +3764,7 @@
         "Name": "Trenchtimbre",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Trenchtimbre.dds",
+        "VisualId": "FourUniqueOneHandMace4",
         "IsAlternateArt": false
     },
     {
@@ -3301,6 +3772,7 @@
         "Name": "Trephina",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/Trephina.dds",
+        "VisualId": "FourUniqueTwoHandMace3",
         "IsAlternateArt": false
     },
     {
@@ -3308,6 +3780,7 @@
         "Name": "Twisted Empyrean",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/SpiderVerisiumMaul.dds",
+        "VisualId": "FourUniqueTwoHandMace14_",
         "IsAlternateArt": false
     },
     {
@@ -3315,6 +3788,7 @@
         "Name": "Tyranny's Grip",
         "ItemClass": "Spear",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/ArmsLength.dds",
+        "VisualId": "FourUniqueSpear2",
         "IsAlternateArt": false
     },
     {
@@ -3322,6 +3796,7 @@
         "Name": "Uhtred's Chalice",
         "ItemClass": "Flask",
         "Icon": "Art/2DItems/Flasks/Uniques/UhtredsLegacy.dds",
+        "VisualId": "FourUniqueManaFlask2",
         "IsAlternateArt": false
     },
     {
@@ -3329,6 +3804,7 @@
         "Name": "Umbilicus Immortalis",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/UmbilicusImmortalis.dds",
+        "VisualId": "FourUniqueBelt4",
         "IsAlternateArt": false
     },
     {
@@ -3336,6 +3812,7 @@
         "Name": "Undying Hate",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/Uniques/UndyingHatred.dds",
+        "VisualId": "FourUniqueJewel11",
         "IsAlternateArt": false
     },
     {
@@ -3343,6 +3820,7 @@
         "Name": "Ungil's Harmony",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/UngilsHarmony.dds",
+        "VisualId": "FourUniqueAmulet4",
         "IsAlternateArt": false
     },
     {
@@ -3350,6 +3828,7 @@
         "Name": "Valako's Roar",
         "ItemClass": "Charm",
         "Icon": "Art/2DItems/Charms/Uniques/TopazUniqueCharm.dds",
+        "VisualId": "FourUniqueCharm10",
         "IsAlternateArt": false
     },
     {
@@ -3357,6 +3836,7 @@
         "Name": "Valako's Vice",
         "ItemClass": "Gloves",
         "Icon": "Art/2DItems/Armours/Gloves/Uniques/ValakosVice.dds",
+        "VisualId": "FourUniqueGlovesStrDex4",
         "IsAlternateArt": false
     },
     {
@@ -3364,6 +3844,7 @@
         "Name": "Veil of the Night",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/VeilOfTheNight.dds",
+        "VisualId": "FourUniqueHelmetStrInt4",
         "IsAlternateArt": false
     },
     {
@@ -3371,6 +3852,7 @@
         "Name": "Veilpiercer",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/Veilpiercer.dds",
+        "VisualId": "FourUniqueRing34_",
         "IsAlternateArt": false
     },
     {
@@ -3378,6 +3860,7 @@
         "Name": "Venopuncture",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/Venopuncture.dds",
+        "VisualId": "FourUniqueRing2b",
         "IsAlternateArt": false
     },
     {
@@ -3385,6 +3868,7 @@
         "Name": "Ventor's Gamble",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/VentorsGamble.dds",
+        "VisualId": "FourUniqueRing30",
         "IsAlternateArt": false
     },
     {
@@ -3392,6 +3876,7 @@
         "Name": "Vestige of Darkness",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/CrownOfTheWendigo.dds",
+        "VisualId": "FourUniqueHelmetStrInt9",
         "IsAlternateArt": false
     },
     {
@@ -3399,6 +3884,7 @@
         "Name": "Vigilant View",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/VigilantView.dds",
+        "VisualId": "FourUniqueRing19",
         "IsAlternateArt": false
     },
     {
@@ -3406,6 +3892,7 @@
         "Name": "Vile Communion",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/VileCommunion.dds",
+        "VisualId": "FourUniqueAmulet25",
         "IsAlternateArt": false
     },
     {
@@ -3413,6 +3900,7 @@
         "Name": "Viper's Pledge",
         "ItemClass": "Dagger",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Uniques/TheRiver.dds",
+        "VisualId": "FourUniqueDagger8",
         "IsAlternateArt": false
     },
     {
@@ -3420,6 +3908,7 @@
         "Name": "Vis Mortis",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/VisMortis.dds",
+        "VisualId": "FourUniqueBodyInt12",
         "IsAlternateArt": false
     },
     {
@@ -3427,6 +3916,7 @@
         "Name": "Visage of Ayah",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/VisageOfAyah.dds",
+        "VisualId": "FourUniqueHelmetInt3",
         "IsAlternateArt": false
     },
     {
@@ -3434,6 +3924,7 @@
         "Name": "Voices",
         "ItemClass": "Jewel",
         "Icon": "Art/2DItems/Jewels/Uniques/Voices.dds",
+        "VisualId": "FourUniqueJewel15",
         "IsAlternateArt": false
     },
     {
@@ -3441,6 +3932,7 @@
         "Name": "Voll's Protector",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/VollsProtector.dds",
+        "VisualId": "FourUniqueBodyStrInt5",
         "IsAlternateArt": false
     },
     {
@@ -3448,6 +3940,7 @@
         "Name": "Voltaxic Rift",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/VoltaxicRift.dds",
+        "VisualId": "FourUniqueBow7",
         "IsAlternateArt": false
     },
     {
@@ -3455,6 +3948,7 @@
         "Name": "Vow of Naoma",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/TheDancingMirage.dds",
+        "VisualId": "FourUniqueBodyDexInt4",
         "IsAlternateArt": false
     },
     {
@@ -3462,6 +3956,7 @@
         "Name": "Waistgate",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/Waistgate.dds",
+        "VisualId": "FourUniqueBelt17_",
         "IsAlternateArt": false
     },
     {
@@ -3469,6 +3964,7 @@
         "Name": "Wake of Destruction",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/WakeOfDestruction.dds",
+        "VisualId": "FourUniqueBootsStrInt2",
         "IsAlternateArt": false
     },
     {
@@ -3476,6 +3972,7 @@
         "Name": "Wandering Reliquary",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/WanderingReliquary.dds",
+        "VisualId": "FourUniqueBodyStr6",
         "IsAlternateArt": false
     },
     {
@@ -3483,6 +3980,7 @@
         "Name": "Wanderlust",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Wanderlust.dds",
+        "VisualId": "FourUniqueBootsInt2",
         "IsAlternateArt": false
     },
     {
@@ -3490,6 +3988,7 @@
         "Name": "Waveshaper",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/Waveshaper.dds",
+        "VisualId": "FourUniqueBodyStrInt8",
         "IsAlternateArt": false
     },
     {
@@ -3497,6 +3996,7 @@
         "Name": "Whisper of the Brotherhood",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/WhisperOfTheBrotherhood.dds",
+        "VisualId": "FourUniqueRing12",
         "IsAlternateArt": false
     },
     {
@@ -3504,6 +4004,7 @@
         "Name": "Widow's Reign",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/WidowsReign.dds",
+        "VisualId": "FourUniqueBodyStrDex7",
         "IsAlternateArt": false
     },
     {
@@ -3511,6 +4012,7 @@
         "Name": "Widowhail",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/Widowhail.dds",
+        "VisualId": "FourUniqueBow1",
         "IsAlternateArt": false
     },
     {
@@ -3518,6 +4020,7 @@
         "Name": "Window to Paradise",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/WindowToParadise.dds",
+        "VisualId": "FourUniqueShieldStr4",
         "IsAlternateArt": false
     },
     {
@@ -3525,6 +4028,7 @@
         "Name": "Windripper",
         "ItemClass": "Bow",
         "Icon": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/Windripper.dds",
+        "VisualId": "FourUniqueBow12",
         "IsAlternateArt": false
     },
     {
@@ -3532,6 +4036,7 @@
         "Name": "Windscream",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Windscream.dds",
+        "VisualId": "FourUniqueBootsInt5",
         "IsAlternateArt": false
     },
     {
@@ -3539,6 +4044,7 @@
         "Name": "Wings of Caelyn",
         "ItemClass": "Helmet",
         "Icon": "Art/2DItems/Armours/Helmets/Uniques/WingsOfCaelyn.dds",
+        "VisualId": "FourUniqueHelmetStr1b",
         "IsAlternateArt": false
     },
     {
@@ -3546,6 +4052,7 @@
         "Name": "Winter's Bite",
         "ItemClass": "Dagger",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Uniques/Nevermelt.dds",
+        "VisualId": "FourUniqueDagger1",
         "IsAlternateArt": false
     },
     {
@@ -3553,6 +4060,7 @@
         "Name": "Wondertrap",
         "ItemClass": "Boots",
         "Icon": "Art/2DItems/Armours/Boots/Uniques/Wondertrap.dds",
+        "VisualId": "FourUniqueBootsInt4_",
         "IsAlternateArt": false
     },
     {
@@ -3560,6 +4068,7 @@
         "Name": "Wulfsbane",
         "ItemClass": "Shield",
         "Icon": "Art/2DItems/Offhand/Shields/Uniques/Wulfsbane.dds",
+        "VisualId": "FourUniqueShieldStr2",
         "IsAlternateArt": false
     },
     {
@@ -3567,6 +4076,7 @@
         "Name": "Wylund's Stake",
         "ItemClass": "Mace",
         "Icon": "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/TheStake.dds",
+        "VisualId": "FourUniqueOneHandMace2_",
         "IsAlternateArt": false
     },
     {
@@ -3574,6 +4084,7 @@
         "Name": "Xoph's Blood",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/XophsBlood.dds",
+        "VisualId": "FourUniqueBreach4a",
         "IsAlternateArt": false
     },
     {
@@ -3581,6 +4092,7 @@
         "Name": "Yoke of Suffering",
         "ItemClass": "Amulet",
         "Icon": "Art/2DItems/Amulets/Uniques/YokeOfSuffering.dds",
+        "VisualId": "FourUniqueAmulet14",
         "IsAlternateArt": false
     },
     {
@@ -3588,6 +4100,7 @@
         "Name": "Yriel's Fostering",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/YrielsFostering.dds",
+        "VisualId": "FourUniqueBodyDex11",
         "IsAlternateArt": false
     },
     {
@@ -3595,6 +4108,7 @@
         "Name": "Zaida's Longevity",
         "ItemClass": "Ring",
         "Icon": "Art/2DItems/Rings/Uniques/StormforgedSeal.dds",
+        "VisualId": "FourUniqueSanctum4c",
         "IsAlternateArt": false
     },
     {
@@ -3602,6 +4116,7 @@
         "Name": "Zalatl's Ire",
         "ItemClass": "Talisman",
         "Icon": "Art/2DItems/Offhand/Talismans/Uniques/VaalWolfTalisman.dds",
+        "VisualId": "FourUniqueTalisman15_",
         "IsAlternateArt": false
     },
     {
@@ -3609,6 +4124,7 @@
         "Name": "Zerphi's Genesis",
         "ItemClass": "Belt",
         "Icon": "Art/2DItems/Belts/Uniques/ZerphisGenesis.dds",
+        "VisualId": "FourUniqueUltimatum2",
         "IsAlternateArt": false
     },
     {
@@ -3616,6 +4132,7 @@
         "Name": "Zerphi's Serape",
         "ItemClass": "Body Armour",
         "Icon": "Art/2DItems/Armours/BodyArmours/Uniques/ZerphisSerape.dds",
+        "VisualId": "FourUniqueBodyDexInt6",
         "IsAlternateArt": false
     }
 ]

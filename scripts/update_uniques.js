@@ -28,6 +28,7 @@ async function updateUniques() {
                 Name: unique.name,
                 ItemClass: unique.item_class,
                 Icon: unique.visual_identity ? unique.visual_identity.dds_file : null,
+                VisualId: unique.visual_identity ? unique.visual_identity.id : null,
                 IsAlternateArt: unique.is_alternate_art || false
             });
         });

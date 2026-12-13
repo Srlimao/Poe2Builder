@@ -656,13 +656,18 @@ export const executePob2Import = async (result) => {
     const options = await showPob2ImportOptions(result);
     if (!options) return;
 
-    const selectMatchedAscendancy = (className, ascendancyName) => {
+    const selectMatchedAscendancy = (className, ascendancyName, ascendancyId) => {
+      const ascendancies = useBuildStore.getState().ascendancies;
+      if (ascendancyId) {
+        const exact = ascendancies.find(asc => asc.id === ascendancyId);
+        if (exact) return exact.id;
+      }
+
       let targetText = className + " (General)";
       if (ascendancyName && ascendancyName !== "None") {
         targetText = className + " (" + ascendancyName + ")";
       }
       
-      const ascendancies = useBuildStore.getState().ascendancies;
       const matched = ascendancies.find(asc => asc.name === targetText);
       if (matched) return matched.id;
       
@@ -699,8 +704,8 @@ export const executePob2Import = async (result) => {
         });
         nextTreeIndex = nextState.passive_trees.length - 1;
 
-        if (result.className) {
-          nextState.ascendancy = selectMatchedAscendancy(result.className, result.ascendancyName);
+        if (result.className || result.ascendancyId) {
+          nextState.ascendancy = selectMatchedAscendancy(result.className, result.ascendancyName, result.ascendancyId);
         } else {
           nextState.ascendancy = "";
         }

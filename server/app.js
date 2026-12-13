@@ -287,7 +287,7 @@ app.get('/api/poe/profile', async (req, res) => {
 
 // --- Public Builds Endpoints ---
 app.get('/api/public_builds', (req, res) => {
-  db.all('SELECT id, source_id, pobb_url, build_name, author, class_name, ascendancy_name, popularity, ehp, dps, tags, created_at FROM public_builds ORDER BY id DESC LIMIT 100', [], (err, rows) => {
+  db.all('SELECT id, source_id, pobb_url, build_name, author, class_name, ascendancy_name, popularity, ehp, dps, tags, source_url, game_version, source, created_at FROM public_builds ORDER BY id DESC LIMIT 200', [], (err, rows) => {
     if (err) {
       return res.status(500).json({ error: err.message });
     }
@@ -333,25 +333,57 @@ app.post('/api/poe/upload', async (req, res) => {
 });
 
 // --- Proxy Helper for POB2 Import (Bypasses browser CORS) ---
+const ALLOWED_POB_HOSTS = new Set([
+  'pobb.in',
+  'www.pobb.in',
+  'pastebin.com',
+  'poe.ninja',
+  'poe2db.tw',
+  'planners.maxroll.gg',
+  'maxroll.gg'
+]);
+
 app.get('/api/pob2/fetch', async (req, res) => {
   const targetUrl = req.query.url;
   if (!targetUrl) {
     return res.status(400).json({ error: 'Missing target URL parameter' });
   }
 
+  let parsed;
   try {
-    const response = await fetch(targetUrl, {
+    parsed = new URL(targetUrl);
+  } catch {
+    return res.status(400).json({ error: 'Invalid target URL' });
+  }
+
+  if (parsed.protocol !== 'https:') {
+    return res.status(403).json({ error: 'Only HTTPS URLs are permitted' });
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  if (!ALLOWED_POB_HOSTS.has(host)) {
+    return res.status(403).json({ error: `Host "${host}" is not in the permitted PoB2 source allowlist` });
+  }
+
+  try {
+    const response = await fetch(parsed.toString(), {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-      }
+        'User-Agent': 'Poe2Builder-Proxy/1.0 (+https://poe2builder.com)'
+      },
+      redirect: 'follow'
     });
+
+    const finalHost = new URL(response.url).hostname.toLowerCase();
+    if (!ALLOWED_POB_HOSTS.has(finalHost)) {
+      return res.status(403).json({ error: 'Redirect to non-allowlisted host blocked' });
+    }
 
     if (!response.ok) {
       throw new Error(`Proxy target returned HTTP ${response.status}`);
     }
 
     const text = await response.text();
-    res.setHeader('Content-Type', 'text/plain');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.send(text);
   } catch (err) {
     console.error('POB2 Fetch Proxy Error:', err.message);

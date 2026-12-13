@@ -1,40 +1,111 @@
-import * as cheerio from 'cheerio';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
-import { parsePob2 } from '../src/renderer/src/utils/pob2Parser.js';
 
 const require = createRequire(import.meta.url);
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const args = process.argv.slice(2);
 const useD1 = args.includes('--d1') || !args.includes('--local');
-const numericArg = args.find(a => /^\d+$/.test(a));
-const parsedPages = numericArg ? parseInt(numericArg, 10) : NaN;
-const MAX_PAGES = !isNaN(parsedPages) && parsedPages > 0 ? parsedPages : 5;
 
-const BASE_URL = 'https://pobarchives.com';
-const SCRAPE_PATH = '/builds/poe2';
-const SCRAPE_PARAMS = '';
+const MAXROLL_GUIDES_URL = 'https://maxroll.gg/poe2/build-guides';
+const UA = 'Poe2Builder Automated Scraper / 2.2 (+https://poe2builder.com)';
 
-function delay(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
+function normalizeAscendancyName(name) {
+  if (!name) return 'None';
+  return name.replace(/\bAt\b/g, 'at');
 }
 
-async function fetchHtml(url) {
-  console.log(`Fetching ${url}...`);
-  const res = await fetch(url, {
-    headers: {
-      'User-Agent': 'Poe2Builder Automated Scraper / 1.0 (contact: admin@poe2builder.dev)'
+function extractVersion(hit) {
+  const candidates = [
+    hit?.game_versions?.[0]?.name,
+    hit?.tags?.[0]?.name,
+    hit?.taxonomies?.post_tag?.[0]?.replace(/-/g, '.')
+  ];
+  for (const cand of candidates) {
+    if (!cand) continue;
+    const match = String(cand).match(/(\d+\.\d+(?:\.\d+)?)/);
+    if (match) return match[1];
+  }
+  return '';
+}
+
+function resolveClassAndAscendancy(hit, classTerms) {
+  const slugs = Array.isArray(hit?.taxonomies?.classes) ? hit.taxonomies.classes : [];
+  let className = '';
+  const matchedAscs = [];
+
+  for (const clsTerm of classTerms || []) {
+    if (slugs.includes(clsTerm.slug)) {
+      className = clsTerm.name;
     }
-  });
-  if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-  return await res.text();
+    for (const child of clsTerm.childTerms || []) {
+      if (slugs.includes(child.slug)) {
+        if (!className) className = clsTerm.name;
+        matchedAscs.push(normalizeAscendancyName(child.name));
+      }
+    }
+  }
+
+  let ascendancyName = 'None';
+  if (matchedAscs.length === 1) {
+    ascendancyName = matchedAscs[0];
+  } else if (matchedAscs.length > 1) {
+    const titleLower = (hit?.post_title || '').toLowerCase();
+    const titleMatches = matchedAscs.filter(a => titleLower.includes(a.toLowerCase()));
+    if (titleMatches.length === 1) {
+      ascendancyName = titleMatches[0];
+    }
+  }
+
+  return { className, ascendancyName };
+}
+
+export function extractMaxrollBuilds(html) {
+  const match = html.match(/window\.__remixContext\s*=\s*(\{[\s\S]*?\});\s*<\/script>/);
+  if (!match) {
+    throw new Error('Could not locate __remixContext in Maxroll build guides page');
+  }
+
+  const ctx = JSON.parse(match[1]);
+  const searchData = ctx?.state?.loaderData?.['-build-guides-poe2']?.searchData;
+  const hits = searchData?.initialSearchResponse?.hits || [];
+  const classTerms = searchData?.terms?.classes || [];
+  const metaTerms = searchData?.terms?.metas || [];
+  const metaNameBySlug = new Map(metaTerms.map(t => [t.slug, t.name]));
+
+  const rows = [];
+  for (const hit of hits) {
+    const plannerId = hit?.plannerId || hit?.skills?.embed_id;
+    if (!plannerId || !hit?.id || !hit?.post_title) continue;
+
+    const { className, ascendancyName } = resolveClassAndAscendancy(hit, classTerms);
+    const gameVersion = extractVersion(hit);
+    const metaSlugs = Array.isArray(hit?.taxonomies?.metas) ? hit.taxonomies.metas : [];
+    const tags = metaSlugs.map(slug => metaNameBySlug.get(slug) || slug);
+
+    rows.push({
+      sourceId: `maxroll-${hit.id}`,
+      pobbUrl: `https://planners.maxroll.gg/profiles/load/poe2/${plannerId}`,
+      buildName: hit.post_title,
+      author: hit.post_author?.display_name || 'Maxroll',
+      className,
+      ascendancyName,
+      popularity: '',
+      ehp: '',
+      dps: '',
+      tagsStr: JSON.stringify(tags),
+      sourceUrl: hit.permalink || '',
+      gameVersion,
+      source: 'maxroll'
+    });
+  }
+
+  return rows;
 }
 
 function sqlEscape(v) {
@@ -42,188 +113,24 @@ function sqlEscape(v) {
   return `'${String(v).replace(/'/g, "''")}'`;
 }
 
-async function scrapeBuilds() {
-  console.log(`Starting automated build scrape (${useD1 ? 'Cloudflare D1' : 'Local SQLite'})...`);
+async function syncMaxrollBuilds() {
+  console.log(`Fetching Maxroll PoE2 build guides (${useD1 ? 'Cloudflare D1' : 'Local SQLite'})...`);
+  const res = await fetch(MAXROLL_GUIDES_URL, { headers: { 'User-Agent': UA } });
+  if (!res.ok) throw new Error(`Maxroll HTTP ${res.status}`);
 
-  const db = useD1 ? null : require('../server/db.js');
-  const existingIds = new Set();
+  const html = await res.text();
+  const rows = extractMaxrollBuilds(html);
+  console.log(`Parsed ${rows.length} Maxroll PoE2 builds.`);
+
+  if (rows.length === 0) {
+    throw new Error('Zero builds parsed from Maxroll');
+  }
 
   if (useD1) {
-    try {
-      const out = execFileSync(
-        process.platform === 'win32' ? 'npx.cmd' : 'npx',
-        ['wrangler', 'd1', 'execute', 'general-db', '--remote', '--json', '--command', 'SELECT source_id FROM poe2builder_public_builds'],
-        { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], shell: process.platform === 'win32' }
-      );
-      const parsed = JSON.parse(out);
-      const rows = parsed?.[0]?.results || [];
-      for (const r of rows) {
-        if (r.source_id) existingIds.add(r.source_id);
-      }
-      console.log(`Loaded ${existingIds.size} existing builds from D1 general-db.`);
-    } catch (e) {
-      console.warn('Could not preload existing D1 IDs, continuing with INSERT OR IGNORE:', e.message);
-    }
-  }
-
-  let totalScraped = 0;
-  const newRows = [];
-
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    console.log(`\n--- Scraping Page ${page} ---`);
-    let html;
-    try {
-      const url = SCRAPE_PARAMS
-        ? `${BASE_URL}${SCRAPE_PATH}?${SCRAPE_PARAMS}&goldenPage=${page}`
-        : `${BASE_URL}${SCRAPE_PATH}?goldenPage=${page}`;
-      html = await fetchHtml(url);
-    } catch (e) {
-      console.error(`Failed to fetch page ${page}:`, e.message);
-      continue;
-    }
-
-    const $ = cheerio.load(html);
-    const buildLinks = [];
-    $('a').each((i, el) => {
-      const href = $(el).attr('href');
-      if (href && href.startsWith('/build/') && href.length > 8 && !buildLinks.includes(href)) {
-        buildLinks.push(href);
-      }
-    });
-
-    console.log(`Found ${buildLinks.length} build links on page ${page}.`);
-
-    for (const link of buildLinks) {
-      const sourceId = link.replace('/build/', '');
-
-      if (useD1) {
-        if (existingIds.has(sourceId)) {
-          console.log(`Build ${sourceId} already exists in D1. Skipping.`);
-          continue;
-        }
-      } else {
-        const existing = await new Promise((resolve) => {
-          db.get(`SELECT id FROM public_builds WHERE source_id = ?`, [sourceId], (err, row) => resolve(row));
-        });
-        if (existing) {
-          console.log(`Build ${sourceId} already exists in DB. Skipping.`);
-          continue;
-        }
-      }
-
-      await delay(1000);
-
-      let buildHtml;
-      try {
-        buildHtml = await fetchHtml(`${BASE_URL}${link}`);
-      } catch (e) {
-        console.error(`Failed to fetch build page ${link}:`, e.message);
-        continue;
-      }
-
-      const $build = cheerio.load(buildHtml);
-      let pobbUrl = null;
-      $build('a').each((i, el) => {
-        const href = $build(el).attr('href');
-        if (href && href.includes('pobb.in/')) {
-          pobbUrl = href;
-        }
-      });
-      if (!pobbUrl) {
-        const match = buildHtml.match(/https:\/\/pobb\.in\/[a-zA-Z0-9]+/);
-        if (match) pobbUrl = match[0];
-      }
-      if (!pobbUrl) {
-        console.log(`Could not find pobb.in URL for build ${sourceId}. Skipping.`);
-        continue;
-      }
-
-      let buildName = $build('.sp-lg-title').text().trim();
-      const author = $build('.list-meta2 .for-what a').first().text().trim();
-
-      let popularity = '';
-      let ehp = '';
-      let dps = '';
-      $build('.property-meta span').each((i, el) => {
-        const text = $build(el).text().trim();
-        if ($build(el).find('.fa-heart').length > 0) popularity = text;
-        else if ($build(el).find('.fa-hand-holding-medical').length > 0) ehp = text;
-        else if ($build(el).find('.fa-bow-arrow').length > 0) dps = text;
-      });
-
-      const tagsArray = [];
-      $build('.magic-tag .content-tag').each((i, el) => {
-        tagsArray.push($build(el).text().trim());
-      });
-      const tagsStr = JSON.stringify(tagsArray);
-
-      console.log(`Found pobb.in URL: ${pobbUrl} | Author: ${author}`);
-      await delay(1000);
-
-      let rawPob;
-      try {
-        rawPob = await fetchHtml(`${pobbUrl.replace(/\/+$/, '')}/raw`);
-      } catch (e) {
-        console.error(`Failed to fetch raw PoB from ${pobbUrl}:`, e.message);
-        continue;
-      }
-
-      let parsedBuild;
-      try {
-        parsedBuild = await parsePob2(rawPob, null, { skipPassives: true });
-      } catch (e) {
-        console.error(`Failed to parse PoB for ${sourceId}:`, e.message);
-        continue;
-      }
-
-      if (!buildName) {
-        buildName = parsedBuild.trees?.[0]?.title || `Imported Build ${sourceId}`;
-      }
-      const className = parsedBuild.className || '';
-      const ascendancyName = parsedBuild.ascendancyName || '';
-      const sourceUrl = `${BASE_URL}${link}`;
-
-      if (useD1) {
-        newRows.push({
-          sourceId,
-          pobbUrl,
-          buildName,
-          author,
-          className,
-          ascendancyName,
-          popularity,
-          ehp,
-          dps,
-          tagsStr,
-          sourceUrl
-        });
-        existingIds.add(sourceId);
-        totalScraped++;
-      } else {
-        await new Promise((resolve) => {
-          db.run(
-            `INSERT INTO public_builds (source_id, pobb_url, build_name, author, class_name, ascendancy_name, popularity, ehp, dps, tags, source_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            [sourceId, pobbUrl, buildName, author, className, ascendancyName, popularity, ehp, dps, tagsStr, sourceUrl],
-            function (err) {
-              if (err) {
-                console.error(`DB Error inserting build ${sourceId}:`, err.message);
-              } else {
-                console.log(`Saved build: ${buildName} (${ascendancyName || className})`);
-                totalScraped++;
-              }
-              resolve();
-            }
-          );
-        });
-      }
-    }
-  }
-
-  if (useD1 && newRows.length > 0) {
-    const sqlStatements = newRows.map(r =>
-      `INSERT OR IGNORE INTO poe2builder_public_builds (source_id, pobb_url, build_name, author, class_name, ascendancy_name, popularity, ehp, dps, tags, source_url) VALUES (${sqlEscape(r.sourceId)}, ${sqlEscape(r.pobbUrl)}, ${sqlEscape(r.buildName)}, ${sqlEscape(r.author)}, ${sqlEscape(r.className)}, ${sqlEscape(r.ascendancyName)}, ${sqlEscape(r.popularity)}, ${sqlEscape(r.ehp)}, ${sqlEscape(r.dps)}, ${sqlEscape(r.tagsStr)}, ${sqlEscape(r.sourceUrl)});`
+    const sqlStatements = rows.map(r =>
+      `INSERT INTO poe2builder_public_builds (source_id, pobb_url, build_name, author, class_name, ascendancy_name, popularity, ehp, dps, tags, source_url, game_version, source) VALUES (${sqlEscape(r.sourceId)}, ${sqlEscape(r.pobbUrl)}, ${sqlEscape(r.buildName)}, ${sqlEscape(r.author)}, ${sqlEscape(r.className)}, ${sqlEscape(r.ascendancyName)}, ${sqlEscape(r.popularity)}, ${sqlEscape(r.ehp)}, ${sqlEscape(r.dps)}, ${sqlEscape(r.tagsStr)}, ${sqlEscape(r.sourceUrl)}, ${sqlEscape(r.gameVersion)}, ${sqlEscape(r.source)}) ON CONFLICT(source_id) DO UPDATE SET pobb_url=excluded.pobb_url, build_name=excluded.build_name, author=excluded.author, class_name=excluded.class_name, ascendancy_name=excluded.ascendancy_name, tags=excluded.tags, source_url=excluded.source_url, game_version=excluded.game_version, source=excluded.source, updated_at=CURRENT_TIMESTAMP;`
     );
-    const tmpFile = path.join(os.tmpdir(), `poe2builder_sync_${Date.now()}.sql`);
+    const tmpFile = path.join(os.tmpdir(), `poe2builder_maxroll_${Date.now()}.sql`);
     fs.writeFileSync(tmpFile, sqlStatements.join('\n'));
     try {
       execFileSync(
@@ -234,13 +141,41 @@ async function scrapeBuilds() {
     } finally {
       fs.unlinkSync(tmpFile);
     }
+  } else {
+    const db = require('../server/db.js');
+    for (const r of rows) {
+      await new Promise((resolve) => {
+        db.run(
+          `INSERT INTO public_builds (source_id, pobb_url, build_name, author, class_name, ascendancy_name, popularity, ehp, dps, tags, source_url, game_version, source)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(source_id) DO UPDATE SET
+             pobb_url=excluded.pobb_url,
+             build_name=excluded.build_name,
+             author=excluded.author,
+             class_name=excluded.class_name,
+             ascendancy_name=excluded.ascendancy_name,
+             tags=excluded.tags,
+             source_url=excluded.source_url,
+             game_version=excluded.game_version,
+             source=excluded.source,
+             updated_at=CURRENT_TIMESTAMP`,
+          [r.sourceId, r.pobbUrl, r.buildName, r.author, r.className, r.ascendancyName, r.popularity, r.ehp, r.dps, r.tagsStr, r.sourceUrl, r.gameVersion, r.source],
+          (err) => {
+            if (err) console.error(`SQLite error for ${r.sourceId}:`, err.message);
+            resolve();
+          }
+        );
+      });
+    }
+    db.close();
   }
 
-  if (db) db.close();
-  console.log(`\nAutomated scraping complete. Inserted ${totalScraped} new builds.`);
+  console.log(`Synced ${rows.length} Maxroll builds.`);
 }
 
-scrapeBuilds().catch(err => {
-  console.error("Scraper failed:", err);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  syncMaxrollBuilds().catch(err => {
+    console.error('Scraper failed:', err);
+    process.exitCode = 1;
+  });
+}

@@ -1,182 +1,145 @@
-const BASE_URL = 'https://pobarchives.com';
-const SCRAPE_PATH = '/builds/poe2';
-// Cloudflare Workers Free Plan allows 50 subrequests per invocation.
-// 2 listing pages + up to 14 new builds * 2 subrequests (build page + pobb.in/raw) = 30 subrequests max.
-const MAX_PAGES = 2;
-const MAX_NEW_BUILDS_PER_RUN = 14;
+const MAXROLL_GUIDES_URL = 'https://maxroll.gg/poe2/build-guides';
+const UA = 'Poe2Builder Automated Scraper / 2.2 (+https://poe2builder.com)';
 
-const UA = 'Poe2Builder Automated Scraper / 1.0 (+https://poe2builder.com)';
-
-function decodeHtmlEntities(str) {
-  if (!str) return '';
-  return str
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
+function normalizeAscendancyName(name) {
+  if (!name) return 'None';
+  return name.replace(/\bAt\b/g, 'at');
 }
 
-function stripTags(html) {
-  return decodeHtmlEntities(html.replace(/<[^>]+>/g, ' '));
-}
-
-async function parsePobMetadata(base64Code) {
-  const b64 = base64Code.trim().replace(/-/g, '+').replace(/_/g, '/');
-  const binStr = atob(b64);
-  const bytes = new Uint8Array(binStr.length);
-  for (let i = 0; i < binStr.length; i++) {
-    bytes[i] = binStr.charCodeAt(i);
+function extractVersion(hit) {
+  const candidates = [
+    hit?.game_versions?.[0]?.name,
+    hit?.tags?.[0]?.name,
+    hit?.taxonomies?.post_tag?.[0]?.replace(/-/g, '.')
+  ];
+  for (const cand of candidates) {
+    if (!cand) continue;
+    const match = String(cand).match(/(\d+\.\d+(?:\.\d+)?)/);
+    if (match) return match[1];
   }
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
-  const xml = await new Response(stream).text();
-
-  const className = xml.match(/<Build[^>]*className="([^"]*)"/)?.[1] || '';
-  const ascendancyName = xml.match(/<Build[^>]*ascendClassName="([^"]*)"/)?.[1] || '';
-  const firstSpecTitle = xml.match(/<Spec[^>]*title="([^"]*)"/)?.[1] || '';
-
-  return {
-    className: decodeHtmlEntities(className),
-    ascendancyName: decodeHtmlEntities(ascendancyName),
-    firstSpecTitle: decodeHtmlEntities(firstSpecTitle)
-  };
+  return '';
 }
 
-function extractListingLinks(html) {
-  const links = [];
-  const regex = /href="(\/build\/[^"#?]+)"/g;
-  for (const m of html.matchAll(regex)) {
-    const href = m[1];
-    if (href.length > 8 && !links.includes(href)) {
-      links.push(href);
+function resolveClassAndAscendancy(hit, classTerms) {
+  const slugs = Array.isArray(hit?.taxonomies?.classes) ? hit.taxonomies.classes : [];
+  let className = '';
+  const matchedAscs = [];
+
+  for (const clsTerm of classTerms || []) {
+    if (slugs.includes(clsTerm.slug)) {
+      className = clsTerm.name;
     }
-  }
-  return links;
-}
-
-function extractBuildMetadata(html) {
-  const pobbMatch = html.match(/https:\/\/pobb\.in\/[a-zA-Z0-9_-]+/);
-  const pobbUrl = pobbMatch ? pobbMatch[0] : null;
-
-  const titleMatch = html.match(/class="[^"]*sp-lg-title[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/);
-  const buildName = titleMatch ? stripTags(titleMatch[1]) : '';
-
-  const authorBlock = html.match(/class="[^"]*list-meta2[^"]*"[\s\S]*?class="[^"]*for-what[^"]*"[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>/);
-  const author = authorBlock ? stripTags(authorBlock[1]) : '';
-
-  let popularity = '';
-  let ehp = '';
-  let dps = '';
-  const metaMatch = html.match(/class="[^"]*property-meta[^"]*"([\s\S]*?)<\/div>/);
-  if (metaMatch) {
-    const spans = metaMatch[1].matchAll(/<span[^>]*>([\s\S]*?)<\/span>/g);
-    for (const s of spans) {
-      const inner = s[1];
-      const text = stripTags(inner);
-      if (inner.includes('fa-heart')) popularity = text;
-      else if (inner.includes('fa-hand-holding-medical')) ehp = text;
-      else if (inner.includes('fa-bow-arrow')) dps = text;
+    for (const child of clsTerm.childTerms || []) {
+      if (slugs.includes(child.slug)) {
+        if (!className) className = clsTerm.name;
+        matchedAscs.push(normalizeAscendancyName(child.name));
+      }
     }
   }
 
-  const tags = [];
-  const tagMatches = html.matchAll(/class="[^"]*content-tag[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/g);
-  for (const t of tagMatches) {
-    const val = stripTags(t[1]);
-    if (val) tags.push(val);
+  let ascendancyName = 'None';
+  if (matchedAscs.length === 1) {
+    ascendancyName = matchedAscs[0];
+  } else if (matchedAscs.length > 1) {
+    const titleLower = (hit?.post_title || '').toLowerCase();
+    const titleMatches = matchedAscs.filter(a => titleLower.includes(a.toLowerCase()));
+    if (titleMatches.length === 1) {
+      ascendancyName = titleMatches[0];
+    }
   }
 
-  return { pobbUrl, buildName, author, popularity, ehp, dps, tags };
+  return { className, ascendancyName };
+}
+
+function extractMaxrollBuilds(html) {
+  const match = html.match(/window\.__remixContext\s*=\s*(\{[\s\S]*?\});\s*<\/script>/);
+  if (!match) {
+    throw new Error('Could not locate __remixContext in Maxroll build guides page');
+  }
+
+  const ctx = JSON.parse(match[1]);
+  const searchData = ctx?.state?.loaderData?.['-build-guides-poe2']?.searchData;
+  const hits = searchData?.initialSearchResponse?.hits || [];
+  const classTerms = searchData?.terms?.classes || [];
+  const metaTerms = searchData?.terms?.metas || [];
+  const metaNameBySlug = new Map(metaTerms.map(t => [t.slug, t.name]));
+
+  const rows = [];
+  for (const hit of hits) {
+    const plannerId = hit?.plannerId || hit?.skills?.embed_id;
+    if (!plannerId || !hit?.id || !hit?.post_title) continue;
+
+    const { className, ascendancyName } = resolveClassAndAscendancy(hit, classTerms);
+    const gameVersion = extractVersion(hit);
+    const metaSlugs = Array.isArray(hit?.taxonomies?.metas) ? hit.taxonomies.metas : [];
+    const tags = metaSlugs.map(slug => metaNameBySlug.get(slug) || slug);
+
+    rows.push({
+      sourceId: `maxroll-${hit.id}`,
+      pobbUrl: `https://planners.maxroll.gg/profiles/load/poe2/${plannerId}`,
+      buildName: hit.post_title,
+      author: hit.post_author?.display_name || 'Maxroll',
+      className,
+      ascendancyName,
+      tagsStr: JSON.stringify(tags),
+      sourceUrl: hit.permalink || '',
+      gameVersion,
+      source: 'maxroll'
+    });
+  }
+
+  return rows;
 }
 
 async function runSync(env) {
-  const existingRes = await env.DB.prepare('SELECT source_id FROM poe2builder_public_builds').all();
-  const existingIds = new Set((existingRes.results || []).map(r => r.source_id));
-
-  let subrequests = 0;
-  let inserted = 0;
-  let skipped = 0;
-  let errors = [];
-  let blocked = false;
-
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    if (inserted >= MAX_NEW_BUILDS_PER_RUN || subrequests >= 45) break;
-
-    const listUrl = `${BASE_URL}${SCRAPE_PATH}?goldenPage=${page}`;
-    subrequests++;
-    const res = await fetch(listUrl, { headers: { 'User-Agent': UA } });
-    if (res.status === 403 || res.status === 429) {
-      blocked = true;
-      errors.push(`Upstream returned HTTP ${res.status} (bot/rate gate) on page ${page}`);
-      break;
-    }
-    if (!res.ok) {
-      errors.push(`Page ${page} HTTP ${res.status}`);
-      continue;
-    }
-
-    const html = await res.text();
-    const links = extractListingLinks(html);
-
-    for (const link of links) {
-      if (inserted >= MAX_NEW_BUILDS_PER_RUN || subrequests >= 45) break;
-      const sourceId = link.replace('/build/', '');
-      if (existingIds.has(sourceId)) {
-        skipped++;
-        continue;
-      }
-
-      try {
-        subrequests++;
-        const buildRes = await fetch(`${BASE_URL}${link}`, { headers: { 'User-Agent': UA } });
-        if (!buildRes.ok) {
-          errors.push(`${sourceId}: build page HTTP ${buildRes.status}`);
-          continue;
-        }
-        const buildHtml = await buildRes.text();
-        const meta = extractBuildMetadata(buildHtml);
-        if (!meta.pobbUrl) continue;
-
-        subrequests++;
-        const rawUrl = `${meta.pobbUrl.replace(/\/+$/, '')}/raw`;
-        const pobRes = await fetch(rawUrl, { headers: { 'User-Agent': UA } });
-        if (!pobRes.ok) {
-          errors.push(`${sourceId}: pobb.in HTTP ${pobRes.status}`);
-          continue;
-        }
-        const rawPob = await pobRes.text();
-        const pobMeta = await parsePobMetadata(rawPob);
-
-        const finalName = meta.buildName || pobMeta.firstSpecTitle || `Imported Build ${sourceId}`;
-        await env.DB.prepare(
-          `INSERT OR IGNORE INTO poe2builder_public_builds
-           (source_id, pobb_url, build_name, author, class_name, ascendancy_name, popularity, ehp, dps, tags, source_url)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        ).bind(
-          sourceId,
-          meta.pobbUrl,
-          finalName,
-          meta.author,
-          pobMeta.className,
-          pobMeta.ascendancyName,
-          meta.popularity,
-          meta.ehp,
-          meta.dps,
-          JSON.stringify(meta.tags),
-          `${BASE_URL}${link}`
-        ).run();
-
-        existingIds.add(sourceId);
-        inserted++;
-      } catch (err) {
-        errors.push(`${sourceId}: ${err.message}`);
-      }
-    }
+  const res = await fetch(MAXROLL_GUIDES_URL, { headers: { 'User-Agent': UA } });
+  if (res.status === 403 || res.status === 429) {
+    return { ok: false, blocked: true, synced: 0, subrequests: 1, errors: [`HTTP ${res.status}`] };
+  }
+  if (!res.ok) {
+    return { ok: false, blocked: false, synced: 0, subrequests: 1, errors: [`HTTP ${res.status}`] };
   }
 
-  return { ok: !blocked, blocked, inserted, skipped, subrequests, errors };
+  const html = await res.text();
+  const rows = extractMaxrollBuilds(html);
+  const stmt = env.DB.prepare(
+    `INSERT INTO poe2builder_public_builds
+     (source_id, pobb_url, build_name, author, class_name, ascendancy_name, popularity, ehp, dps, tags, source_url, game_version, source)
+     VALUES (?, ?, ?, ?, ?, ?, '', '', '', ?, ?, ?, ?)
+     ON CONFLICT(source_id) DO UPDATE SET
+       pobb_url = excluded.pobb_url,
+       build_name = excluded.build_name,
+       author = excluded.author,
+       class_name = excluded.class_name,
+       ascendancy_name = excluded.ascendancy_name,
+       tags = excluded.tags,
+       source_url = excluded.source_url,
+       game_version = excluded.game_version,
+       source = excluded.source,
+       updated_at = CURRENT_TIMESTAMP`
+  );
+
+  const batches = [];
+  for (let i = 0; i < rows.length; i += 25) {
+    const chunk = rows.slice(i, i + 25).map(r =>
+      stmt.bind(
+        r.sourceId,
+        r.pobbUrl,
+        r.buildName,
+        r.author,
+        r.className,
+        r.ascendancyName,
+        r.tagsStr,
+        r.sourceUrl,
+        r.gameVersion,
+        r.source
+      )
+    );
+    batches.push(env.DB.batch(chunk));
+  }
+  await Promise.all(batches);
+
+  return { ok: true, blocked: false, synced: rows.length, subrequests: 1, errors: [] };
 }
 
 export default {

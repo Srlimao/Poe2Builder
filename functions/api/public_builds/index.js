@@ -7,10 +7,10 @@ export async function onRequestOptions({ request }) {
 export async function onRequestGet({ request, env }) {
   try {
     const { results } = await env.DB.prepare(
-      `SELECT id, source_id, pobb_url, build_name, author, class_name, ascendancy_name, popularity, ehp, dps, tags, created_at
+      `SELECT id, source_id, pobb_url, build_name, author, class_name, ascendancy_name, popularity, ehp, dps, tags, source_url, game_version, source, created_at
        FROM poe2builder_public_builds
        ORDER BY id DESC
-       LIMIT 100`
+       LIMIT 200`
     ).all();
     return jsonResponse(results || [], 200, {}, request);
   } catch (err) {

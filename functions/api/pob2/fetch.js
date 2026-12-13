@@ -5,7 +5,9 @@ const ALLOWED_POB_HOSTS = new Set([
   'www.pobb.in',
   'pastebin.com',
   'poe.ninja',
-  'poe2db.tw'
+  'poe2db.tw',
+  'planners.maxroll.gg',
+  'maxroll.gg'
 ]);
 
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB

@@ -2559,6 +2559,40 @@ input[type=number] {
     color: #e25252;
 }
 
+.build-card-version {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--text-gold-light);
+    background: rgba(207, 169, 104, 0.14);
+    border: 1px solid rgba(207, 169, 104, 0.35);
+    padding: 2px 5px;
+    border-radius: 3px;
+    line-height: 1.1;
+}
+
+.build-card-source {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #9dc2ff;
+    background: rgba(58, 121, 209, 0.14);
+    border: 1px solid rgba(58, 121, 209, 0.35);
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.build-tag-pill {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(207, 169, 104, 0.18);
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
 .build-empty-state {
     display: flex;
     flex-direction: column;

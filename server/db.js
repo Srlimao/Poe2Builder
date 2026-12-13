@@ -38,11 +38,25 @@ const db = new sqlite3.Database(dbPath, (err) => {
       dps TEXT,
       tags TEXT DEFAULT '[]',
       source_url TEXT DEFAULT '',
+      game_version TEXT DEFAULT '',
+      source TEXT DEFAULT 'pobarchives',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )`, (err) => {
       if (err) {
         console.error('Error creating public_builds table', err.message);
+      } else {
+        const alterQueries = [
+          `ALTER TABLE public_builds ADD COLUMN game_version TEXT DEFAULT ''`,
+          `ALTER TABLE public_builds ADD COLUMN source TEXT DEFAULT 'pobarchives'`
+        ];
+        for (const q of alterQueries) {
+          db.run(q, (alterErr) => {
+            if (alterErr && !String(alterErr.message).includes('duplicate column name')) {
+              console.error('Error migrating public_builds column:', alterErr.message);
+            }
+          });
+        }
       }
     });
   }
