@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { showAlert, executePob2Import } from '../../store/useBuildStore';
+import { useBuildStore, showAlert, executePob2Import } from '../../store/useBuildStore';
 import { normalizePob2Url, parseImportedBuild } from '../../utils/buildFileActions';
 
 function compareVersionsDesc(a, b) {
@@ -25,6 +25,7 @@ function parseBuildTags(tagsStr) {
 }
 
 export default function PublicBuildsList() {
+  const storeAscendancies = useBuildStore((state) => state.ascendancies);
   const [builds, setBuilds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -101,42 +102,53 @@ export default function PublicBuildsList() {
     return Array.from(set).sort(compareVersionsDesc);
   }, [builds]);
 
-  // Unique classes scoped to selected version
+  // Full playable class roster + build counts scoped to selectedVersion
   const classes = useMemo(() => {
-    const set = new Set();
-    builds.forEach(b => {
-      if (selectedVersion && b.game_version !== selectedVersion) return;
-      if (b.class_name) set.add(b.class_name);
-    });
-    return Array.from(set).sort();
-  }, [builds, selectedVersion]);
-
-  // Unique ascendancies scoped to selected version and class
-  const ascendancies = useMemo(() => {
-    const set = new Set();
-    builds.forEach(b => {
-      if (selectedVersion && b.game_version !== selectedVersion) return;
-      if (selectedClass && b.class_name !== selectedClass) return;
-      if (b.ascendancy_name && b.ascendancy_name !== 'None') {
-        set.add(b.ascendancy_name);
+    const counts = new Map();
+    for (const asc of storeAscendancies) {
+      if (asc.baseClass && !counts.has(asc.baseClass)) {
+        counts.set(asc.baseClass, 0);
       }
-    });
-    return Array.from(set).sort();
-  }, [builds, selectedVersion, selectedClass]);
+    }
+    for (const b of builds) {
+      if (b.class_name && !counts.has(b.class_name)) {
+        counts.set(b.class_name, 0);
+      }
+      if (b.class_name && (!selectedVersion || b.game_version === selectedVersion)) {
+        counts.set(b.class_name, (counts.get(b.class_name) || 0) + 1);
+      }
+    }
+    return Array.from(counts.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, count]) => ({ name, count }));
+  }, [builds, storeAscendancies, selectedVersion]);
+
+  // Full playable ascendancy roster + build counts scoped to selectedVersion & selectedClass
+  const ascendancies = useMemo(() => {
+    const counts = new Map();
+    for (const asc of storeAscendancies) {
+      if (selectedClass && asc.baseClass !== selectedClass) continue;
+      if (asc.shortName && !counts.has(asc.shortName)) {
+        counts.set(asc.shortName, 0);
+      }
+    }
+    for (const b of builds) {
+      if (!b.ascendancy_name || b.ascendancy_name === 'None') continue;
+      if (selectedClass && b.class_name !== selectedClass) continue;
+      if (!counts.has(b.ascendancy_name)) {
+        counts.set(b.ascendancy_name, 0);
+      }
+      if (!selectedVersion || b.game_version === selectedVersion) {
+        counts.set(b.ascendancy_name, (counts.get(b.ascendancy_name) || 0) + 1);
+      }
+    }
+    return Array.from(counts.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, count]) => ({ name, count }));
+  }, [builds, storeAscendancies, selectedVersion, selectedClass]);
 
   const handleVersionChange = (e) => {
-    const nextVersion = e.target.value;
-    setSelectedVersion(nextVersion);
-
-    const matchingBuilds = builds.filter(b => !nextVersion || b.game_version === nextVersion);
-    const classValid = !selectedClass || matchingBuilds.some(b => b.class_name === selectedClass);
-    const nextClass = classValid ? selectedClass : '';
-    if (!classValid) setSelectedClass('');
-
-    const ascValid = !selectedAscendancy || matchingBuilds.some(
-      b => (!nextClass || b.class_name === nextClass) && b.ascendancy_name === selectedAscendancy
-    );
-    if (!ascValid) setSelectedAscendancy('');
+    setSelectedVersion(e.target.value);
   };
 
   const handleClassChange = (e) => {
@@ -191,7 +203,7 @@ export default function PublicBuildsList() {
           <select value={selectedClass} onChange={handleClassChange} className="form-control">
             <option value="">All Classes</option>
             {classes.map(cls => (
-              <option key={cls} value={cls}>{cls}</option>
+              <option key={cls.name} value={cls.name}>{cls.name} ({cls.count})</option>
             ))}
           </select>
           <select
@@ -202,7 +214,7 @@ export default function PublicBuildsList() {
           >
             <option value="">All Ascendancies</option>
             {ascendancies.map(asc => (
-              <option key={asc} value={asc}>{asc}</option>
+              <option key={asc.name} value={asc.name}>{asc.name} ({asc.count})</option>
             ))}
           </select>
         </div>

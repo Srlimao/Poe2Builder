@@ -160,6 +160,6 @@ export default {
       const report = await runSync(env);
       return Response.json(report);
     }
-    return Response.json({ ok: true, service: 'poe2builder-cron', schedule: '0 6 * * *' });
+    return Response.json({ ok: true, service: 'poe2builder-cron', schedule: '0 6 * * 1' });
   }
 };

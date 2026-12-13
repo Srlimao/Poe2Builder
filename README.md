@@ -9,7 +9,7 @@ A browser-based application built with **React, Zustand, and Vite**, deployed on
 - **Frontend:** React 19, Zustand 5, and Vite 8 (`src/renderer/`), outputting to `src/renderer/dist/`.
 - **Edge Backend (Cloudflare Pages Functions):** `functions/api/` handles GGG OAuth 2.1 PKCE (with AES-256-GCM encrypted cookies), SSRF-hardened PoB2 link proxying (`/api/pob2/fetch`), community build queries (`/api/public_builds`), and user build uploads (`/api/poe/upload`).
 - **Database (Cloudflare D1):** Backed by `general-db` (`poe2builder_public_builds` and `poe2builder_user_builds`).
-- **Daily Sync Worker:** `workers/build-scraper/` (`poe2builder-cron`) runs daily to index community builds from `pobarchives.com` / `pobb.in`.
+- **Weekly Sync Worker:** `workers/build-scraper/` (`poe2builder-cron`) runs weekly to index community builds from Maxroll PoE2 build guides.
 - **Cloud Saves:** Optional Google Sign-In via `https://auth.dunhas.com` to save and load `.build` files across devices.
 
 ---
@@ -66,7 +66,7 @@ A browser-based application built with **React, Zustand, and Vite**, deployed on
    ```bash
    npx wrangler pages deploy src/renderer/dist --project-name=poe2builder
    ```
-4. **Deploy Daily Scraper Cron Worker:**
+4. **Deploy Weekly Scraper Cron Worker:**
    ```bash
    cd workers/build-scraper && npx wrangler deploy
    ```
