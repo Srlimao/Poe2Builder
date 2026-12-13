@@ -40,8 +40,24 @@
     "name": "Duelist (General)"
   },
   {
+    "id": "Duelist1",
+    "name": "Duelist (Master at Arms)"
+  },
+  {
+    "id": "Duelist2",
+    "name": "Duelist (Knight)"
+  },
+  {
     "id": "Shadow",
     "name": "Shadow (General)"
+  },
+  {
+    "id": "Shadow1",
+    "name": "Shadow (Assassin)"
+  },
+  {
+    "id": "Shadow2",
+    "name": "Shadow (Infiltrator)"
   },
   {
     "id": "Templar",

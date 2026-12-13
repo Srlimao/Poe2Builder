@@ -10,6 +10,14 @@ const RADIUS_KEYSTONE = 80;
 const RADIUS_MASTERY = 200;
 const DETECTION_PADDING = 24; // Extra radius buffer to make small nodes easier to hover/click
 
+function formatPassiveStatText(text) {
+  if (!text) return '';
+  return String(text)
+    .replace(/\[[^|\]]+\|([^\]]+)\]/g, '$1')
+    .replace(/\[([^\]]+)\]/g, '$1')
+    .replace(/<underline>\{([^}]+)\}/g, '$1');
+}
+
 function loadImage(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -166,7 +174,9 @@ export default function PassiveCanvas() {
               isMastery: node.isMastery || false,
               activeEffectImage: node.activeEffectImage || null,
               group: node.group || null,
-              ascendancyId: node.ascendancyId || null
+              ascendancyId: node.ascendancyId || null,
+              isMultipleChoiceVariant: node.isMultipleChoiceVariant || false,
+              variantEffects: Array.isArray(node.variantEffects) ? node.variantEffects : []
             };
 
             nodes.push(processed);
@@ -334,12 +344,16 @@ export default function PassiveCanvas() {
           drawn = iconDrawn || frameDrawn;
         } else if (node.type === "notable" && node.icon) {
           const iconKey = `${isAllocated ? 'notableActive' : 'notableInactive'}:${node.icon}`;
-          const frameKey = `frame:${isAllocated ? 'NotableFrameAllocated' : 'NotableFrameUnallocated'}`;
+          const multichoiceFrameKey = `frame:${isAllocated ? 'AscendancyFrameMultichoiceAllocated' : 'AscendancyFrameMultichoiceUnallocated'}`;
+          const useMultichoiceFrame = node.isMultipleChoiceVariant && Boolean(spriteMaps.frame?.frames?.[multichoiceFrameKey]);
+          const frameKey = useMultichoiceFrame
+            ? multichoiceFrameKey
+            : `frame:${isAllocated ? 'NotableFrameAllocated' : 'NotableFrameUnallocated'}`;
 
           const iconImg = isAllocated ? images.skills : images.skillsDisabled;
           const iconMap = isAllocated ? spriteMaps.skills : spriteMaps.skillsDisabled;
-          const sizeFrame = 2 * node.radius;
-          const wIcon = sizeFrame * (49 / 76);
+          const sizeFrame = useMultichoiceFrame ? 2.15 * node.radius : 2 * node.radius;
+          const wIcon = useMultichoiceFrame ? sizeFrame * (49 / 103) : sizeFrame * (49 / 76);
 
           const iconDrawn = drawSprite(ctx, iconImg, iconMap, iconKey, node.x, node.y, wIcon, wIcon);
           const frameDrawn = drawSprite(ctx, images.frame, spriteMaps.frame, frameKey, node.x, node.y, sizeFrame, sizeFrame);
@@ -837,11 +851,27 @@ export default function PassiveCanvas() {
                 <button onClick={(e) => handleAttributeSelect(e, 'Intelligence', '<blue>')} style={{ padding: '2px 6px', background: '#181830', color: '#4444ff', border: '1px solid #202050', borderRadius: '3px', cursor: 'pointer' }}>Int</button>
               </div>
             )}
-            {hoveredNode.stats.length > 0 ? (
-              hoveredNode.stats.map((s, idx) => (
-                <div key={idx} style={{ color: '#8888FF', marginBottom: '2px' }}>{s}</div>
-              ))
-            ) : (
+            {hoveredNode.stats.length > 0 && hoveredNode.stats.map((s, idx) => (
+              <div key={idx} style={{ color: '#8888FF', marginBottom: '2px' }}>{formatPassiveStatText(s)}</div>
+            ))}
+            {hoveredNode.variantEffects && hoveredNode.variantEffects.length > 0 && (
+              <div style={{ marginTop: hoveredNode.stats.length > 0 ? '6px' : 0, borderTop: hoveredNode.stats.length > 0 ? '1px solid #2d261e' : 'none', paddingTop: hoveredNode.stats.length > 0 ? '5px' : 0 }}>
+                <div style={{ color: 'var(--text-gold)', fontSize: '0.85em', marginBottom: '3px' }}>Choose one:</div>
+                {hoveredNode.variantEffects.map((variant, vIdx) => {
+                  const lines = Array.isArray(variant.stats) && variant.stats.length > 0
+                    ? variant.stats.map(formatPassiveStatText)
+                    : [variant.grantedSkill?.baseType || variant.grantedSkill?.typeLine].filter(Boolean);
+                  return (
+                    <div key={variant.effect ?? vIdx} style={{ color: '#8888FF', marginBottom: '3px', paddingLeft: '6px', borderLeft: '2px solid rgba(207, 169, 104, 0.35)' }}>
+                      {lines.map((line, lIdx) => (
+                        <div key={lIdx}>{line}</div>
+                      ))}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+            {hoveredNode.stats.length === 0 && (!hoveredNode.variantEffects || hoveredNode.variantEffects.length === 0) && (
               <span style={{ color: '#7a7262', fontStyle: 'italic' }}>No stats</span>
             )}
             <div style={{ borderTop: '1px solid #2d261e', marginTop: '10px', paddingTop: '5px', color: 'var(--text-gold)', fontSize: '0.85em', opacity: 0.8 }}>

@@ -19,7 +19,7 @@ async function updateUniques() {
             if (!unique.name) return;
 
             // Exclude DNT/UNUSED if any
-            if (unique.name.includes('[DNT]') || unique.name.includes('UNUSED')) {
+            if (unique.name.includes('[DNT') || unique.name.includes('UNUSED')) {
                 return;
             }
 
@@ -40,6 +40,7 @@ async function updateUniques() {
 
     } catch (e) {
         console.error('Error:', e.message);
+        process.exitCode = 1;
     }
 }
 
